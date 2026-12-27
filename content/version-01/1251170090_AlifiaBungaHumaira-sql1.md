@@ -1,6 +1,6 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: "SQL SELECT INTO"
+title: "SQL SELECT INTO dan INSERT INTO SELECT"
 group: "SQL"
 sorts: 1
 terms: "programing"
@@ -11,14 +11,23 @@ description: "content description"
 ## GENERAL
 SQL 'SELECT INTO' digunakan untuk membuat tabel baru dan mengisinya dengan data dari tabel yang sudah ada. Berguna untuk membuat cadangan atau tabel sementara untuk keperluan analisis. 
 
+SQL 'INSERT INTO SELECT' digunakan untuk menyalin data dari tabel yang sudah ada dan memasukannya ke dalam tabel lain yang sudah ada. Sehingga mensyaratkan bahwa tipe data dalam tabel sumber dan tabel target harus sesuai.
+
 ## Attribute
+SQL 'SELECT INTO'
 - SELECT: Memilih kolom yang akan disalin
 - INTO: Menentukan tabel baru
 - FROM: Menentukan tabel sumber
 - WHERE: Kondisi
 
-## Example
+SQL 'INSERT INTO SELECT'
+- INSERT INTO: Mengambil dan memfilter data spesifik
+- SELECT: Memilih kolom yang akan disalin
+- FROM: Menentukan tabel sumber
+- WHERE: Kondisi
 
+## Example
+**SQL SELECT INTO**
 ###  Membuat tabel cadangan 
 Membuat tabel cadangan dengan menyalin semua kolom dan data ke tabel baru
 ```
@@ -37,41 +46,43 @@ Menyalin beberapa kolom dari tabel "Mahasiswa" ke tabel baru
 SELECT Cinderella, Belle INTO MahasiswaAkhir
 FROM Mahasiswa;
 ```
-###  Menyalin mahasiswa prodi Ilmu Perpustakaan ke tabel baru
-Hanya menyalin mahasiswa prodi Ilmu perpustakaan yang ada di tabel "Mahasiswa" ke dalam tabel baru
+###  Menambahkan data ke tabel yang sudah ada
+Menambahkan data mahasiswa ke tabel yang sudah ada (tabel alumni) namun data lama tidak berubah
 ```
-SELECT * INTO IlmuPerpustakaan_Mahasiswa
-FROM Mahasiswa
-WHERE Prodi = 'Ilmu Perpustakaan';
+INSERT INTO Alumni (nama, program studi)
+SELECT nama, program studi
+FROM Mahasiswa;
 ```
-###  Menyalin data lebih dari satu
-Menyalin data lebih dari satu tabel ke dalam tabel baru
+###  Hanya menyalin salah satu data
+Salin hanya mahasiswa Ilmu perpustakaan ke anggota himpunan
 ```
-SELECT Mahasiswa.NamaMahasiswa, NIM.NomorNIM INTO MahasiswaNIM
-FROM Mahasiswa
-LEFT JOIN NIM ON Mahasiswa.MahasiswaNIM = NIM.MahasiswaNIM;
+INSERT INTO AnggotaHimpunan (nama, NIM, semester)
+SELECT nama, NIM, semester FROM Mahasiswa
+WHERE Prodi = 'Ilmu Perpustakaan'
 ```
 
 ## Security and Privacy
 
-Contain of information about security and privacy
+Jangan merangkai query dengan meng-escape input secara manual dan beri seriap akun database hak akses seminimal mungkin, sepeti akses bisa dibatasi sampai tingkat tabel, kolom, atau baris.
 
 ## Technical Summary
 SELECT INTO bekerja dengan menggabungkan dua operasi dalam satu perintah. Seperti menyusun struktur tabel baru dari metadata kueri, lalu langsung menyisipkan (insert) baris datanya tanpa menampilkan hasil ke layar pengguna.
 
+INSERT INTO SELECT bekerja dengan mengambil baris, lalu hasilnya dimasukkan ke tabel yang sudah ada. Jumlah, urutan, dan tipe data kolom harus sesuai.
 
 ## Spesifications
 
-Contain of information about technology spesification
+ISO/IEC 9075 Database Language, dengan versi terbaru yang disebut SQL:2023.
 
 ## Compability
 
-Contain of compability of subject to another technology, using table for this kind of informtion.
+SQL Server, MySQL, MariaDB, SQLite
 
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- ref 1
-- ref 2
+- ref 1: W3Schools. *SQL INSERT INTO SELECT*, *SQL SELECT INTO* (https://www.w3schools.com/sql/default.asp)
+- ref 2: PosgresSQL Global Development Group. *SELECT INTO*, *SQL conformance* (https://www.postgresql.org/docs/18/features.html)
+- ref 3: OWASP Fondation. Database Security cheat sheet (https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html)
 
 
