@@ -19,8 +19,6 @@ SQL 'SELECT INTO' digunakan untuk membuat tabel baru dan mengisinya dengan data 
 
 ## Example
 
-Conain of example of code
-
 ###  Membuat tabel cadangan 
 Membuat tabel cadangan dengan menyalin semua kolom dan data ke tabel baru
 ```
