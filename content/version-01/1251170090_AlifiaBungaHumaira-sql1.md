@@ -1,7 +1,7 @@
 ---
 date: 2026-12-24T09:00:00+07:00
-title: "SQL SELECT INTO dan INSERT INTO SELECT"
-group: "SQL"
+title: "SQL SELECT INTO"
+group: 3C
 sorts: 1
 terms: "programing"
 owner: Alifia Bunga Humaira
@@ -11,18 +11,10 @@ description: "content description"
 ## GENERAL
 SQL 'SELECT INTO' digunakan untuk membuat tabel baru dan mengisinya dengan data dari tabel yang sudah ada. Berguna untuk membuat cadangan atau tabel sementara untuk keperluan analisis. 
 
-SQL 'INSERT INTO SELECT' digunakan untuk menyalin data dari tabel yang sudah ada dan memasukannya ke dalam tabel lain yang sudah ada. Sehingga mensyaratkan bahwa tipe data dalam tabel sumber dan tabel target harus sesuai.
-
 ## Attribute
 SQL 'SELECT INTO'
 - SELECT: Memilih kolom yang akan disalin
 - INTO: Menentukan tabel baru
-- FROM: Menentukan tabel sumber
-- WHERE: Kondisi
-
-SQL 'INSERT INTO SELECT'
-- INSERT INTO: Mengambil dan memfilter data spesifik
-- SELECT: Memilih kolom yang akan disalin
 - FROM: Menentukan tabel sumber
 - WHERE: Kondisi
 
@@ -46,19 +38,20 @@ Menyalin beberapa kolom dari tabel "Mahasiswa" ke tabel baru
 SELECT Cinderella, Belle INTO MahasiswaAkhir
 FROM Mahasiswa;
 ```
-###  Menambahkan data ke tabel yang sudah ada
-Menambahkan data mahasiswa ke tabel yang sudah ada (tabel alumni) namun data lama tidak berubah
+###  Membuat rekap mata kuliah
 ```
-INSERT INTO Alumni (nama, program studi)
-SELECT nama, program studi
-FROM Mahasiswa;
+SELECT m.NIM, m.Nama, k.Semester
+INTO PesertaBasisData
+FROM Mahasiswa m
+JOIN KRS k ON m.NIM = k.NIM
+WHERE k.MataKuliah = 'Basis Data';
 ```
-###  Hanya menyalin salah satu data
-Salin hanya mahasiswa Ilmu perpustakaan ke anggota himpunan
+###  Membuat tabel angkatan24
 ```
-INSERT INTO AnggotaHimpunan (nama, NIM, semester)
-SELECT nama, NIM, semester FROM Mahasiswa
-WHERE Prodi = 'Ilmu Perpustakaan'
+SELECT NIM, Nama, Prodi
+INTO MahasiswaAngkatan2024
+FROM Mahasiswa
+WHERE Angkatan = 2024;
 ```
 
 ## Security and Privacy
@@ -67,8 +60,6 @@ Jangan merangkai query dengan meng-escape input secara manual dan beri seriap ak
 
 ## Technical Summary
 SELECT INTO bekerja dengan menggabungkan dua operasi dalam satu perintah. Seperti menyusun struktur tabel baru dari metadata kueri, lalu langsung menyisipkan (insert) baris datanya tanpa menampilkan hasil ke layar pengguna.
-
-INSERT INTO SELECT bekerja dengan mengambil baris, lalu hasilnya dimasukkan ke tabel yang sudah ada. Jumlah, urutan, dan tipe data kolom harus sesuai.
 
 ## Spesifications
 
