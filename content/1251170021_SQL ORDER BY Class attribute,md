@@ -1,0 +1,80 @@
+---
+date: 2026-12-28
+title: SQL ORDER BY
+group: SQL
+sorts: 1
+terms: ORDER BY
+owner: SITI NUR HANIFAH
+description: Dokumentasi mengenai penggunaan operator ORDER BY dalam SQL
+---
+
+## General
+SQL ORDER BY adalah sebuah operator yang digunakan untuk mengurutkan hasil query berdasarkan satu kolom atau lebih, baik naik maupun turun.
+
+### 2. Sintaks SQL ORDER BY
+
+SELECT column1, column2, ...
+FROM table_name
+ORDER BY kolom1, kolom2, ... ASC|DESC;
+
+Keterangan:
+- 'SELECT' : digunakan untuk menentukan kolom yang ingin ditampilkan
+- 'FROM' : digunakan untuk menentukan tabel yang akan dicari
+- ORDER BY: mengurutkan hasil menurut satu kolom atau lebih memakai ASC (bawaan) untuk urutan naik atau DESC untuk urutan turun.
+
+## Attribute
+Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator ORDER BY:
+
+1. menempatkan operator ORDER BY setelah WHERE, juga setelah GROUP BY dan HAVING jika ada.
+2. SQL memakai urutan naik (ASC) sebagai bawaan. Tulis DESC untuk urutan turun.
+3. Mengurutkan beberapa kolom serta menulis kolom prioritas utama paling depan.
+4. Menentukan arah tiap kolom. DESC pada satu kolom tidak berlaku untuk kolom lain.
+5. Cek posisi NULL pada hasil, karena tiap database menempatkannya berbeda.
+
+###  Contoh 1
+Membuat urutan harga mulai dari yang tertinggi hingga yang terendah                
+
+SELECT *
+FROM Products
+ORDER BY Price ASC;
+
+###  Contoh 2
+Mengurutkan pelanggan sesuai abjad
+
+SELECT *
+FROM Customers
+ORDER BY CustomerName ASC;
+
+###  Contoh 3
+Mengurutkan produk berdasarkan harga
+
+SELECT *
+FROM Products
+ORDER BY Price DESC;
+
+###  Contoh 4
+Mengurutkan pelanggan berdasarkan negara serta berdasarkan nama pelanggan.
+
+SELECT *
+FROM Customers
+ORDER BY Country ASC, CustomerName ASC;
+
+###  Contoh 5
+Mengurutkan data pesanan berdasarkan tanggal pesanan
+
+SELECT *
+FROM Orders
+ORDER BY OrderDate DESC;
+
+## Security and Privacy
+operator ORDER BY digunakan untuk melindungi serta mengamankan operator ORDER BY dengan membatasi akses ke data sensitif dan memberikan izin hanya pada kolom dan arah urutan dari daftar Anda, dan kirim nilai data sebagai parameter.
+
+
+## Spesifications
+tidak ada spesifikasi khusus
+
+## Compability
+Operator ORDER BY adalah bagian dari MySQL, PostgreSQL, SQL Server, Oracle, dan SQLite mendukung ORDER BY, klausa SQL standar untuk mengurutkan hasil query.
+
+##Reference
+1. [SQL WHERE Clause (W3Schools)](https://www.w3schools.com/sql/sql_where.asp)
