@@ -1,9 +1,9 @@
 | | |
 |---|---|
-| **date** | 2026-12-30 |
+| **date** | 2026-12-28 |
 | **title** | SQL-ANY |
 | **group** | SQL ANY |
-| **sorts** | 1 |
+| **sorts** | 39 |
 | **terms** | programing |
 | **owner** | Muhamad Zulfi Alfa Rhizzi |
 | **description** | Penjelasan umum, sintaks, contoh penerapan, keamanan, dan kompatibilitas operator SQL ANY. |
