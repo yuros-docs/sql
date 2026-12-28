@@ -1,8 +1,8 @@
 | | |
 |---|---|
 | **date** | 2026-12-28 |
-| **title** | SQL-ANY |
-| **group** | SQL ANY |
+| **title** | SQL ANY |
+| **group** | SQL |
 | **sorts** | 39 |
 | **terms** | programing |
 | **owner** | Muhamad Zulfi Alfa Rhizzi |
