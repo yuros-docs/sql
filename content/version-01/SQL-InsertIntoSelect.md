@@ -27,11 +27,12 @@ INSERT INTO AnggotaHimpunan (nama, NIM, semester)
 SELECT nama, NIM, semester FROM Mahasiswa
 WHERE Prodi = 'Ilmu Perpustakaan';
 ```
-###  Salin mahasiswa ber-IPK minimal 3,50 ke calon penerima beasiswa
+### Salin mahasiswa ber-IPK minimal 3,50 ke calon penerima beasiswa
 ```
 INSERT INTO CalonBeasiswa (NIM, Nama, IPK)
 SELECT NIM, Nama, IPK FROM Mahasiswa
 WHERE IPK >= 3.50;
+```
 
 ### Salin mahasiswa yang sudah lulus ke data alumni
 ```
@@ -59,22 +60,23 @@ WHERE k.MataKuliah = 'Klasifikasi'
 
 ## Security and Privacy
 
-Contain of information about security and privacy
+Jangan merangkai query dengan meng-escape input secara manual dan beri seriap akun database hak akses seminimal mungkin, sepeti akses bisa dibatasi sampai tingkat tabel, kolom, atau baris.
 
 ## Technical Summary
-Contain of information about tecnical things
 
+SELECT INTO bekerja dengan menggabungkan dua operasi dalam satu perintah. Seperti menyusun struktur tabel baru dari metadata kueri, lalu langsung menyisipkan (insert) baris datanya tanpa menampilkan hasil ke layar pengguna.Contain of information about tecnical things
 
 ## Spesifications
 
-Contain of information about technology spesification
+ISO/IEC 9075 Database Language, dengan versi terbaru yang disebut SQL:2023.
 
 ## Compability
 
-Contain of compability of subject to another technology, using table for this kind of informtion.
+SQL Server, MySQL, MariaDB, SQLite
 
 ## Reference
 
 list of reference for documentation compilation, Use APA Style of citation
-- ref 1
-- ref 2
+- ref 1: W3Schools. SQL INSERT INTO SELECT, SQL SELECT INTO (https://www.w3schools.com/sql/default.asp)
+- ref 2: PosgresSQL Global Development Group. SELECT INTO, SQL conformance (https://www.postgresql.org/docs/18/features.html)
+- ref 3: OWASP Fondation. Database Security cheat sheet (https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html)
