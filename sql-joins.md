@@ -112,7 +112,7 @@ INNER JOIN Pelanggan AS c ON o.IDPelanggan = c.IDPelanggan;
 
 ## Technical Summary
 
-`JOIN` menghubungkan tabel melalui kolom yang saling terkait, misalnya `IDPelanggan`. Jenis `JOIN` yang dipilih menentukan baris mana yang dikembalikan.
+---
 
 ## Spesifications
 
