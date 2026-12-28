@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28T20:38:00+07:00
+date: 28-12-2026
 title: SQL Joins
 group: SQL
 sorts: 27
@@ -119,7 +119,7 @@ INNER JOIN Pelanggan AS c ON o.IDPelanggan = c.IDPelanggan;
 ---
 
 ## Compability
-### Kompatibilitas Dialek SQL
+
 SQL JOIN adalah fitur fundamental dalam SQL yang tersedia di hampir semua sistem manajemen basis data relasional (RDBMS), termasuk namun tidak terbatas pada MySQL, PostgreSQL, Oracle Database, SQL Server, SQLite, IBM Db2, dan MariaDB. Sintaks spesifik serta perilakunya dapat sedikit berbeda di tiap sistem basis data, namun konsep penggabungan tabel bersifat universal dalam SQL.
 
 ## Reference
