@@ -2,8 +2,8 @@
 date: 2026-12-27
 title: "SQL UNION ALL"
 group: "SQL"
-sorts: 2
-terms: "programing"
+sorts: 34
+terms: "Database Technology"
 owner: Shanaya Maudy Ayunda
 description: "Dokumentasi operator SQL UNION ALL untuk menggabungkan hasil beberapa perintah SELECT dengan tetap mempertahankan baris duplikat."
 ---
