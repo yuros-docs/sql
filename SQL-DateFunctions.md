@@ -5,7 +5,7 @@ group: SQL
 sorts: 75
 terms: "programing"
 owner: Aulia Destyanazta Khairunnisa
-description: Penjelasan fungsi tanggal dan fungsi lainnya di Microsoft Access, dari Date sampai IsNumeric
+description: Penjelasan fungsi tanggal dan fungsi lainnya di Microsoft Access, Date sampai year
 ---
 
 ## General
