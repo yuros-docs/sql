@@ -1,80 +1,82 @@
 ---
 date: 2026-12-28
-title: SQL ORDER BY
+title: SQL WHERE
 group: SQL
 sorts: 1
-terms: ORDER BY
+terms: WHERE
 owner: SITI NUR HANIFAH
-description: Dokumentasi mengenai penggunaan operator ORDER BY dalam SQL
+description: Dokumentasi mengenai penggunaan operator WHERE dalam SQL
 ---
 
 ## General
-SQL ORDER BY adalah sebuah operator yang digunakan untuk mengurutkan hasil query berdasarkan satu kolom atau lebih, baik naik maupun turun.
+SQL WHERE adalah sebuah operator yang digunakan untuk memilih data yang didasarkan pada kondisi atau tipe tertentu, dengan cara mengambil baris data yang sudah ditentukan.
 
-### 2. Sintaks SQL ORDER BY
+### 2. Sintaks SQL WHERE
 
 SELECT column1, column2, ...
 FROM table_name
-ORDER BY kolom1, kolom2, ... ASC|DESC;
+WHERE condition
 
 Keterangan:
 - 'SELECT' : digunakan untuk menentukan kolom yang ingin ditampilkan
 - 'FROM' : digunakan untuk menentukan tabel yang akan dicari
-- ORDER BY: mengurutkan hasil menurut satu kolom atau lebih memakai ASC (bawaan) untuk urutan naik atau DESC untuk urutan turun.
+- 'WHERE' : digunakan untuk memberikan kondisi pencarian
 
 ## Attribute
-Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator ORDER BY:
+Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator WHERE:
 
-1. menempatkan operator ORDER BY setelah WHERE, juga setelah GROUP BY dan HAVING jika ada.
-2. SQL memakai urutan naik (ASC) sebagai bawaan. Tulis DESC untuk urutan turun.
-3. Mengurutkan beberapa kolom serta menulis kolom prioritas utama paling depan.
-4. Menentukan arah tiap kolom. DESC pada satu kolom tidak berlaku untuk kolom lain.
-5. Cek posisi NULL pada hasil, karena tiap database menempatkannya berbeda.
+1. operator WHERE bisa digunakan untuk memilih databerdasarkan tabel yang didasarkan oleh kondisi
+2. menuliskan unsur WHERE hanya pada data yang sudah sesuai dengan data yang diccari
+3. operator WHERE bisa digunakan untuk membandingkan nilai, kaya `=`, `>`, `<`.
+4. operator WHERE bisa juga digabung sama OR dan AND
+## Example
 
 ###  Contoh 1
-Membuat urutan harga mulai dari yang tertinggi hingga yang terendah                
+Mencari produk dengan rentang harga
 
 SELECT *
 FROM Products
-ORDER BY Price ASC;
+WHERE Price BETWEEN 10 AND 50; 
+
 
 ###  Contoh 2
-Mengurutkan pelanggan sesuai abjad
+Menggunakan pelanggan dari beberapa negara
 
 SELECT *
 FROM Customers
-ORDER BY CustomerName ASC;
+WHERE Country IN ('France', 'Italy', 'Spain');
 
 ###  Contoh 3
-Mengurutkan produk berdasarkan harga
+Mencari data yg kosong
 
 SELECT *
-FROM Products
-ORDER BY Price DESC;
+SELECT *
+FROM Customers
+WHERE PostalCode IS NULL;
 
 ###  Contoh 4
-Mengurutkan pelanggan berdasarkan negara serta berdasarkan nama pelanggan.
+Mencari nama berdasarkan akhiran
 
 SELECT *
 FROM Customers
-ORDER BY Country ASC, CustomerName ASC;
+WHERE CustomerName LIKE '%a';
 
 ###  Contoh 5
-Mengurutkan data pesanan berdasarkan tanggal pesanan
+Mengurutkan hasil yang sudah disaring
 
-SELECT *
-FROM Orders
-ORDER BY OrderDate DESC;
+SELECT CustomerName, City
+FROM Customers
+WHERE Country = 'Brazil'
+ORDER BY CustomerName;
 
 ## Security and Privacy
-operator ORDER BY digunakan untuk melindungi serta mengamankan operator ORDER BY dengan membatasi akses ke data sensitif dan memberikan izin hanya pada kolom dan arah urutan dari daftar Anda, dan kirim nilai data sebagai parameter.
-
+operator WHERE  digunakan buat nyaring data berdasarkan beberapa kondisi. Tapi, tidak mengatur hak akses database. 
 
 ## Spesifications
 tidak ada spesifikasi khusus
 
 ## Compability
-Operator ORDER BY adalah bagian dari MySQL, PostgreSQL, SQL Server, Oracle, dan SQLite mendukung ORDER BY, klausa SQL standar untuk mengurutkan hasil query.
+Operator WHERE adalah bagian dari SQL standar, jadi operator tersebut bisa dipakai di MySQL, PostgreSQL, SQL Server, Oracle, dan SQLite.
 
-##Reference
+## Reference
 1. [SQL WHERE Clause (W3Schools)](https://www.w3schools.com/sql/sql_where.asp)
