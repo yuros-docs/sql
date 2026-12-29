@@ -3,14 +3,14 @@ date: 2026-12-24 09:00:00 +0700
 title: SQL Comments
 group: SQL
 sort: 1
-terms: Progamming
+terms: Programming
 owner: Arleska Nur Aprily
 description: Pengertian, Jenis, dan contoh penggunaan pada SQL
 ---
 
 ## General
 
-Komentar digunakn untuk menjelaskan kode SQL, atau untuk sementara mencegah eksekusi kode SQL (untuk debugging).
+Komentar digunakan untuk menjelaskan kode SQL, atau untuk sementara mencegah eksekusi kode SQL (untuk debugging).
 
 Komentar diabaikan oleh mesin database.
 
@@ -18,7 +18,7 @@ SQL mendukung komentar single-line `--`, dan komentar multi-line `/* */`.
 
 **Catatan:** Kometar tidak didukung dalam database Microsoft Access.
 
-## Atribut 
+## Attribut 
 
 ### SQL Single-line Komentar
 
