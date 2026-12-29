@@ -1,5 +1,5 @@
 ---
-date: 2026-12-24 20:30:00 +0700
+date: 2026-12-24T20:30:00+0700
 title: SQL SUM()
 group: SQL
 sorts: 12
