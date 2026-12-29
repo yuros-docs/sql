@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27
+date: 2026-12-27 25:15:00
 title: "SQL UNION Operator"
 group: "SQL"
 sorts: 33
