@@ -1,11 +1,11 @@
 ---
 date: 2026-12-28T20:38:00+07:00
-title: SQL Alias
-group: SQL
+title: "SQL Alias"
+group: "SQL"
 sorts: 26
-terms: programing
+terms: "programing"
 owner: Alisa Andini Berliana Fitri
-description: Using aliases to give temporary names to columns and tables in SQL
+description: "Using aliases to give temporary names to columns and tables in SQL"
 ---
 
 ## General
