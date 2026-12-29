@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "SQL Select Top"
 group: "SQL"
 sorts: 15
-terms: "programing"
+terms: "programming"
 owner: Wafa Azizah
 description: "Penjelasan pembatasan jumlah baris di SQL"
 ---
