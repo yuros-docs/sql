@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24 09:00:00 +0700
+date: 2026-12-27T09:00:00 +0700
 title: SQL Comments
 group: SQL
-sort: 1
-terms: Progamming
+sort: 47
+terms: Programming
 owner: Arleska Nur Aprily
 description: Pengertian, Jenis, dan contoh penggunaan pada SQL
 ---
@@ -126,14 +126,14 @@ SELECT CustomersName, /* Addres, */ City FROM Cutomers;
 ## Technical Summary
 Mesin basis data melewati isi komntar saat menjalankan perintah, sehingga komentar tidak memengaruhi hasil query. Hindari komentar bersarang (komentar di dalam komentar) karena dukungannya berbeda antar sistem.
 
-## Specifications
+## Spesifications
 | Aspek | Keterangan |
 |---|---|
 | Standar bahasa |ISO/IEC 9075 (SQL) |
 | Satu baris | `-- teks` |
 | Banyak baris | `/* teks */` |
 
-## Compatibility
+## Compability
 | Sistem | `--` | `/* */` | Catatan |
 |---|---|---|---|
 | SQL Server | Ya | Ya | Mendukung Komentar bersarang |
@@ -146,6 +146,4 @@ Mesin basis data melewati isi komntar saat menjalankan perintah, sehingga koment
 | Microsoft Access | Tidak | Tidak | |
 
 ## Reference
-
-Oracle.(n.d.).*Comments*.MySQL8.0 Reference Manual.Retrieved December 27,2026,from https://docs.oracle.com/cd/E17952_01/mysql-8.0-en/comments.html
 W3Schools.(n.d.).*SQLcomments*>Retrieved December 27,2026,from https://www.w3schools.com/sql/sql_comments.asp
