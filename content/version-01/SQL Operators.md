@@ -3,7 +3,7 @@ date: 2026-12-24 09:00:00 +0700
 title: SQL Operators
 group: SQL
 sort: 1
-terms: Programming
+terms: Progamming
 owner: Arleska Nur Aprily
 description: Pengertian, Jenis, dan contoh penggunaan operator pada SQL
 ---
