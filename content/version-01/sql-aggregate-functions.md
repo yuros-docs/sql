@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "SQL Aggregate Functions"
 group: "SQL"
 sorts: 16
-terms: "programming"
+terms: "query language"
 owner: Wafa Azizah
 description: "Penjelasan fungsi agregat di SQL"
 ---
