@@ -29,7 +29,7 @@ WHERE condition;
 | Nilai NULL | Fungsi SUM() akan mengabaikan nilai NULL dalam kolom yang dihitung. |
 
 ## Example
-## code snipet 1: SUM()
+### code snipet 1: SUM()
 Contoh: universitas punya daftar biaya kuliah mahasiswa dan ingin mengetahui total seluruh biaya kuliah. Maka, universitas tidak perlu menjumlahkan satu persatu secara manual karena bisa menggunakan SUM(). Berikut tabel daftar biaya kuliah mahasiswa:
 
 | StudentID | StudentName | Major | Semester | TuitionFee | City |
@@ -61,7 +61,7 @@ Hasil:
 
 Jadi, total biaya kuliah adalah 15.000.000.
 
-## code snipet 2: WHERE
+### code snipet 2: WHERE
 Contoh: universitas ingin menjumlahkan biaya kuliah mahasiswa yang memiliki StudentID = 1. Maka, kode SUM() yang digunakan yaitu:
 ```sql
 SELECT SUM(TuitionFee)
@@ -76,7 +76,7 @@ Hasil:
 
 Hasil dari kode tersebut adalah 2500000.
 
-## code snipet 3: AS (Alias)
+### code snipet 3: AS (Alias)
 Berikut kode SUM() yang digunakan yaitu:
 ```sql
 SELECT SUM(TuitionFee) AS total
@@ -90,7 +90,7 @@ Hasil:
 
 Maka hasilnya adalah total 15000000
 
-## code snipet 4: GROUP BY
+### code snipet 4: GROUP BY
 Contoh: universitas ingin mengetahui total biaya kuliah berdasarkan program studi maka kode SUM() yang digunakan yaitu:
 ```sql
 SELECT Major, SUM(TuitionFee) AS [Total Tuition Fee]
@@ -107,7 +107,7 @@ Hasil:
 
 Hasil yang didapat adalah Informatika 5250000, Manajemen 6250000, Akuntansi 3500000.
 
-## code snipet 5: Expression
+### code snipet 5: Expression
 Contoh: universitas ingin mengalikan setiap biaya kuliah dengan 2, kemudian menjumlahkan hasilnya. Maka kode SUM() yang digunakan yaitu:
 ```sql
 SELECT SUM(TuitionFee * 2)
@@ -131,7 +131,13 @@ SQL SUM() tidak memiliki ringkasan teknis khusus, karena hanya digunakan untuk m
 SQL SUM() tidak memiliki spesifikasi teknis khusus, karena mengikuti sistem database yang digunakan.
 
 ## Compability
-SQL SUM() dapat digunakan pada berbagai sistem database, seperti MySQL, MariaDB, PostgreSQL, SQL Server, dan SQLite. Penulisan alias dengan tanda `[ ]` dapat digunakan di SQL Server dan SQLite, sedangkan MySQL dan MariaDB umumnya menggunakan backtick, dan PostgreSQL menggunakan tanda kutip ganda.
+| Database | Mendukung `SUM()` | Penulisan Alias |
+|---|---|---|
+| MySQL | Ya | `` `Total Biaya` `` |
+| MariaDB | Ya | `` `Total Biaya` `` |
+| PostgreSQL | Ya | `"Total Biaya"` |
+| SQL Server | Ya | `[Total Biaya]` |
+| SQLite | Ya | `[Total Biaya]` |
 
 ## Reference
 W3Schools. (n.d.). *SQL SUM() function*. https://www.w3schools.com/sql/sql_sum.asp
