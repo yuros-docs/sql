@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "SQL INSERT INTO SELECT"
 group: 3C
 sorts: 1
-terms: "programing"
+terms: "query language"
 owner: ALIFIA BUNGA HUMAIRA
 description: "Menyalin data ke tabel yang sudah ada"
 ---
