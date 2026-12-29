@@ -1,5 +1,5 @@
 ---
-date: 2026-12-29
+date: 2026-12-29T9:00:00+07:00
 title: SQL, Exists Operator
 group: SQL
 sorts: 38
@@ -9,21 +9,19 @@ description: Dokumentasi SQL bagian Exists Operator . Berisi fitur-fitur/propert
 ---
 
 ## General
-Operator ini Exist digunakan dalam Where untuk memeriksa apakah subkueri mengembalikan baris apa pun. Operator ini Exist bernilai TRUE jika subkueri mengembalikan setidaknya satu baris, dan FALSE jika sebaliknya.
+Operator Exist digunakan dalam Where untuk memeriksa apakah subkueri mengembalikan baris apa pun. Operator ini Exist bernilai TRUE jika subkueri mengembalikan setidaknya satu baris, dan FALSE jika sebaliknya.
 Sintaks EXISTS
 SELECT column_name(s)
 FROM table_name
 WHERE EXISTS (subquery);
 
 ## Attribute
-Contain attribute of documentation
+- EXISTS : digunakan dalam Where untuk memeriksa apakah subkueri mengembalikan baris apa pun
 
 ## Example
-Conain of example of code
 
-###  code snipet 1
-Mencari distributor dnegan harga produk dibawah 7
-
+###  Code Snipet 1 : Mencari distributor dnegan harga produk dibawah 7
+```
 SELECT DistributorName
 FROM Distributors
 WHERE EXISTS (
@@ -31,10 +29,9 @@ WHERE EXISTS (
   FROM Products
   WHERE Products.DistributorID = Distributors.distributorID AND Price < 7
 );
-
-###  code snipet 2
-Mencari Supplier dengan harga produk = 22
-
+```
+###  Code Snipet 2 : Mencari Supplier dengan harga produk = 22
+```
 SELECT SupplierName
 FROM Suppliers
 WHERE EXISTS (
@@ -42,10 +39,9 @@ WHERE EXISTS (
   FROM Products
   WHERE Products.SupplierID = Suppliers.supplierID AND Price = 22
 );
-
-###  code snipet 3
-Mencari murid dengan nilai > 80
-
+```
+###  Code Snipet 3 : Mencari murid dengan nilai > 80
+```
 SELECT StudentName
 FROM Students
 WHERE EXISTS (
@@ -53,10 +49,9 @@ WHERE EXISTS (
   FROM Teachers
   WHERE Students.StudentID = Students.studentID AND Score > 80
 );
-  
-###  code snipet 4
-Mencari Produk yang scorenya lebih dari 9
-
+```
+###  Code Snipet 4 : Mencari Produk yang scorenya lebih dari 9
+```
   SELECT CustomerName
 FROM Customers
 WHERE EXISTS (
@@ -64,10 +59,9 @@ WHERE EXISTS (
   FROM Products
   WHERE Products.CustomerID = Customers.customerID AND ProductsScore > 9
 );
-
-###  code snipet 5
-Mencari Supplier dengan harga produk < 17
-
+```
+###  code snipet 5 : Mencari Supplier dengan harga produk < 17
+```
 SELECT SupplierName
 FROM Suppliers
 WHERE EXISTS (
@@ -75,16 +69,17 @@ WHERE EXISTS (
   FROM Products
   WHERE Products.SupplierID = Suppliers.supplierID AND Price < 17
 );
-  
+```
 ## Technical Summary
-Contain of information about technical things
+- Evaluasi Short-Circuit: Mesin database berhenti memindai tabel di dalam subquery EXISTS segera setelah menemukan satu baris pertama yang memenuhi kondisi korelasi, tanpa menghitung total baris yang cocok maupun mengambil nilai kolomnya.
 
 ## Spesifications
-Contain of information about technology spesification
+-
 
 ## Compability
-Contain of compability of subject to another technology, using table for this kind of informtion.
-Tidak ditemukan 
+| Versi | Dukungan | Keterangan|
+| ----------- | ----------- | ----------- |
+| MySQL | Didukung  | WHERE EXISTS (SELECT 1 FROM ...) didukung sejak versi tersebut |
+
 ## Reference
-list of reference for documentation compilation, Use APA Style of citation
-- W3Schools SQL EXISTS : https://www.w3schools.com/sql/sql_exists.asp
+- W3Schools. (2026). SQL EXISTS. https://www.w3schools.com/sql/sql_exists.asp
