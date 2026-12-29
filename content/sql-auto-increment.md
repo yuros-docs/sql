@@ -3,7 +3,7 @@ date: 2026-12-27 T09:00:00+07:00
 title: "SQL Auto Increment"
 group: "SQL"
 sorts: 63
-terms: "programming"
+terms: "query language"
 owner: Mutiara Firsty Medinna
 description: "Penjelasan dan contoh Auto Increment SQL"
 ---
