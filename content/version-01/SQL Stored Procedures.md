@@ -3,7 +3,7 @@ date: 2026-12-27T09:00:00 +0700
 title: SQL Stored Procedures
 group: SQL
 sorts: 46
-terms: Programming
+terms: Query language
 owner: Arleska Nur Aprily
 description: Pengertian, sintaks, contoh, keamanan, dan kompabilitas stored procedure pada SQL
 ---
