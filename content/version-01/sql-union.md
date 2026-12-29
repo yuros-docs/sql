@@ -3,7 +3,7 @@ date: 2026-12-25 20:15:00 +0700
 title: "SQL UNION Operator"
 group: "SQL"
 sorts: 33
-terms: "Query Language"
+terms: "query language"
 owner: Shanaya Maudy Ayunda
 description: "Dokumentasi operator SQL UNION untuk menggabungkan hasil beberapa perintah SELECT dan menghilangkan baris duplikat."
 ---
