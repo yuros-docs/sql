@@ -3,7 +3,7 @@ date: 2026-12-28T09:00:00+07:00
 title: "MYSQL Numeric Functions"
 group: "SQL Functions"
 sorts: 1
-terms: "programming"
+terms: "query language"
 owner: Laras Kinanthi Annanto
 description: "Fungsi numerik MySQL dari ABS hingga TRUNCATE"
 ---
