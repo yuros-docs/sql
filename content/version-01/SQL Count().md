@@ -3,7 +3,7 @@ date: 2026-12-24T19:40:00+07:00
 title: SQL Count()
 group: SQL
 sorts: 19
-terms: programing
+terms: query language
 owner: Aliffia Fitri Syaqillah
 description: Menghitung jumlah data atau baris dengan fungsi COUNT() pada SQL
 ---
