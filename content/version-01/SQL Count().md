@@ -51,7 +51,7 @@ Keterangan:
 - Unit = Satuan produk.
 - Price = Harga produk.
 
-## code snipet 1: COUNT(*)
+### code snipet 1: COUNT(*)
 ```sql
 SELECT COUNT(*)
 FROM Products;
@@ -64,7 +64,7 @@ Hasil:
 
 Jadi, jumlah seluruh baris adalah 5.
 
-## code snipet 2: COUNT(column_name)
+### code snipet 2: COUNT(column_name)
 ```sql
 SELECT COUNT(ProductName)
 FROM Products;
@@ -85,7 +85,7 @@ WHERE ProductName = 'Mouse';
 
 Jika `SELECT COUNT(ProductName) FROM Products;` dijalankan kembali, hasilnya menjadi 4 karena nilai NULL tidak dihitung. Sementara itu, `COUNT(*)` tetap menghasilkan 5.
 
-## code snipet 3: COUNT(DISTINCT column_name)
+### code snipet 3: COUNT(DISTINCT column_name)
 ```sql
 SELECT COUNT(DISTINCT Price)
 FROM Products;
@@ -113,7 +113,7 @@ Hasil:
 
 Produk yang memenuhi kondisi adalah Laptop dan Monitor.
 
-## code snipet 5: AS (Alias)
+### code snipet 5: AS (Alias)
 ```sql
 SELECT COUNT(*) AS [Number of records]
 FROM Products;
@@ -125,7 +125,7 @@ Hasil:
 | --- |
 | 5 |
 
-## code snipet 6: GROUP BY
+### code snipet 6: GROUP BY
 Contoh: menghitung jumlah produk pada setiap kategori.
 ```sql
 SELECT COUNT(*) AS [Number of records], CategoryID
