@@ -3,7 +3,7 @@ date: 2026-12-28T20:38:00+07:00
 title: "SQL Alias"
 group: "SQL"
 sorts: 26
-terms: "programing"
+terms: "query language"
 owner: Alisa Andini Berliana Fitri
 description: "Using aliases to give temporary names to columns and tables in SQL"
 ---
@@ -107,10 +107,18 @@ ORDER BY JumlahPelanggan DESC;
 
 ---
 
-## Compability
-### Kompatibilitas Dialek SQL
-Alias SQL didukung di sebagian besar dialek SQL utama, termasuk namun tidak terbatas pada MySQL, PostgreSQL, SQLite, SQL Server, Oracle, IBM Db2, Teradata, dan lainnya[cite: 1]. Selalu rujuk dokumentasi spesifik dari sistem manajemen basis data (DBMS) SQL yang Anda gunakan untuk mengetahui sintaks unik atau batasan terkait alias[cite: 1].
+## Compatibility
+
+| Sistem Database (RDBMS) | Dukungan Alias SQL |
+| --- | --- |
+| MySQL | Tersedia |
+| PostgreSQL | Tersedia |
+| SQLite | Tersedia |
+| SQL Server | Tersedia |
+| Oracle Database | Tersedia |
+| IBM Db2 | Tersedia |
+| Teradata | Tersedia |
 
 ## Reference
-W3Schools. (2019). Alias ​​SQL . W3schools.Com. https://www.w3schools.com/sql/sql_alias.asp
-Hightouch. (29 Desember 2023). Alias ​​SQL - sintaks, kasus penggunaan, dan contoh . Hightouch.Com. https://hightouch.com/sql-dictionary/sql-aliases
+1. W3Schools. (2019). Alias ​​SQL . W3schools.Com. https://www.w3schools.com/sql/sql_alias.asp
+2. Hightouch. (29 Desember 2023). Alias ​​SQL - sintaks, kasus penggunaan, dan contoh . Hightouch.Com. https://hightouch.com/sql-dictionary/sql-aliases
