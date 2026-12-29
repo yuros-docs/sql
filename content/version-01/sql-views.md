@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 T09:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: "SQL Views"
 group: "SQL"
 sorts: 65
@@ -14,47 +14,56 @@ description: "Penjelasan dan contoh Views pada SQL"
 - SQL Views adalah tabel virtual dari hasil query SELECT. Datanya tetap berada di tabel asli.
 
 ## Attribute
-- `IDENTITY(1,1):` Nomor otomatis
-- `SCOPE_IDENTITY()`: ID terakhir pada scope yang sama
-- `DBCC CHECKIDENT:` Mengatur ulang nomor identity
-- `GETDATE()` Tanggal dan waktu sekarang
-- `DATEADD() / DATEDIFF()`: Menambah dan menghitung selisih tanggal
-- `FORMAT()`: Mengubah tampilan tanggal
-- `CREATE OR ALTER VIEW`: Membuat atau mengubah view
+- `CREATE VIEW`: Membuat view baru
+- `view_name`:	Nama view
+- `AS SELECT`: Query yang menjadi isi view
+- `FROM`: Tabel sumber
+- `WHERE`: Menyaring baris (opsional)
+- `SELECT * FROM view_name`: Membaca data dari view
+- `CREATE OR REPLACE VIEW`: Membuat atau mengganti view (misalnya MySQL dan Oracle)
+- `ALTER VIEW`: Mengubah view (misalnya SQL Server)
 - `DROP VIEW`: Menghapus view
-- `GO`: Pemisah antar kelompok perintah
-
 ## Example
 
-
 ### SQL Views 
-#### Code Snipet 1: Menyiapkan tabel dan membuat view
+#### Code Snipet 1: View dengan filter WHERE
 ```
-CREATE TABLE murid (id INT PRIMARY KEY, nama VARCHAR(50), nilai INT);
-INSERT INTO murid VALUES (1,'Budi',60), (2,'Sari',90);
-GO
-CREATE VIEW daftar_nama AS SELECT nama FROM murid;
-GO
+CREATE VIEW pelanggan_jakarta AS
+SELECT nama, email
+FROM pelanggan
+WHERE kota = 'Jakarta';
+
+SELECT * FROM pelanggan_jakarta;
 ```
-#### Code Snipet 2: Menampilkan isi view
+#### Code Snipet 2: View dengan subquery: produk dengan harga di atas rata-rata
 ```
-SELECT * FROM daftar_nama;
+CREATE VIEW produk_di_atas_rata AS
+SELECT nama, harga
+FROM produk
+WHERE harga > (SELECT AVG(harga) FROM produk);
+
+SELECT * FROM produk_di_atas_rata;
 ```
-#### Code Snipet 3: View dengan syarat tertentu
+#### Code Snipet 3: View yang menggabungkan tabel dengan JOIN dan meringkas data
 ```
-CREATE VIEW nilai_lulus AS SELECT * FROM murid WHERE nilai >= 75;
-GO
-SELECT * FROM nilai_lulus;
+CREATE VIEW total_belanja AS
+SELECT p.id, p.nama, COUNT(o.id) AS jumlah_pesanan, SUM(o.total) AS total
+FROM pelanggan p
+JOIN pesanan o ON o.pelanggan_id = p.id
+GROUP BY p.id, p.nama;
+
+SELECT * FROM total_belanja;
 ```
 #### Code Snipet 4: Mengubah view
 ```
-CREATE OR REPLACE VIEW daftar_nama AS SELECT id, nama FROM murid;
-GO
-SELECT * FROM daftar_nama;
+CREATE OR REPLACE VIEW pelanggan_jakarta AS
+SELECT nama, email, kota
+FROM pelanggan
+WHERE kota = 'Jakarta';
 ```
 #### Code Snipet 5: Menghapus view
 ```
-DROP VIEW nilai_lulus;
+DROP VIEW produk_di_atas_rata;
 ```
 ## Security and Privacy
 - View bisa menyembunyikan kolom sensitif, asalkan hak akses ke tabel asli juga dibatasi.
@@ -64,14 +73,16 @@ DROP VIEW nilai_lulus;
 
 
 ## Spesifications
+- Bahasa: SQL
 
 ## Compability
-Kebutuhan | SQL Server | MySQL |
-| --- | --- | --- |
-| Nomor otomatis | IDENTITY(1,1) | AUTO_INCREMENT |
-| Tambah hari | DATEADD | DATE_ADD |
-| Format tanggal | FORMAT | DATE_FORMAT |
-| Ubah view | CREATE OR ALTER VIEW | CREATE OR REPLACE VIEW |
+| Database| CREATE VIEW | Cara mengubah view | Materialized view |
+| --- | --- | --- | --- |
+| MySQL | Ya | CREATE OR REPLACE atau ALTER VIEW | Tidak
+| PostgreSQL | Ya | CREATE OR REPLACE | Ya
+| Oracle | Ya | CREATE OR REPLACE | Ya
+| SQL Server | Ya | ALTER VIEW atau CREATE OR ALTER | Indexed View
+| SQLite | Ya | DROP lalu CREATE | Tidak
 		
 
 ## Reference
