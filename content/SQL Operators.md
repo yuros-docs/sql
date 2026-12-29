@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24 09:00:00 +0700
+date: 2026-12-2427T09:00:00 +0700
 title: SQL Operators
 group: SQL
-sort: 1
-terms: Progamming
+sorts: 48
+terms: Programming
 owner: Arleska Nur Aprily
 description: Pengertian, Jenis, dan contoh penggunaan operator pada SQL
 ---
@@ -112,14 +112,14 @@ Security and Privacy
 ## Technical Summary
 Operator dijalankan menurut prioritas, misalnya perkalian sbelum penjumlahan, serta `NOT`, lalu `AND`, lalu `OR`. Gunakan tanda kurung untuk memperjelas urutan. Perbandingan dengan `NULL` menggunakan `IS NULL`, bukan `= NULL`.
 
-## Specifications
+## Spesifications
 | Aspek | Keterangan |
 |---|---|
 | Standar bahasa | ISO/IEC 9075 (SQL) |
 | Dialek contoh | Transact-SQL(SQL Server) |
 | Operator bitwise dan gabungan | Dukungannya anatar sistem basis data |
 
-## Compatibility 
+## Compability 
 | Sistem | Perbandingan dan logika | Operator gabungan | Catatan |
 |---|---|---|---|
 | SQL Server | Ya | Ya | Mendukung semua operator di atas |
@@ -130,5 +130,4 @@ Operator dijalankan menurut prioritas, misalnya perkalian sbelum penjumlahan, se
 | SQLite | Sebagian | Tidak | Tidak mendukung `ALL`, `ANY`, `SOME` |
 
 ## Reference
-Microsoft.(n.d.).*Operators(Transact-SQL)*.McrosoftLearn.RetrievedDecember27,26,from https://learn.microsoft/sql/t-sql/language-elements/operators-transact-sql
 W3Schools.(n.d.).*SQLoperators*.RetrievedDecember27,2026,from https://www.w3schools/sql/sql_operators.asp
