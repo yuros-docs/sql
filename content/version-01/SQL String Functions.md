@@ -5,7 +5,7 @@ group: SQL
 sorts: 74
 terms: "programing"
 owner: Fakhrul Rozi Armadani
-description: Rangkuman lengkap SQL String Functions dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengenalan String Functions, daftar fungsi dan Parameternya, serta 5 contoh kode dari bahasa pemograman SQL terutama pada String Functions.
+description: "Rangkuman lengkap SQL String Functions dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengenalan String Functions, daftar fungsi dan Parameternya, serta 5 contoh kode dari bahasa pemograman SQL terutama pada String Functions"
 ---
 
 ## General
