@@ -247,4 +247,4 @@ Hal yang perlu diperhatikan adalah:
 | `UNION ALL` | Alternatif untuk menggabungkan hasil tanpa menghilangkan baris duplikat. |
 
 ## Reference
-W3Schools Online Web Tutorials. (n.d.). W3Schools. Retrieved 27 December 2026, from https://www.w3schools.com/ 
+W3Schools Online Web Tutorials. (n.d.). W3Schools. Retrieved 27 December 2026, https://www.w3schools.com/sql/sql_union.asp 
