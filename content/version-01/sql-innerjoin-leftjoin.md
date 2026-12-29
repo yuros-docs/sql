@@ -1,16 +1,11 @@
-**date: 2026-12-25**
-
-**title: "SQL INNER JOIN dan LEFT JOIN"**
-
-**group: "SQL"**
-
-**sorts: 1**
-
-**terms: "programing"**
-
-**owner: Puja Rahma Andini**
-
-description: "Pengertian, sintaks dan 5 contoh kueri SQL INNER JOIN dan SQL LEFT JOIN."
+---
+date: 2026-12-25T10:00:00+07:00
+title: "SQL INNER JOIN dan LEFT JOIN"
+group: "SQL"
+sorts: 1
+terms: "programing"
+owner: puja rahma andini
+description: "Pengertian, sintaks dan 5 contoh kueri SQL INNER JOIN dan SQL LEFT JOIN"
 ---
 
 ## General
@@ -32,36 +27,33 @@ Klausa Where untuk memfilter nilai NULL pada tabel sebelah kanan, Where dipakai 
 
 ## Attribute
 Topik: SQL INNER JOIN dan LEFT JOIN
-Tabel data acuan:
-Tabel anggota			Tabel peminjaman
-|AnggotaID | Nama|		| PinjamanID | AnggotaID | Judul Buku|
-|1| Andini |			|101| 2 | ilmu ekonomi |
-|2| Rahma |			|102| 3 | Ilmu Sosial |
-|3| Puja |			|103| 5 | ilmu agama |
 
 ## Example
 ### contoh 1 Inner Join dengan menuliskan nama tabel.
-SELECT Anggota.Nama, Peminjaman.JudulBuku
-FROM Anggota
-INNER JOIN Peminjaman ON Anggota.AnggotaID = Peminjaman.AnggotaID;  
-###  contoh 2 Inner Join tanpa nama tabel.
-SELECT Nama, JudulBuku
-FROM Anggota
-INNER JOIN Peminjaman ON Anggota.AnggotaID = Peminajaman.AnggotaID;
-###  Contoh 3: Inner Join dengan kata kunci JOIN buka INNER JOIN
-SELECT Anggota.Nama, Peminjaman.JudulBuku
-FROM Anggota
-JOIN Peminjaman ON Anggota.AnggotaID = Peminajaman.AnggotaID;
+SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID;  
+###  contoh 2 Inner Join 3 tabel.
+SELECT Orders.OrderID, Customers.CustomerName, Products.ProductName
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID
+INNER JOIN Products ON Orders.ProductID = Products.ProductID;
+###  Contoh 3: Inner Join pakai Join saja
+SELECT *
+FROM table1
+JOIN table2 ON table1.column_name = table2.column_name;
 ###  Contoh 4: Left Join dasar
-SELECT Anggota.Nama, Peminjaman.JudulBuku
-FROM Anggota
-LEFT JOIN Peminjaman ON Anggota.AnggotaID = Peminajaman.AnggotaID;
-###  Contoh 5: Left Join + Where
-SELECT Anggota.Nama, Peminjaman.JudulBuku
-FROM Anggota
-LEFT JOIN Peminjaman ON Anggota.AnggotaID = Peminajaman.AnggotaID WHERE Peminjaman.AnggotaID IS NULL;
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Customers
+LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
+ORDER BY Customers.CustomerName;
+###  Contoh 5: Left Join + Where...is Null
+SELECT Customers.CustomerID, Customers.CustomerName
+FROM Customers
+LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
+WHERE Orders.OrderID IS NULL;
 ## Security and Privacy
-tidak ada dampak keamanan dan privasi karena data yang dipakai hanya sebagai contoh Latihan. Namun pada database sungguhan, penggabungan JOIN tanpa pembatasan kolom (seperti SELECT *) dapat mengekspos riwayat peminjaman atau identitas sensitif anggota ke peran yang tidak berwenang, sedangkan pemakaian LEFT JOIN dengan kondisi IS NULL perlu dijaga agar tidak memicu salah baca status akses atau inference data saat query terbuka ke user.
+tidak ada dampak keamanan dan privasi. Namun pada database sungguhan, penggabungan JOIN tanpa pembatasan kolom (seperti SELECT *) dapat mengekspos riwayat peminjaman atau identitas sensitif anggota ke peran yang tidak berwenang, sedangkan pemakaian LEFT JOIN dengan kondisi IS NULL perlu dijaga agar tidak memicu salah baca status akses atau inference data saat query terbuka ke user.
 ## Technical Summary
 eksekusi INNER JOIN dan LEFT JOIN bergantung pada kecocokan kunci di klausa ON serta urutan evaluasi filter (ON saat penggabungan vs WHERE setelah hasil gabungan )
 ## Spesifications
