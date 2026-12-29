@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24 09:00:00 +0700
+date: 2026-12-27T09:00:00 +0700
 title: SQL Stored Procedures
 group: SQL
-sort: 1
-terms: Progamming
+sorts: 46
+terms: Programming
 owner: Arleska Nur Aprily
 description: Pengertian, sintaks, contoh, keamanan, dan kompabilitas stored procedure pada SQL
 ---
@@ -187,7 +187,7 @@ EXEC CountCustomersByCountry @Country = 'Mexico';
 - Pada SQL server, sercana eksekusi dibuat saat prosedur dijalankan dan disimpan di *cache* untuk dipakai ulang.
 - `Go` bukan perintah SQL, melainkan pemisah *batch* pada alat seperti SQL Server Mnagement Studio.
 
-## Specifications
+## Spesifications
 
 | Aspek | Keterangan |
 |---|---|
@@ -197,7 +197,7 @@ EXEC CountCustomersByCountry @Country = 'Mexico';
 | Menjalankan | `EXEC` atau `EXECUTE` |
 | Menghapus | `DROP PROCEDURE` |
 
-## Compatibility
+## Compability
 | Sistem basis data | Dukungan | Cara menjalanka | Catatan |
 |---|---|---|---|
 | SQL Server | Ya | `EXEC` | Sintaks yang digunakan dalam dokumen ini |
@@ -208,6 +208,4 @@ EXEC CountCustomersByCountry @Country = 'Mexico';
 | SQLite | Tidak | Tidak tersedia | Logika ditulis di aplikasi |
 
 ## Reference
-Microsoft. (n.d.). CREATE PROCEDURE (Transact-SQL). Microsoft Learn. Retrieved December 27, 2026, from https://learn.microsoft.com/en-us/sql/t-sql/statements/create-procedure-transact-sql
-
 W3Schools. (n.d.). SQL stored procedures. Retrieved December 27, 2026, from https://www.w3schools.com/sql/sql_stored_procedures.asp
