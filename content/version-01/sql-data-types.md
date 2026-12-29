@@ -1,5 +1,5 @@
 ---
-date: 2026-12-29
+date: 2026-12-28T19:56:00+07:00
 title: "SQL Data Types"
 group: "SQL"
 sorts: 70
@@ -413,7 +413,7 @@ Tipe data saat tabel dibuat menggunakan perintah CREATE TABLE. MySQL, SQL Server
 
 ### Specifications
 
-### Compatibility
+### Compability
 
 ## Reference
 
