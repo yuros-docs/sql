@@ -107,7 +107,7 @@ ORDER BY JumlahPelanggan DESC;
 
 ---
 
-## Compatibility
+## Compability
 
 | Sistem Database (RDBMS) | Dukungan Alias SQL |
 | --- | --- |
