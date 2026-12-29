@@ -120,8 +120,6 @@ INNER JOIN Pelanggan AS c ON o.IDPelanggan = c.IDPelanggan;
 
 ## Compability
 
-## Compability
-
 | Sistem Database (RDBMS) | Kompatibilitas SQL JOIN |
 | --- | --- |
 | MySQL | Tersedia |
@@ -136,5 +134,5 @@ SQL `JOIN` adalah fitur fundamental dalam SQL yang tersedia di hampir semua sist
 
 ## Reference
 
-W3Schools. (2025). SQL joins . W3schools.Com. https://www.w3schools.com/sql/sql_join.asp
-Hightouch. (29 Desember 2023). SQL join - sintaks, kasus penggunaan, dan contoh . Hightouch.Com. https://hightouch.com/sql-dictionary/sql-join
+- W3Schools. (2025). *SQL joins*. W3Schools.com. https://www.w3schools.com/sql/sql_join.asp
+- Hightouch. (2023, 29 Desember). *SQL join - sintaks, kasus penggunaan, dan contoh*. Hightouch.com. https://hightouch.com/sql-dictionary/sql-join
