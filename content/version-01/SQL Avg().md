@@ -28,7 +28,7 @@ WHERE condition;
 | Nilai NULL | Fungsi AVG() akan mengabaikan nilai NULL dalam kolom yang dihitung. |
 
 ## Example
-## code snipet 1: AVG()
+### code snipet 1: AVG()
 Contoh: Gramedia memiliki daftar harga buku dan ingin mengetahui rata-rata harga seluruh buku. Gramedia tidak perlu menghitungnya secara manual karena bisa menggunakan AVG(). Berikut tabel Books:
 
 | BookID | BookTitle | Author | Category | Year | Price |
@@ -60,7 +60,7 @@ Hasil:
 
 Jadi, rata-rata harga buku adalah 98.000, yaitu total harga 490.000 dibagi 5 buku.
 
-## code snipet 2: WHERE
+### code snipet 2: WHERE
 Contoh: Gramedia ingin menghitung rata-rata harga buku dengan kategori Novel.
 ```sql
 SELECT AVG(Price)
@@ -75,7 +75,7 @@ Hasil:
 
 Hasilnya 87.500 karena hanya ada dua buku berkategori Novel.
 
-## code snipet 3: AS (Alias)
+### code snipet 3: AS (Alias)
 ```sql
 SELECT AVG(Price) AS [Average Price]
 FROM Books;
@@ -88,7 +88,7 @@ Hasil:
 
 Alias mengubah nama kolom hasil menjadi Average Price.
 
-## code snipet 4: Subquery (Higher Than Average)
+### code snipet 4: Subquery (Higher Than Average)
 Contoh: Gramedia ingin mengetahui buku yang harganya lebih tinggi dari rata-rata.
 ```sql
 SELECT *
@@ -105,7 +105,7 @@ Hasil:
 | 4 | Atomic Habits | James Clear | Pengembangan Diri | 2018 | 120000 |
 | 5 | Filosofi Teras | Henry Manampiring | Filsafat | 2018 | 100000 |
 
-## code snipet 5: GROUP BY
+### code snipet 5: GROUP BY
 Contoh: Gramedia ingin mengetahui rata-rata harga buku berdasarkan kategori.
 ```sql
 SELECT Category, AVG(Price) AS AveragePrice
@@ -131,7 +131,13 @@ SQL AVG() tidak memiliki ringkasan teknis khusus.
 Tipe data hasil AVG() mengikuti sistem database yang digunakan. Di SQL Server, AVG() pada kolom bertipe integer menghasilkan integer, sehingga angka di belakang koma dibuang.
 
 ## Compability
-SQL AVG() dapat digunakan pada berbagai sistem database, seperti MySQL, MariaDB, PostgreSQL, SQL Server, dan SQLite. Penulisan alias dengan tanda `[ ]` dapat digunakan di SQL Server dan SQLite, sedangkan MySQL dan MariaDB umumnya menggunakan backtick, dan PostgreSQL menggunakan tanda kutip ganda.
+| Database | Mendukung `AVG()` | Penulisan Alias |
+|---|---|---|
+| MySQL | Ya | `` `Rata-rata Biaya` `` |
+| MariaDB | Ya | `` `Rata-rata Biaya` `` |
+| PostgreSQL | Ya | `"Rata-rata Biaya"` |
+| SQL Server | Ya | `[Rata-rata Biaya]` |
+| SQLite | Ya | `[Rata-rata Biaya]` |
 
 ## Reference
 W3Schools. (n.d.). *SQL AVG() function*. https://www.w3schools.com/sql/sql_avg.asp
