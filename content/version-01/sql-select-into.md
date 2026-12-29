@@ -1,7 +1,7 @@
 ---
 date: 2026-12-24T09:00:00+07:00
 title: "SQL SELECT INTO"
-group: 3C
+group: SQL
 sorts: 62
 terms: "query language"
 owner: Alifia Bunga Humaira
