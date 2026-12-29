@@ -3,7 +3,7 @@ date: 2026-12-28T19:56:00+07:00
 title: "SQL Data Types"
 group: "SQL"
 sorts: 70
-terms: "programing"
+terms: "Database Technology"
 owner: "Shalwa Hilma"
 description: "Tipe Data SQL"
 ---
