@@ -152,7 +152,13 @@ SQL COUNT() tidak memiliki ringkasan teknis khusus.
 SQL COUNT() tidak memiliki spesifikasi teknis khusus.
 
 ## Compability
-SQL COUNT() dapat digunakan pada berbagai sistem database, seperti MySQL, MariaDB, PostgreSQL, SQL Server, dan SQLite. Penulisan alias dengan tanda `[ ]` dapat digunakan di SQL Server dan SQLite, sedangkan MySQL dan MariaDB umumnya menggunakan backtick, dan PostgreSQL menggunakan tanda kutip ganda.
+| Database | Mendukung `COUNT()` | Penulisan Alias |
+|---|---|---|
+| MySQL | Ya | `` `Total Data` `` |
+| MariaDB | Ya | `` `Total Data` `` |
+| PostgreSQL | Ya | `"Total Data"` |
+| SQL Server | Ya | `[Total Data]` |
+| SQLite | Ya | `[Total Data]` |
 
 ## Reference
 W3Schools. (n.d.). *SQL COUNT() function*. https://www.w3schools.com/sql/sql_count.asp
