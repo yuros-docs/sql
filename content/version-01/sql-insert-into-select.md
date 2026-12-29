@@ -5,7 +5,7 @@ group: 3C
 sorts: 1
 terms: "programing"
 owner: ALIFIA BUNGA HUMAIRA
-description: "content description"
+description: "Menyalin data ke tabel yang sudah ada"
 ---
 
 ## General
@@ -72,11 +72,12 @@ ISO/IEC 9075 Database Language, dengan versi terbaru yang disebut SQL:2023.
 
 ## Compability
 
-SQL Server, MySQL, MariaDB, SQLite
+| Teknologi | Keterangan |
+|-----------|------------|
+| SQL Server, MySQL, MariaDB, SQLite | Mendukung |
 
 ## Reference
 
-list of reference for documentation compilation, Use APA Style of citation
 - ref 1: W3Schools. SQL INSERT INTO SELECT, SQL SELECT INTO (https://www.w3schools.com/sql/default.asp)
 - ref 2: PosgresSQL Global Development Group. SELECT INTO, SQL conformance (https://www.postgresql.org/docs/18/features.html)
 - ref 3: OWASP Fondation. Database Security cheat sheet (https://cheatsheetseries.owasp.org/cheatsheets/Database_Security_Cheat_Sheet.html)
