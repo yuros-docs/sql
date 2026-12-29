@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "SQL SELECT INTO"
 group: 3C
 sorts: 1
-terms: "programing"
+terms: "query language"
 owner: Alifia Bunga Humaira
 description: "Menyalin data ke tabel baru"
 ---
