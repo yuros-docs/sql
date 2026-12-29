@@ -1,5 +1,5 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-23T09:00:00+07:00
 title: "SQL UNION ALL"
 group: "SQL"
 sorts: 34
