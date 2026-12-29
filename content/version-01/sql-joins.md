@@ -98,7 +98,7 @@ FULL OUTER JOIN Pelanggan ON Pesanan.IDPelanggan = Pelanggan.IDPelanggan;
 
 ### code snipet 5
 
-**JOIN dengan alias.** Sama seperti contoh 1, tetapi nama tabel disingkat.
+**JOIN dengan alias.** Sama seperti contoh 1, tetapi nama tabel disingkat..
 
 ```sql
 SELECT o.IDPesanan, c.NamaPelanggan
