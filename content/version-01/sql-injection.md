@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24T09:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: "SQL Injection"
 group: "SQL"
 sorts: 1
-terms: "programing"
+terms: "programming"
 owner: Dimas Adikara Syamsuddin 
 description: "Penjelasan dan contoh dari SQL Injection"
 ---
@@ -126,3 +126,4 @@ Pernyataan SQL yang valid akan terlihat seperti ini:
 ```
 SELECT * FROM Users WHERE UserId = 105; DROP TABLE Suppliers;
 ```
+https://www.w3schools.com/sql/sql_injection.asp
