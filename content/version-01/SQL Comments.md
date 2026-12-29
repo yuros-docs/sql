@@ -3,7 +3,7 @@ date: 2026-12-27T09:00:00 +0700
 title: SQL Comments
 group: SQL
 sort: 47
-terms: Programming
+terms: Query language
 owner: Arleska Nur Aprily
 description: Pengertian, Jenis, dan contoh penggunaan pada SQL
 ---
