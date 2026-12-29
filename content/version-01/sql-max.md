@@ -3,7 +3,7 @@ date: 2026-12-26 23:55:00 +0700
 title: sql-max
 group: sql
 sorts: 18
-terms: programming
+terms: query language
 owner: Anggita Nur Azzahra
 description: Dokumentasi fungsi SQL MAX() untuk mencari nilai terbesar dalam suatu kolom
 ---
