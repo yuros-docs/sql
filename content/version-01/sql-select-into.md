@@ -5,7 +5,7 @@ group: 3C
 sorts: 1
 terms: "programing"
 owner: Alifia Bunga Humaira
-description: "content description"
+description: "Menyalin data ke tabel baru"
 ---
 
 ## GENERAL
@@ -64,7 +64,103 @@ SELECT INTO bekerja dengan menggabungkan dua operasi dalam satu perintah. Sepert
 ISO/IEC 9075 Database Language, dengan versi terbaru yang disebut SQL:2023.
 
 ## Compability
-SQL Server, MySQL, MariaDB, SQLite
+
+| Teknologi | Keterangan |
+|-----------|------------|
+| SQL Server, PostgreSQL | Mendukung |
+| MySQL, MariaDB, SQLite, Oracle | Sql select into
+ · MD
+Description
+
+Menyalin data ke tabel baru
+
+Date
+
+2026-12-29T09:00:00+07:00
+
+Title
+
+SQL SELECT INTO
+
+Group
+
+SQL
+
+Sorts
+
+1
+
+Terms
+
+programing
+
+Owner
+
+Nama Kamu
+
+General
+
+SELECT INTO membuat tabel baru dan mengisinya dengan hasil query.
+
+Attribute
+SELECT: kolom yang disalin
+INTO: nama tabel baru
+FROM: tabel asal
+WHERE: menyaring baris
+JOIN: menggabungkan tabel
+Example
+1. Semua kolom
+sql
+SELECT * INTO MahasiswaBackup FROM Mahasiswa;
+
+Membuat salinan data tabel.
+
+2. Kolom tertentu
+sql
+SELECT NIM, Nama INTO DaftarNama FROM Mahasiswa;
+
+Hanya dua kolom.
+
+3. Dengan WHERE
+sql
+SELECT * INTO MahasiswaTI FROM Mahasiswa
+WHERE Prodi = 'TI';
+
+Hanya mahasiswa TI.
+
+4. Dengan JOIN
+sql
+SELECT m.NIM, m.Nama, k.MataKuliah
+INTO RekapKRS
+FROM Mahasiswa m
+JOIN KRS k ON m.NIM = k.NIM;
+
+Hasil gabungan dua tabel.
+
+5. Struktur saja
+sql
+SELECT * INTO MahasiswaKosong FROM Mahasiswa
+WHERE 1 = 0;
+
+Tabel baru tanpa baris data.
+
+Security and Privacy
+
+Gunakan parameterized query untuk input pengguna, beri akun database hak akses seminimal mungkin, dan salin hanya kolom yang diperlukan.
+
+Technical Summary
+
+Tabel baru tidak boleh sudah ada. Constraint dan index tabel asal umumnya tidak ikut lengkap.
+
+Spesifications
+
+SQL distandardkan dalam ISO/IEC 9075. Sintaks tiap database bisa berbeda.
+
+Compability
+| Teknologi	| Keterangan |
+|-----------|------------|
+| SQL Server, PostgreSQL | Mendukung |
+| MySQL, MariaDB, SQLite, Oracle |	Pakai `CREATE TABLE ... AS SELECT` untuk tabel baru |
 
 ## Reference
 
