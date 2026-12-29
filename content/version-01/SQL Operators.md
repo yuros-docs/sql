@@ -3,7 +3,7 @@ date: 2026-12-2427T09:00:00 +0700
 title: SQL Operators
 group: SQL
 sorts: 48
-terms: query language
+terms: Query language
 owner: Arleska Nur Aprily
 description: Pengertian, Jenis, dan contoh penggunaan operator pada SQL
 ---
