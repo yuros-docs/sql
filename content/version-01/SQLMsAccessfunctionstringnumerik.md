@@ -1,20 +1,17 @@
 ---
 date: 2026-12-26T22:54:00+07:00
 title: "MS Access string and numerik functions"
-group: 3C
-sorts: 1
-terms: "programing"
+group: "SQL"
+sorts: 80
+terms: "Query Language"
 owner: Naura Tsabita
-description: dokumetasi Penjelasan fungsi string dan numerik
+description: "dokumetasi Penjelasan fungsi string dan numerik"
 ---
 
-# MS Access Function
-
 ## General
-## Definisi
 MS Access Function yaitu fungsi bawaan yang sudah tersedia di MS Access untuk mengolah teks, angka, dan tanggal
 
-## Atribut
+## Attribute
 ### Fungsi string MS Access
 #### 1. Asc
 fungsi Asc() untuk menampilkan nilai ASCII dari suaru karakter. parameter yang digunakan yaitu *character*. *character* ini wajib diisi dan nilai ASCII nya akan dikembalikan. jika terdapat lebih dari satu karakter, hanya karakter pertama yang menghasilkan nilai ASCII.
@@ -209,8 +206,9 @@ digunakan untuk menambahkan semua nilai yang ada dalam suatu kumpulan data.
 #### 18. Val
 digunakan untuk mengambil angka yang ada di dalam teks, lalu mengonversinya menjadi nilai numerik.
 
-## Contoh
-### Asc() Function
+## Example
+
+### code snipet 1
 ```
 SELECT Asc(CustomerName) AS NumCodeOfFirstChar
 FROM Customers;
@@ -218,7 +216,7 @@ FROM Customers;
 
 Pada kode tersebut, Asc() digunakan untuk mengetahui kode ASCII dari huruf pertama pada kolom CustomerName. Hasilnya ditampilkan dalam kolom NumCodeOfFirstChar.
 
-### Concat with &
+###  code snipet 2
 ```
 SELECT Address & ", " & PostalCode & ", " & City AS Address
 FROM Customers;
@@ -226,21 +224,21 @@ FROM Customers;
 
 pada kode tersebut, operator & berfungsi menyatukan data dari kolom alamat, kode pos, serta kota ke dalam satu rangkaian teks. Koma ditambahkan n di antara bagian-bagian tersebut supaya tampilannya lebih mudah dipahami.
 
-### InStr() Function
+### code snipet 3
 ```
 SELECT InStr("Customer", "t") AS MatchPosition;
 ```
 
 kode ini dapat digunakan untuk mengetahui letak huruf t di dalam kata Customer. Pencarian menghasilkan angka 4 sebab huruf itu muncul pertama kali pada urutan keempat.
 
-### Abs() Function
+###  code snipet 4
 ```
 SELECT Abs(-10) AS AbsoluteValue;
 ```
 
 kode ini untuk memperoleh nilai tanpa tanda dari sebuah bilangan. Dalam kode tersebut, angka -10 menjadi 10 setelah tanda minusnya dihapus.
 
-### Avg() Function
+###  code snipet 5
 ```
 SELECT Avg(Price) AS AveragePrice
 FROM Products;
@@ -248,15 +246,15 @@ FROM Products;
 
 kode ini untuk memperoleh nilai rata-rata harga seluruh entri pada kolom Price dalam tabel Products. Nilai hasil perhitungan tersebut ditampilkan menggunakan nama AveragePrice.
 
-## keamanan dan privasi 
+##  Security and Privacy
 Fungsi String dan Numerik pada MS Access lebih berfokus pada pengolahan teks dan angka, bukan untuk melindungi data. Namun, jika data yang diolah berisi informasi pribadi, penggunaannya tetap harus diperhatikan. Data tersebut sebaiknya tidak ditampilkan atau diberikan kepada orang yang tidak memiliki izin.
 
-## Ringkasan teknis
+## Technical Summary
 Fungsi MS Access menyediakan berbagai fungsi untuk memproses teks maupun angka. Fungsi String dipakai untuk mengubah atau mengatur teks, sementara fungsi Numerik berperan dalam menghitung dan mengolah nilai angka.
 
-## Kompatibilitas
+## Compability
 ditunjukan untuk Microsoft Access.
 
-## Refrensi
+## Reference
 - W3Schools. (n.d.). *MS Access functions*. https://www.w3schools.com/sql/sql_ref_msaccess.asp
 - TechOnTheNet. (n.d.). *Microsoft Access: AND operator*. https://www.techonthenet.com/access/functions/advanced/and.php
