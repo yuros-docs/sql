@@ -212,12 +212,11 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 
 ## Reference
 
-list of reference for documentation compilation, Use APA Style of citation
 
-- https://www.w3schools.com/sql/sql_check.asp
+W3Shools. (n.d). SQL CHECK Constraint. https://www.w3schools.com/sql/sql_check.asp
 
-- https://www.w3schools.com/sql/sql_default.asp
+-W3Schools. (n.d). SQL DEFAULT Constraint. https://www.w3schools.com/sql/sql_default.asp
 
-- https://www.w3schools.com/sql/sql_create_index.asp
+-W3Schools. (n.d). SQL CREATE INDEX https://www.w3schools.com/sql/sql_create_index.asp
 
 
