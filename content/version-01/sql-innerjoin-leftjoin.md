@@ -2,8 +2,8 @@
 date: 2026-12-25T10:00:00+07:00
 title: "SQL INNER JOIN dan LEFT JOIN"
 group: "SQL"
-sorts: 1
-terms: "programing"
+sorts: 28, 29
+terms: "query language"
 owner: puja rahma andini
 description: "Pengertian, sintaks dan 5 contoh kueri SQL INNER JOIN dan SQL LEFT JOIN"
 ---
