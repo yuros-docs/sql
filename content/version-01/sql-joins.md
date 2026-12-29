@@ -1,11 +1,11 @@
 ---
-date: 28-12-2026
-title: SQL Joins
-group: SQL
+date: 2026-12-28T20:38:00+07:00
+title: "SQL Joins"
+group: "SQL"
 sorts: 27
-terms: programing
+terms: "query language"
 owner: Alisa Andini Berliana Fitri
-description: Combining rows from two or more tables using SQL JOIN clauses
+description: "Combining rows from two or more tables using SQL JOIN clauses"
 ---
 
 ## General
@@ -120,7 +120,19 @@ INNER JOIN Pelanggan AS c ON o.IDPelanggan = c.IDPelanggan;
 
 ## Compability
 
-SQL JOIN adalah fitur fundamental dalam SQL yang tersedia di hampir semua sistem manajemen basis data relasional (RDBMS), termasuk namun tidak terbatas pada MySQL, PostgreSQL, Oracle Database, SQL Server, SQLite, IBM Db2, dan MariaDB. Sintaks spesifik serta perilakunya dapat sedikit berbeda di tiap sistem basis data, namun konsep penggabungan tabel bersifat universal dalam SQL.
+## Compability
+
+| Sistem Database (RDBMS) | Kompatibilitas SQL JOIN |
+| --- | --- |
+| MySQL | Tersedia |
+| PostgreSQL | Tersedia |
+| Oracle Database | Tersedia |
+| SQL Server | Tersedia |
+| SQLite | Tersedia |
+| IBM Db2 | Tersedia |
+| MariaDB | Tersedia |
+
+SQL `JOIN` adalah fitur fundamental dalam SQL yang tersedia di hampir semua sistem manajemen basis data relasional (RDBMS), tidak terbatas pada daftar di atas. Sintaks dan perilakunya dapat sedikit berbeda di tiap sistem, tetapi konsep penggabungan tabel bersifat universal dalam SQL.
 
 ## Reference
 
