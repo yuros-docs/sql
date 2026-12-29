@@ -253,6 +253,6 @@ ORDER BY Kota;
 | `UNION` | Alternatif untuk menggabungkan hasil dengan menghilangkan baris duplikat.
 
 ## Reference
-W3Schools Online Web Tutorials. (n.d.). W3Schools. Retrieved 27 December 2026, from https://www.w3schools.com/ 
+W3Schools Online Web Tutorials. (n.d.). W3Schools. Retrieved 27 December 2026, from https://www.w3schools.com/sql/sql_union_all.asp
 
 
