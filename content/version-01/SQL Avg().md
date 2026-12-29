@@ -1,9 +1,9 @@
 ---
-date: 2026-12-28T09:00:00+0700
+date: 2026-12-24T09:00:00+07:00
 title: SQL SUM()
 group: SQL
 sorts: 13
-terms: programing
+terms: query language
 owner: Aliffia Fitri Syaqillah
 description: Menjumlahkan nilai numerik dengan fungsi SUM() pada SQL
 ---
