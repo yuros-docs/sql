@@ -1,7 +1,7 @@
 ---
 date: 2026-12-24T09:00:00+07:00
 title: "SQL INSERT INTO SELECT"
-group: 3C
+group: SQL
 sorts: 63
 terms: "query language"
 owner: ALIFIA BUNGA HUMAIRA
