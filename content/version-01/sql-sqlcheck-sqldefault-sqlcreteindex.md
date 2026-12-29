@@ -1,15 +1,14 @@
 # SQL CHECK, SQL DEFAULT, SQL CREATE INDEX 
 | Properti | Nilai |
 | :--- | :--- |
-| date | 2026-12-27 |
+| date | 2026-12-27 T09: 00 : 00+07 : 00 |
 | title | SQL CHECK, SQL DEFAULT, SQL CREATE INDEX |
 | group | 3C |
-| sorts | 1 |
-| terms | "programing" |
+| sorts | 60, 61, 62 |
+| terms | programing |
 | owner | Sabrina Aulia Hafazah |
 | description | Penjelasan SQL CHECK, DEFAULT, dan CREATE INDEX |
 
-description: dokumentasi mengenai SQL CHECK, DEFAULT, dan CREATE INDEX
 ---
 
 ## General
@@ -202,7 +201,14 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 
 ## Compability
 
-SQL CHECK, DEFAULT, dan CREATE INDEX tersedia pada beberapa sistem manajemen database, seperti MySQL, SQL Server, dan lain-lain, meski fungsinya hampir sama, ada perbedaan dalam penulisan sintaksnya. 
+| fitur | MySQL | SQL Server |
+| --- | --- | --- |
+| CHECK | didukung | didukung |
+| DEFAULT | didukung | didukung |
+| CREATE INDEX | didukung | didukung |
+| UNIQUE INDEX | didukung | didukung |
+
+
 
 ## Reference
 
