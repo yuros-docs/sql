@@ -1,6 +1,7 @@
 ---
 date: 2026-12-24T09:00:00+07:00
 title: "SQL-Keyword-A-F"
+group: SQL
 sorts: 71
 terms: "query language"
 owner: Selly Chandra Kirana
@@ -155,11 +156,11 @@ ORDER BY OrderDate DESC;
 
 ## Compability
 
-Keyword dasar seperti AND, AS, BETWEEN, CASE, DESC, ADD, ALTER TABLE, dan CREATE TABLE jalan di hampir semua database populer (MySQL, PostgreSQL, SQL Server, Oracle, dan SQLite).
-
-Pengecualiannya:
-• FULL OUTER JOIN tidak ada langsung di MySQL (biasanya digabung pakai UNION), dan di SQLite baru didukung mulai versi 3.39.0.
-• BACKUP DATABASE hanya ada di SQL Server. Database lain pakai alat masing-masing (mysqldump, pg_dump, RMAN, atau .backup).
+| Fitur / Keyword | MySQL | PostgreSQL | SQL Server | Oracle | SQLite |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Keyword dasar (`AND`, `AS`, `BETWEEN`, `CASE`, `DESC`, `ADD`, `ALTER TABLE`, `CREATE TABLE`) | Didukung | Didukung | Didukung | Didukung | Didukung |
+| `FULL OUTER JOIN` | Tidak didukung langsung (pakai `UNION`) | Didukung | Didukung | Didukung | Didukung (mulai v3.39.0) |
+| `BACKUP DATABASE` | Tidak didukung (pakai `mysqldump`) | Tidak didukung (pakai `pg_dump`) | Didukung | Tidak didukung (pakai `RMAN`) | Tidak didukung (pakai `.backup`) |
 
 ## Reference
 
