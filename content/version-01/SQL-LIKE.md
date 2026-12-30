@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27
+date: 2026-12-27T16:45:00+07:00
 title: "SQL LIKE"
 group: "SQL"
 sorts: 22
@@ -93,7 +93,14 @@ Dokumentasi sumber tidak menjelaskan dampak khusus terhadap keamanan maupun priv
 Tidak ada spesifikasi khusus yang diberikan oleh sumber.
 
 ## Compatibility
-Kepekaan terhadap huruf besar dan kecil bergantung pada database dan pengaturannya.
+
+| Database | Kompatibilitas | Keterangan |
+|----|----|----|
+| MySQL | Didukung | Umumnya tidak membedakan huruf besar dan kecil, tergantung collation. |
+| PostgreSQL | Didukung | `LIKE` membedakan huruf besar dan kecil. Gunakan `ILIKE` agar tidak membedakan. |
+| SQL Server | Didukung | Kepekaan huruf bergantung pada collation. |
+| Oracle | Didukung | `LIKE` secara bawaan membedakan huruf besar dan kecil. |
+| SQLite | Didukung | Secara bawaan tidak membedakan huruf besar dan kecil untuk karakter ASCII. |
 
 ## Reference
 - W3Schools. (n.d.). *SQL LIKE operator*. https://www.w3schools.com/sql/sql_like.asp
