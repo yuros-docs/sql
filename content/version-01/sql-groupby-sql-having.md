@@ -30,28 +30,28 @@ ORDER BY: Mengurutkan hasil query.
 
 
 
-###  code snipet 1
+###   Contoh 1: Menghitung Jumlah Mahasiswa Berdasarkan Jurusan
 SELECT jurusan, COUNT(*) AS jumlah_mahasiswa
 
 FROM mahasiswa
 
 GROUP BY jurusan;
 
-###  code snipet 2
+###  Contoh 2: Menghitung Total Nilai Berdasarkan Jurusan
 SELECT jurusan, SUM(nilai) AS total_nilai
 
 FROM mahasiswa
 
 GROUP BY jurusan;
 
-###  code snipet 3
+###  Contoh 3: Menghitung Rata-Rata Nilai Berdasarkan Jurusan
 SELECT jurusan, AVG(nilai) AS rata_rata
 
 FROM mahasiswa
 
 GROUP BY jurusan;
 
-###  code snipet 4
+###  Contoh 4: Menampilkan Nilai Tertinggi Berdasarkan Jurusan
 SELECT jurusan, MAX(nilai) AS
 
 nilai_tertinggi
@@ -62,7 +62,7 @@ GROUP BY jurusan
 
 HAVING MAX(nilai) >= 90;
 
-###  code snipet 5
+###  Contoh 5: Menampilkan Rata-Rata Nilai Mahasiswa Angkatan 2026
 SELECT jurusan, AVG(nilai) AS rata_rata
 
 FROM mahasiswa
@@ -100,7 +100,3 @@ Klausa SQL GROUP BY dan SQL HAVING digunakan dalam pengelompokan dan penyaringan
 W3Schools. (n.d.). SQL GROUP BY statement. https://www.w3schools.com/sql/sql_groupby.asp 
 
 W3Schools. (n.d.). SQL HAVING clause. https://www.w3schools.com/sql/sql_having.asp
-
-
-
-
