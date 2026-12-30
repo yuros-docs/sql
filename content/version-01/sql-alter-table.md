@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29
+date: 2026-12-24T09:00:00+07:00.
 title: "SQL Alter Table"
 group: "SQL"
-sorts: 118
-terms: "programing"
+sorts: 54
+terms: "Database"
 owner: Mutia Irzaini Rahma
 description: "Cara mengubah struktur tabel yang sudah ada dengan perintah ALTER TABLE"
 ---
