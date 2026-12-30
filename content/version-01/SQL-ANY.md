@@ -1,12 +1,12 @@
-| | |
-|---|---|
-| **date** | 2026-12-29 T09:00:00+07:00|
-| **title** | SQL ANY |
-| **group** | SQL |
-| **sorts** | 39 |
-| **terms** | programing |
-| **owner** | Muhamad Zulfi Alfa Rhizzi |
-| **description** | Penjelasan umum, sintaks, contoh penerapan, keamanan, dan kompatibilitas operator SQL ANY. |
+---
+date: 2026-12-24T09:00:00+07:00
+title: "SQL ANY"
+group: "SQL"
+sorts: 39
+terms: "database"
+owner: Muhamad Zulfi Alfa Rhizzi
+description: "Penjelasan umum, sintaks, contoh penerapan, keamanan, dan kompatibilitas operator SQL ANY."
+---
 
 ## General
 Operator ANY pada SQL membandingkan satu nilai ekspresi di sisi kiri dengan setiap nilai hasil subquery di sisi kanan secara satu per satu. Kondisi bernilai TRUE jika minimal satu perbandingan memenuhi syarat, dan wajib dipasangkan dengan operator perbandingan standar (=, <>, !=, >, >=, <, <=).
@@ -90,6 +90,13 @@ Subquery ngehasilin 42, dan semua produk di Products 1–4 tidak sama dengan 42,
 - Hati-hati NULL & daftar kosong. Jadi Kalau hasil di dalam kurung kosong, ANY tidak meloloskan barisnya kalau ada NULL, hasilnya bisa ketahan di WHERE.
 - Pengaruh ke kecepatan. Kolom yang sering dipakai ngecek (`ProductID`, `Price`, `Quantity`) idealnya punya indeks biar database tidak muter terlalu berat.
 
+## Specifications
+
+- Sintaks: ekspresi operator ANY (subquery).
+- Operator yang dipakai: =, <>, !=, >, >=, <, <=.
+- Subquery mengembalikan satu kolom.
+- SOME adalah padanan dari ANY.
+
 ## Compatibility
 | Sistem/Database |Status | Catatan singkat |
 |--- |--- |--- |
@@ -101,4 +108,3 @@ Subquery ngehasilin 42, dan semua produk di Products 1–4 tidak sama dengan 42,
 
 ## Reference
 W3Schools. (n.d.). *SQL ANY and ALL operators*. W3Schools Online Web Tutorials. https://www.w3schools.com/sql/sql_any_all.asp
- 
