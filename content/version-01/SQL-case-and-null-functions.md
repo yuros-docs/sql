@@ -3,9 +3,9 @@ date: 2026-12-27T05:00:00+07:00
 title: "SQL CASE and SQL Null Functions"
 group: 3C
 sorts: 37
-terms: "programming"
+terms: "database"
 owner: Meta Prihatini Nurdin (1251170092)
-description: Transliterasi dan 5 contoh penggunaan pernyataan SQL CASE Expression dan SQL NULL Functions"
+description: Transliterasi dan 5 contoh penggunaan SQL CASE Expression dan SQL NULL Functions"
 ---
 
 ## General
@@ -112,6 +112,15 @@ FROM Customers;
 - Dialek SQL: Standar ANSI SQL (untuk `CASE` dan `COALESCE()`), serta ekstensi spesifik DBMS (`IFNULL()` di MySQL, `ISNULL()` di SQL Server, `NVL()` di Oracle, `IsNull()`/`IIf()` di MS Access).
 - Nilai kembalian: Tipe data menyesuaikan ekspresi atau nilai alternatif yang didefinisikan di dalam klausa `THEN`, `ELSE`, atau parameter `alt`.
 
+## Compatibility
+
+| Fitur | MySQL | PostgreSQL | SQL Server | Oracle | SQLite |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| `CASE` Expression | Ya | Ya | Ya | Ya | Ya |
+| `COALESCE()` | Ya | Ya | Ya | Ya | Ya |
+| `IFNULL()` / `ISNULL()` / `NVL()` | `IFNULL()` | `COALESCE()` | `ISNULL()` | `NVL()` | `IFNULL()` |
+```[cite: 9]
+```
 ## Reference
 - W3Schools. (2026). *SQL Case Expression*. Diambil 27 Desember 2026, dari [https://www.w3schools.com/sql/sql_case.asp]
 - W3Schools. (2026). *SQL NULL Functions*. Diambil 27 Desember 2026, dari  [https://www.w3schools.com/sql/sql_isnull.asp]
