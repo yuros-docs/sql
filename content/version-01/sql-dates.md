@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27 T09:00:00+07:00
+date: 2026-12-27T09:00:00+07:00
 title: "SQL Dates"
 group: "SQL"
 sorts: 63
@@ -68,6 +68,7 @@ FROM acara;
 
 
 ## Spesifications
+- Bahasa: SQL
 
 ## Compability
 Kebutuhan | SQL Server | MySQL |
