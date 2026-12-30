@@ -249,6 +249,9 @@ kode ini untuk memperoleh nilai rata-rata harga seluruh entri pada kolom Price d
 ##  Security and Privacy
 Fungsi String dan Numerik pada MS Access lebih berfokus pada pengolahan teks dan angka, bukan untuk melindungi data. Namun, jika data yang diolah berisi informasi pribadi, penggunaannya tetap harus diperhatikan. Data tersebut sebaiknya tidak ditampilkan atau diberikan kepada orang yang tidak memiliki izin.
 
+## Spesifications
+tidak memilik spesifikasi khusus.
+
 ## Technical Summary
 Fungsi MS Access menyediakan berbagai fungsi untuk memproses teks maupun angka. Fungsi String dipakai untuk mengubah atau mengatur teks, sementara fungsi Numerik berperan dalam menghitung dan mengolah nilai angka.
 
