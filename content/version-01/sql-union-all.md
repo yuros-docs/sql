@@ -231,6 +231,14 @@ ORDER BY Kota;
 
 ## Security and Privacy
 
+| Aspek | Risiko | Langkah Pencegahan |
+| --- | --- | --- |
+| Perubahan data | `UNION ALL` hanya membaca data dan tidak mengubah isi tabel | Berikan hak `SELECT` saja jika tidak perlu hak lain |
+| Hak akses | Data dapat dibaca oleh pengguna yang tidak berkepentingan | Terapkan prinsip hak akses minimum |
+| Data pribadi | Kolom seperti `NamaKontak` dapat ikut tampil | Pilih hanya kolom yang diperlukan; hindari `SELECT *` |
+| *SQL injection* | `UNION` kerap disalahgunakan untuk mengambil data dari tabel lain | Gunakan *prepared statement* dan validasi masukan |
+| Pesan galat | Galat basis data dapat membocorkan struktur tabel | Tampilkan pesan umum kepada pengguna |
+
 ## Technical Summary
 
 - `UNION ALL` menggabungkan hasil dari dua atau lebih perintah `SELECT`.
@@ -239,6 +247,19 @@ ORDER BY Kota;
 - Semua baris tetap ditampilkan, termasuk baris duplikat.
 - `WHERE` dapat digunakan untuk menyaring data sebelum digabungkan.
 - `ORDER BY` dapat digunakan untuk mengurutkan hasil gabungan.
+
+## Spesifications
+
+| Spesifikasi | Keterangan |
+| --- | --- |
+| Standar | ISO/IEC 9075-2:2023 (SQL/Foundation) |
+| Jenis operator | Operator himpunan |
+| Sintaks | `SELECT ... UNION ALL SELECT ...` |
+| Jumlah kolom | Sama pada setiap `SELECT` |
+| Tipe data | Kompatibel pada posisi kolom yang sama |
+| Nama kolom hasil | Umumnya mengikuti `SELECT` pertama |
+| Baris duplikat | Dipertahankan |
+| Pengurutan | Satu `ORDER BY` di akhir query |
 
 ## Compability
 
