@@ -33,42 +33,42 @@ Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator WHERE:
 
 ###  Contoh 1
 Mencari produk dengan rentang harga
-
+```
 SELECT *
 FROM Products
 WHERE Price BETWEEN 10 AND 50; 
-
+```
 
 ###  Contoh 2
 Menggunakan pelanggan dari beberapa negara
-
+```
 SELECT *
 FROM Customers
 WHERE Country IN ('France', 'Italy', 'Spain');
-
+```
 ###  Contoh 3
 Mencari data yg kosong
-
+```
 SELECT *
 SELECT *
 FROM Customers
 WHERE PostalCode IS NULL;
-
+```
 ###  Contoh 4
 Mencari nama berdasarkan akhiran
-
+```
 SELECT *
 FROM Customers
 WHERE CustomerName LIKE '%a';
-
+```
 ###  Contoh 5
 Mengurutkan hasil yang sudah disaring
-
+```
 SELECT CustomerName, City
 FROM Customers
 WHERE Country = 'Brazil'
 ORDER BY CustomerName;
-
+```
 ## Security and Privacy
 operator WHERE  digunakan buat nyaring data berdasarkan beberapa kondisi. Tapi, tidak mengatur hak akses database. 
 
