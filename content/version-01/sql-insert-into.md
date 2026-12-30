@@ -1,10 +1,11 @@
+- - -
 ### Title : SQL INSERT INTO 
 ### group : SQL
 ### Sort  : 1
 ### Terms : SQL, INSERT INTO 
 ### Owner : Naura Poppy Kirana
 ### Description : Dokumentasi perintah INSERT INTO
-
+- - -
 
 # SQL INSERT INTO Statement
 ### Definisi
