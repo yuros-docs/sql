@@ -2,8 +2,8 @@
 date: 2026-12-24T09:00:00+07:00
 title: "SQL CHECK, DEFAULT, CREATE INDEX"
 group: "3C"
-sorts: "60, 61, 62"
-terms: "programing"
+sorts: "60"
+terms: "database"
 owner: "Sabrina Aulia Hafazah"
 description: "Dokumemntasi penjelasan SQL CHECK, DEFAULT, CREATE INDEX"
 ---
@@ -203,10 +203,8 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 | UNIQUE INDEX | didukung | didukung |
 
 ## Reference
--W3Shools. (n.d). SQL CHECK Constraint. https://www.w3schools.com/sql/sql_check.asp
+-W3Schools. (n.d.). SQL Check constraint. https://www.w3schools.com/sql/sql_check.asp
 
--W3Schools. (n.d). SQL DEFAULT Constraint. https://www.w3schools.com/sql/sql_default.asp
+-W3Schools. (n.d.). SQL Default constraint. https://www.w3schools.com/sql/sql_default.asp
 
--W3Schools. (n.d). SQL CREATE INDEX https://www.w3schools.com/sql/sql_create_index.asp
-
-
+-W3Schools. (n.d.). SQL Create index https://www.w3schools.com/sql/sql_create_index.asp
