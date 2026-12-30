@@ -1,9 +1,9 @@
 ---
-date: 2026-12-24
+date: 2026-12-24T09:00:00+07:00.
 title: "SQL Drop Table"
 group: "SQL"
-sorts: 2
-terms: "programing"
+sorts: 53
+terms: "Programing"
 owner: Mutia Irzaini Rahma
 description: "Cara menghapus tabel dari database dengan perintah DROP TABLE"
 ---
