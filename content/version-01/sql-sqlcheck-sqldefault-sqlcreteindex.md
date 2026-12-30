@@ -1,14 +1,11 @@
-# SQL CHECK, SQL DEFAULT, SQL CREATE INDEX 
-| Properti | Nilai |
-| :--- | :--- |
-| date | 2026-12-27 T09: 00 : 00+07 : 00 |
-| title | SQL CHECK, SQL DEFAULT, SQL CREATE INDEX |
-| group | 3C |
-| sorts | 60, 61, 62 |
-| terms | programing |
-| owner | Sabrina Aulia Hafazah |
-| description | Penjelasan SQL CHECK, DEFAULT, dan CREATE INDEX |
-
+---
+date: 2026-12-24T09:00:00+07:00
+title: "SQL CHECK, DEFAULT, CREATE INDEX"
+group: "3C"
+sorts: "60, 61, 62"
+terms: "programing"
+owner: "Sabrina Aulia Hafazah"
+description: "Dokumemntasi penjelasan SQL CHECK, DEFAULT, CREATE INDEX"
 ---
 
 ## General
@@ -64,11 +61,10 @@ Mempunyai karakteristik berikut :
 -dapat mempengaruhi kecepatan proses, penambahan, perubahan, dan penghapusan data karena indeks, juga perlu diperbarui 
 
 ## Example
-
 Berikut 5 contoh penggunaan SQL Check, SQL Default, dan SQL Create Index 
 
 ###  code snipet 1 -- CHECK CONSTRAINT pada CREATE TABEL 
-
+```
 Pada contoh ini cara membuat CHECK Constraint ketika tabel dibuat. Pada contoh ini, kolom 'Age' mempuunyai batasan usia mahasiswa harus minimal 19 tahun 
 
         CREATE TABLE Mahasiswa 
@@ -80,9 +76,10 @@ Pada contoh ini cara membuat CHECK Constraint ketika tabel dibuat. Pada contoh i
                 Age int CHECK (Age >= 19)
 
         );        
+```
 
 ###  code snipet 2 -- DEFAULT Constraint pada CREATE TABLE
-
+```
 Contoh dibawah ini membuat tabel Mahasiswa dengan nilai default aktif pada kolom Status. Kalau pengguna tidak memasukkan nilai status ketika menambahkan data, sistem akan menggunakan nilai aktif 
 
         CREATE TABLE (
@@ -96,9 +93,10 @@ Contoh dibawah ini membuat tabel Mahasiswa dengan nilai default aktif pada kolom
                 Status varchar(50) DEFAULT 'Aktif'
 
         );
+```
 
 ###  code snipet 3 -- SQL CREATE INDEX  pada satu kolom 
-
+```
 Contoh berikut membuat indeks bernama idx_name pada kolom Name dalam tabel Mahasiswa. Indeks ini membantu mempercepat pencarian berdasarkan nama Mahasiswa 
 
             CREATE INDEX idx_name
@@ -106,17 +104,19 @@ Contoh berikut membuat indeks bernama idx_name pada kolom Name dalam tabel Mahas
             ON Mahasiswa (Name);
 
     indeks ini termasuk non-unique index sehingga nilai yang sama tetap diperbolehkan.
+```
 
 ###  code snipet 4 -- SQL CREATE UNIQUE INDEX 
-
+```
 contoh berikut membuat indeks unik pada kolom NIM. Indeks ini memastikan bahwa setiap mahasiswa memiliki NIM yang berbeda.
 
         CREATE UNIQUE INDEX idx_NIM
 
         ON Mahasiswa (NIM) 
+```
 
 ###  code snipet 5 --SQL Alter table untuk menambahkan Check dan Default 
-
+```
 contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel yang sudah dibuat sebelumnya
 
         ALTER TABLE Mahasiswa
@@ -130,9 +130,9 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
         ADD CONSTRAINT df_Status
 
         DEFAULT 'Aktif' FOR Status; 
+```
 
 ## Security and Privacy
-
 **SQL CHECK** 
 
 -membantu mencegah masuknya data yang tidak sesuai dengan aturan
@@ -158,7 +158,6 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 -pengaturan hak akses terhadap database tetap diperlukan agar pengguna yang tidak berwenang tidak dapat mengakses atau mengubah data 
 
 ## Technical Summary
-
 **SQL CHECK**, memvalidasi data berdasarkan kondisi tertentu 
 
 **SQL DEFAULT**, memberikan nilai otomatis pada kolom
@@ -172,9 +171,7 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 **SQL DROP INDEX**, menghapus indeks 
 
 ## Spesifications
-
 **1.SQL CHECK**
-
 -menggunakan ekspresi logika untuk memeriksa nilai
 
 -menggunakan operator perbandingan seperti =, >, <, >=, dan <=
@@ -184,13 +181,11 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 -bisa diterapkan pada satu atau lebih kolom
 
 **2.SQL DEAFULT**
-
 -mendukung nilai default berupa ngka, teks, dan tanggal sesuai tipe data kolom
 
 -perilaku ketika nilai NULL dimasukkan bergantung pada perintah INSERT dan definisi kolom
 
 **3.SQL CREATE INDEX**
-
 -mendukung indeks satu kolom
 
 -mendukung unique dan no-unique index
@@ -200,7 +195,6 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 - -kinerja indeks dipengaruhi oleh jumlah data, struktur indeks, dan pola pencarianl;
 
 ## Compability
-
 | fitur | MySQL | SQL Server |
 | --- | --- | --- |
 | CHECK | didukung | didukung |
@@ -208,12 +202,8 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 | CREATE INDEX | didukung | didukung |
 | UNIQUE INDEX | didukung | didukung |
 
-
-
 ## Reference
-
-
-W3Shools. (n.d). SQL CHECK Constraint. https://www.w3schools.com/sql/sql_check.asp
+-W3Shools. (n.d). SQL CHECK Constraint. https://www.w3schools.com/sql/sql_check.asp
 
 -W3Schools. (n.d). SQL DEFAULT Constraint. https://www.w3schools.com/sql/sql_default.asp
 
