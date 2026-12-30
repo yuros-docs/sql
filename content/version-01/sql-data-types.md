@@ -406,14 +406,33 @@ SELECT * FROM Koleksi;
 - `DATETIME`: menyimpan tanggal pengadaan buku.
 - `YESNO`: menyimpan status ketersediaan buku dengan nilai Yes atau No.
 
-### Security and Privacy
+## Security and Privacy
 
-### Technical Summary
+- Validasi data, gunakan tipe data dan ukuran kolom yang sesuai agar data yang dimasukkan sesuai format.
+- Perlindungan data, lindungi informasi pribadi dan batasi akses hanya kepada pengguna yang berwenang.
+- Pengelolaan data, lakukan pencadangan secara berkala dan berhati-hati saat mengubah atau menghapus data.
+
+## Technical Summary
 Tipe data saat tabel dibuat menggunakan perintah CREATE TABLE. MySQL, SQL Server, dan MS Access memiliki pilihan tipe data yang berbeda disesuaikan dengan jenis nilai yang akan disimpan, seperti teks, angka, tanggal, atau data biner.
 
-### Specifications
+## Spesifications
 
-### Compability
+| Spesifikasi | Keterangan |
+|---|---|
+| Sistem database | MySQL, SQL Server, dan MS Access. |
+| Kelompok tipe data | String, numerik, tanggal dan waktu, serta tipe khusus. |
+| Ukuran data | Memiliki batas ukuran dan rentang nilai yang berbeda. |
+| Penerapan | Ditentukan saat membuat tabel dengan `CREATE TABLE`. |
+
+## Compability
+
+| Kebutuhan | MySQL | SQL Server | MS Access |
+|---|---|---|---|
+| Teks | `VARCHAR` | `VARCHAR` | `Text` |
+| Angka | `INT` | `INT` | `Integer` |
+| Desimal | `DECIMAL` | `DECIMAL` | `Currency` |
+| Tanggal | `DATE` | `DATE` | `Date/Time` |
+| Logika | `BOOLEAN` | `BIT` | `Yes/No` |
 
 ## Reference
 
