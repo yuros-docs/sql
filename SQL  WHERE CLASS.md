@@ -32,7 +32,7 @@ Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator WHERE:
 ## Example
 
 ###  Contoh 1
-
+```
 SELECT
     CustomerID,
     CustomerName,
@@ -41,11 +41,18 @@ SELECT
     City,
     Country
 FROM Customers
-WHERE CustomerName = Alfreds Futterkiste;
-
+WHERE CustomerName IN (
+    'Alfreds Futterkiste',
+    'Ana Trujillo Emparedados y helados',
+    'Antonio Moreno Taquería',
+    'Around the Horn',
+    'Berglunds snabbköp'
+)
+ORDER BY CustomerName ASC;
+```
 ###  Contoh 2
 Menggunakan pelanggan dari beberapa negara
-
+```
 SELECT
     CustomerID,
     CustomerName,
@@ -56,30 +63,30 @@ SELECT
 FROM Customers
 WHERE CustomerName LIKE 'A%'
 ORDER BY CustomerName ASC;
-
+```
 ###  Contoh 3
 Mencari data yg kosong
-
+```
 SELECT *
 SELECT *
 FROM Customers
 WHERE PostalCode IS NULL;
-
+```
 ###  Contoh 4
 Mencari nama berdasarkan akhiran
-
+```
 SELECT *
 FROM Customers
 WHERE CustomerName LIKE '%a';
-
+```
 ###  Contoh 5
 Mengurutkan hasil yang sudah disaring
-
+```
 SELECT CustomerName, City
 FROM Customers
 WHERE Country = 'Brazil'
 ORDER BY CustomerName;
-
+```
 ## Security and Privacy
 operator WHERE  digunakan buat nyaring data berdasarkan beberapa kondisi. Tapi, tidak mengatur hak akses database. 
 
