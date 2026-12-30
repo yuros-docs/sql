@@ -3,7 +3,7 @@ date: 2026-12-28T09:30:00+07:00
 title: "MySQL Functions: String Functions (ASCII hingga UPPER)"
 group: "MySQL"
 sorts: 67
-terms: "sql"
+terms: "database"
 owner: Muhamad Rayhan Athallah
 description: "Dokumentasi lengkap mengenai fungsi-fungsi manipulasi string pada MySQL mulai dari ASCII hingga UPPER beserta contoh penggunaan dan kompatibilitasnya."
 ---
