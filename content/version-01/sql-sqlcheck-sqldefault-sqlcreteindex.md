@@ -5,9 +5,9 @@
 | title | SQL CHECK, SQL DEFAULT, SQL CREATE INDEX |
 | group | 3C |
 | sorts | 60, 61, 62 |
-| terms | programing |
+| terms | query languange |
 | owner | Sabrina Aulia Hafazah |
-| description | Penjelasan SQL CHECK, DEFAULT, dan CREATE INDEX |
+| description | Dokumentasi penjelasan SQL CHECK, DEFAULT, dan CREATE INDEX |
 
 ---
 
