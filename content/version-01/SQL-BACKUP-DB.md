@@ -1,9 +1,9 @@
 ---
-date: 2026-12-26
+date: 2026-12-24T09:00:00+07:00
 title: "SQL BACKUP DATABASE"
 group: "SQL"
 sorts: 3
-terms: "programing"
+terms: "database"
 owner: Salsabila Lutfiyah Azizah (1251170094-3C)
 description: "Transliterasi dan 5 contoh penggunaan pernyataan SQL BACKUP DATABASE"
 ---
@@ -71,4 +71,4 @@ Sintaks `BACKUP DATABASE ... TO DISK` merupakan perintah pencadangan native pada
 | PostgreSQL | Tidak didukung sebagai sintaks SQL | `pg_dump` / `pg_basebackup` |
 
 ## Reference
-SQL BACKUP DATABASE Statement. W3Schools. Diambil 26 Desember 2026, dari https://www.w3schools.com/sql/sql_backup_db.asp
+SQL BACKUP DATABASE Statement. (t.t.). W3Schools. Diambil 26 Desember 2026, dari https://www.w3schools.com/sql/sql_backup_db.asp
