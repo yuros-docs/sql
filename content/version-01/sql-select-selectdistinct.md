@@ -57,9 +57,11 @@ Fungsi perintah SQL Select digunakan untuk mengambil data dari database, sehingg
 Pada penggunaan SQL Select Distinct terdapat sedikit masalah teknis dalam performanya apabila digunakan pada tabel dan jumlah data yang besar. Apabila SQL digunakan pada tabel dan jumlah data yang lebih besar maka SQL perlu memeriksa setiap baris yang terdapat nilai ganda, dan untuk memeriksa itu memerlukan waktu yang lebih lama, serta memakan sumber daya komputasi. Besar dampak performa SQL Select Distinct tergantung dengan seberapa besar datasetnya. 
 
 ## Compability
-Kompatibilitas fungsi perintah SELECT dan SELECT DISTINCT dapat di pakai pada database umum. Tetapi penggunaan COUNT(DISTINCT Column) tidak bisa digunakan pada Microsoft Access. Karena Ms. Access tidak mendukung penggunaan perintah tersebut maka terdapat contoh statement untuk penggunaan Count Distinct pada Ms. Access, yaitu: 
-SELECT Count(*) AS DistinctCountries 
-FROM (SELECT DISTINCT Country FROM Customers);
+|Perintah| database umum | Microsoft Acces | Keterangan |
+|---|---|---|---|
+| SELECT | didukung | didukung| mengambil data dari tabel |
+| SELECT DISTINCT | didukung | didukung | mengambil data unik (tanpa duplikat)|
+| COUNT (DISTINCT Column) | didukung | tidak didukung | menghitung jumlah data unik |
 
 ### **Reference**
 [RevoU. (n.d.). *Penggunaan SQL SELECT, fungsi, dan contohnya.*](https://www.revou.co/id/panduan-teknis/sql-select)
