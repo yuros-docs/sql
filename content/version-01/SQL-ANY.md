@@ -97,7 +97,7 @@ Subquery ngehasilin 42, dan semua produk di Products 1–4 tidak sama dengan 42,
 - Subquery mengembalikan satu kolom.
 - SOME adalah padanan dari ANY.
 
-## Compatibility
+## Compability
 | Sistem/Database |Status | Catatan singkat |
 |--- |--- |--- |
 | MySQL/MariaDB | Tersedia | Bisa pakai `=`, `>`, `<`, `<>` bareng ANY di dalam kurung |
