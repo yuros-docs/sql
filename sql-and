@@ -1,8 +1,8 @@
 ---
-date: 2026-12-29
+date: 2026-12-29t09.00+07.00
 title: SQL AND OPERATOR
 group: SQL
-sorts: 1
+sorts: 7
 terms: AND
 owner: Fiona Ardelia Syafa
 description: Dokumentasi mengenai operator AND dalam SQL, meliputi pengertian, fungsi, sintaks, cara kerja, serta contoh penggunaannya untuk menggabungkan beberapa kondisi pencarian yang harus terpenuhi secara bersamaan.
