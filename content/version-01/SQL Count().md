@@ -32,7 +32,7 @@ WHERE condition;
 | COUNT(column_name) | Mengabaikan nilai NULL pada kolom yang dihitung. |
 | COUNT(DISTINCT column_name) | Mengabaikan nilai NULL dan hanya menghitung satu kali nilai yang sama. |
 
-### Example
+## Example
 Contoh: sebuah toko memiliki daftar produk dan ingin mengetahui jumlah datanya tanpa menghitung satu per satu. Berikut tabel Products:
 
 | ProductID | ProductName | SupplierID | CategoryID | Unit | Price |
