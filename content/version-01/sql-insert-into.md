@@ -1,4 +1,5 @@
 - - -
+### date  : 2026-12-26T09:00:00+07:00
 ### Title : SQL INSERT INTO 
 ### group : SQL
 ### Sort  : 1
@@ -8,7 +9,7 @@
 - - -
 
 # SQL INSERT INTO Statement
-### Definisi
+## General
 Perintah INSERT INTO digunakan untuk menambahkan data atau record baru ke dalam sebuah tabel di database.
 Dalam SQL, ada beberapa cara untuk menggunakan perintah INSERT INTO, tergantung pada data yang ingin dimasukkan.
 
@@ -135,7 +136,8 @@ VALUES
 ('Siti Rahma', 'Siti', 'Jl. Mawar No. 10', 'Semarang', '50123', 'Indonesia');
 
 setiap kelompok data dipisahkan menggunakan tanda koma (,). Dengan begitu, SQL dapat membedakan satu data dengan data lainnya.
-### Attribute
+
+## Attribute
 Beberapa elemen penting yang digunakan dalam perintah INSERT INTO:
 
 INSERT INTO: Perintah untuk menambahkan data baru ke dalam tabel.
@@ -149,7 +151,8 @@ Nama Kolom: Menentukan kolom yang akan menerima data.
 AUTO_INCREMENT: Fitur yang memungkinkan database menghasilkan nilai angka secara otomatis untuk suatu kolom.
 
 NULL: Menunjukkan bahwa suatu kolom tidak memiliki nilai yang diberikan.
-### Example
+
+## Example
 ### Code Snippet 1 — Menambahkan Data Mahasiswa
 sql
 
@@ -187,7 +190,7 @@ VALUES
 ('P003', 'Salsa Putri', 'Bogor');
 
 digunakan untuk menambahkan tiga data pelanggan sekaligus ke dalam tabel Pelanggan. Setiap kelompok data dipisahkan menggunakan tanda koma agar SQL dapat membedakan setiap record.
-###  5. Menambahkan Data Transaksi
+### Code Snippet 5 - Menambahkan Data Transaksi
 sql
 
 INSERT INTO Transaksi
@@ -196,15 +199,40 @@ VALUES
 ('TR001', 'Andi Saputra', 150000);
 
 Pada contoh ini, saya menambahkan data transaksi baru ke dalam tabel Transaksi. Data yang dimasukkan berupa nomor transaksi, nama pembeli, dan total belanja.
-### Security and Privacy
+
+## Security and Privacy
 Security and Privacy
 
 Perintah INSERT INTO digunakan untuk menambahkan data ke dalam database. Oleh karena itu, data yang dimasukkan perlu diperhatikan agar tidak menyimpan informasi yang tidak seharusnya.
 
 Jika data berasal dari input pengguna, penggunaan prepared statements atau parameterized queries dapat membantu mencegah SQL Injection.
-### Compatibility
+
+## Technical Summary
+INSERT INTO merupakan perintah SQL yang digunakan untuk menambahkan data atau record baru ke dalam sebuah tabel pada database. Perintah ini dapat digunakan dengan menuliskan nama kolom terlebih dahulu atau langsung memasukkan nilai sesuai urutan kolom yang tersedia di dalam tabel.
+
+SQL juga memungkinkan penambahan data hanya pada kolom tertentu maupun memasukkan beberapa record sekaligus dalam satu perintah. Dalam penggunaannya, VALUES digunakan untuk menentukan nilai yang akan dimasukkan ke setiap kolom.
+
+Selain itu, fitur seperti AUTO_INCREMENT dapat membantu database membuat nilai secara otomatis, sedangkan NULL digunakan untuk menunjukkan bahwa suatu kolom tidak memiliki nilai. Dengan demikian, INSERT INTO memudahkan proses penambahan data ke dalam database sesuai kebutuhan.
+
+## Specifications
+- Bahasa: SQL (Structured Query Language).
+- Perintah: INSERT INTO.
+- Fungsi: Menambahkan data atau record baru ke dalam tabel database.
+- Klausa VALUES: Digunakan untuk menentukan nilai yang akan dimasukkan ke dalam kolom.
+- Nama Tabel: Menentukan tabel tujuan tempat data akan ditambahkan.
+- Nama Kolom: Menentukan kolom yang akan menerima data.
+- Penentuan Kolom: Dapat dilakukan dengan menuliskan nama kolom atau mengikuti urutan kolom pada tabel.
+- Data yang Dimasukkan: Nilai harus sesuai dengan tipe data dan aturan masing-masing kolom.
+- Penambahan Data Tertentu: Memungkinkan pengisian hanya pada beberapa kolom selama kolom lainnya memenuhi aturan tabel.
+- Multiple Row Insert: Memungkinkan penambahan beberapa record sekaligus dalam satu perintah.
+- AUTO_INCREMENT: Memungkinkan database menghasilkan nilai angka secara otomatis pada kolom tertentu.
+- NULL: Digunakan untuk menunjukkan tidak adanya nilai pada suatu kolom, jika kolom tersebut mengizinkannya.
+- Keamanan: Penggunaan prepared statements atau parameterized queries disarankan untuk menghindari SQL Injection ketika data berasal dari input pengguna.
+
+## Compatibility
 Perintah INSERT INTO merupakan bagian dari SQL yang digunakan pada berbagai sistem database relasional. Namun, beberapa fitur dan detail sintaks dapat berbeda tergantung pada sistem database yang digunakan.
-### Reference
+
+## Reference
 W3Schools. (n.d.). SQL INSERT INTO Statement. https://www.w3schools.com/sql/sql_insert.asp
 
 
