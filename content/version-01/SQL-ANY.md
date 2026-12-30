@@ -107,4 +107,4 @@ Subquery ngehasilin 42, dan semua produk di Products 1–4 tidak sama dengan 42,
 | SQLite | Terbatas | Biasanya diganti IN, EXISTS, atau MIN/MAX |
 
 ## Reference
-W3Schools. (n.d.). *SQL ANY and ALL operators*. W3Schools Online Web Tutorials. https://www.w3schools.com/sql/sql_any_all.asp
+- ref 1: W3Schools. (n.d.). *SQL ANY and ALL operators*. W3Schools Online Web Tutorials. https://www.w3schools.com/sql/sql_any_all.asp
