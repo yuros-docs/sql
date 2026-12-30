@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "SQL FULL JOIN"
 group: "SQL Joins"
 sorts: 2
-terms: "programing"
+terms: "database"
 owner: Alif Aswangga Sasikirana Firas
 description: "Dokumentasi dan 5 contoh penggunaan SQL FULL JOIN berdasarkan materi W3Schools."
 ---
