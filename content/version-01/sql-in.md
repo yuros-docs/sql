@@ -1,41 +1,57 @@
 ---
-Date: 2026-12-28
-Title: "SQL In"
-Group: "SQL"
-Sorts: 23
-Terms: "Programing"
-Owner: Mohandes Faiz Ezzati
-Description: "Dokumentasi penggunaan operator SQL IN dan NOT IN untuk memfilter data berdasarkan daftar nilai atau subquery."
+date: 2026-12-28
+title: "SQL In"
+group: "SQL"
+sorts: 23
+terms: "Programing"
+owner: Mohandes Faiz Ezzati
+description: "Dokumentasi penggunaan operator SQL IN dan NOT IN untuk memfilter data berdasarkan daftar nilai atau subquery."
 ---
 
 ## General
-Operator `IN` dalam SQL digunakan untuk menentukan beberapa nilai sekaligus di dalam klausa `WHERE`. Operator ini berfungsi sebagai bentuk penulisan yang lebih singkat dan rapi untuk menggantikan penggunaan beberapa kondisi `OR` yang berulang pada kolom yang sama.
+Operator `IN` dalam SQL digunakan untuk menentukan beberapa nilai sekaligus di dalam klausa `WHERE` [0.1.20]. Operator ini berfungsi sebagai bentuk penulisan yang lebih singkat dan rapi untuk menggantikan penggunaan beberapa kondisi `OR` yang berulang pada kolom yang sama [0.1.20].
 
 ## Attribute
 Beberapa komponen dan variasi utama dalam modul SQL IN meliputi:<br>
-• IN (nilai1, nilai2, ...): Memilih baris data yang nilai kolomnya cocok dengan salah satu nilai di dalam daftar.<br>
-• NOT IN (nilai1, nilai2, ...): Memilih baris data yang nilai kolomnya tidak cocok dengan seluruh nilai yang disebutkan di dalam daftar.<br>
-• IN (SELECT ...): Menggunakan hasil kueri bersarang (*subquery*) sebagai daftar nilai pembanding secara dinamis.<br>
+• IN (nilai1, nilai2, ...): Memilih baris data yang nilai kolomnya cocok dengan salah satu nilai di dalam daftar [0.1.20].<br>
+• NOT IN (nilai1, nilai2, ...): Memilih baris data yang nilai kolomnya tidak cocok dengan seluruh nilai yang disebutkan di dalam daftar [0.1.20].<br>
+• IN (SELECT ...): Menggunakan hasil kueri bersarang (*subquery*) sebagai daftar nilai pembanding secara dinamis [0.1.20].<br>
 
 ## Example
 
-Conain of example of code
+### code snippet 1
+```sql
+SELECT * FROM Pelanggan
+WHERE Kota IN ('Jakarta', 'Bandung', 'Surabaya');
+```
 
-### Contoh 1
+### code snippet 2
+```sql
+SELECT * FROM Pelanggan
+WHERE Kota NOT IN ('Jakarta', 'Bandung', 'Surabaya');
+```
 
-![SQL-In 1](https://github.com/fais-lib/remed-algo/blob/main/sql/images/sql-in1.png)
+### code snippet 3
+```sql
+SELECT * FROM Produk
+WHERE KategoriID IN (1, 3, 5);
+```
 
-### Contoh 2
-![SQL-In 2](https://github.com/fais-lib/remed-algo/blob/main/sql/images/sql-in2.png)
+### code snippet 4
+```sql
+SELECT * FROM Pelanggan
+WHERE PelangganID IN (SELECT PelangganID FROM Pesanan);
+```
 
-### Contoh 3
-![SQL-In 3](https://github.com/fais-lib/remed-algo/blob/main/sql/images/sql-in3.png)
+### code snippet 5
+```sql
+SELECT * FROM Pelanggan
+WHERE PelangganID NOT IN (SELECT PelangganID FROM Pesanan);
+```
 
-### Contoh 4
-![SQL-In 4](https://github.com/fais-lib/remed-algo/blob/main/sql/images/sql-in4.png)
-
-### Contoh 5
-![SQL-In 5](https://github.com/fais-lib/remed-algo/blob/main/sql/images/sql-in5.png)
+## Security and Privacy
+• Pencegahan SQL Injection: Saat daftar nilai di dalam klausa `IN (...)` berasal dari input pengguna, wajib menggunakan *Prepared Statements* atau parameter terikat (*parameterized queries*) agar penyerang tidak dapat menyisipkan perintah SQL berbahaya.<br>
+• Penanganan Nilai NULL pada `NOT IN`: Jika hasil *subquery* di dalam `NOT IN` mengandung nilai `NULL`, seluruh hasil kueri dapat mengembalikan baris kosong sehingga berisiko menyebabkan kesalahan logika penyaringan akses data.
 
 ## Technical Summary
 • Sifat Inklusif: Operator `IN` memeriksa kesetaraan nilai secara eksak (`=`) terhadap setiap elemen di dalam daftar.<br>
