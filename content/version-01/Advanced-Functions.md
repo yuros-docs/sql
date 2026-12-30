@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "advanced functions"
 group: "sql"
 sorts: "37"
-terms: "programing"
+terms: "database"
 owner: Aston Kelana Untara
 description: "dokumentasi advanced functions"
 ---
@@ -51,7 +51,7 @@ description: "dokumentasi advanced functions"
     SQL Server.
 
 12. USER_NAME
-    Mengembalikan nama pengguna database berdasarkan ID pengguna yang diberikan 
+    Mengembalikan nama pengguna database berdasarkan ID pengguna yang diberikan
     (atau pengguna saat ini jika tidak ada ID yang ditentukan).
 
 ## Attribute
@@ -73,22 +73,27 @@ Format: Nama Fungsi | Kategori | Tipe Return | Deterministik
 12. USER_NAME       | Metadata Pengguna  | Nvarchar           | Tidak
 ```
 ## Example
-
-1. CAST
+[CAST]
+```
 SELECT CAST(25.65 AS int); -- Hasil: 25
+```
 
-2. COALESCE
-SELECT COALESCE(NULL, NULL, 'W3Schools.com', 'Example.com'); -- Hasil: W3Schools.com
-
-3. CONVERT
+[COALESCE]
+```
+SELECT COALESCE(NULL, NULL, 'W3Schools.com', 'Example.com'); Hasil: W3Schools.com
+```
+[CONVERT]
+```
 SELECT CONVERT(varchar, '2026-12-28', 101);
-
-4. CURRENT_USER
+```
+[CURRENT_USER]
+```
 SELECT CURRENT_USER;
-
-5. IIF
+```
+[IIF]
+```
 SELECT IIF(500 < 1000, 'YES', 'NO'); -- Hasil: YES
-
+```
 ## Security and Privacy
 
 1. Information Disclosure via User/System Functions:
@@ -132,22 +137,19 @@ Stream   : Evaluasi berbasis set/rowset (bukan streaming I/O seperti Transform/W
 ```
 ## Compability
 
-- SQL Server (On-Premises & Cloud):
-  * Sebagian besar fungsi didukung penuh sejak SQL Server 2008 hingga versi 
-    terbaru (SQL Server 2022/2025) serta Azure SQL Database.
-  * Pengecualian versi: DATEFROMPARTS dan IIF baru diperkenalkan mulai 
-    SQL Server 2012.
+| Aspek | Cakupan / Detail | Catatan Versi |
+| --- | --- | --- |
+| SQL Server (On-Premises & Cloud) | Sebagian besar fungsi didukung penuh sejak SQL Server 2008 hingga versi terbaru (SQL Server 2022/2025) serta Azure SQL Database | - |
+| Pengecualian versi | `DATEFROMPARTS` dan `IIF` | Baru diperkenalkan mulai SQL Server 2012 |
 
-- Kompatibilitas Lintas RDBMS (MySQL, PostgreSQL, Oracle):
-  * Standar ANSI SQL (Portabel): CAST, COALESCE, NULLIF, CURRENT_TIMESTAMP, 
-    CURRENT_USER, SESSION_USER.
-  * Khusus SQL Server (Memerlukan penyesuaian di DBMS lain):
-    - GETDATE() -> MySQL: NOW(), PostgreSQL: NOW(), Oracle: SYSDATE.
-    - ISNULL(a, b) -> MySQL: IFNULL(a, b), PostgreSQL: COALESCE(a, b), Oracle: NVL(a, b).
-    - IIF(cond, a, b) -> MySQL: IF(cond, a, b), PostgreSQL/Oracle: CASE WHEN.
-    - DATEADD / DATEDIFF -> Sintaks dan urutan parameter berbeda signifikan 
-      di MySQL dan PostgreSQL.
+| Kategori / Fungsi SQL Server | MySQL | PostgreSQL | Oracle | Catatan |
+| --- | --- | --- | --- | --- |
+| Standar ANSI SQL (`CAST`, `COALESCE`, `NULLIF`, `CURRENT_TIMESTAMP`, `CURRENT_USER`, `SESSION_USER`) | Portabel | Portabel | Portabel | Kompatibel lintas RDBMS |
+| `GETDATE()` | `NOW()` | `NOW()` | `SYSDATE` | Memerlukan penyesuaian |
+| `ISNULL(a, b)` | `IFNULL(a, b)` | `COALESCE(a, b)` | `NVL(a, b)` | Memerlukan penyesuaian |
+| `IIF(cond, a, b)` | `IF(cond, a, b)` | `CASE WHEN` | `CASE WHEN` | Memerlukan penyesuaian |
+| `DATEADD` / `DATEDIFF` | Berbeda | Berbeda | Perlu penyesuaian | Sintaks dan urutan parameter berbeda signifikan di MySQL & PostgreSQL |
 
 ## Reference
 
-w3schools.com
+W3Schools. (n.d.). *SQL Server Functions*. https://www.w3schools.com/sql/sql_ref_sqlserver.asp
