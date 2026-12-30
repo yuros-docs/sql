@@ -3,7 +3,7 @@ date: 2026-12-27T22:00:00+07:00
 title: SQL Update 
 group: SQL
 sorts: 13
-terms: "programing"
+terms: "database"
 owner: Raihan Ahmad Priyono
 description: menjelaskan bagaimana pernyataan SQL Update bisa memodifikasi data dalam tabel basis data
 ---
@@ -24,28 +24,38 @@ Where: menentukan kondisi penyaringan baris mana saja yang akan diperbarui
 merupakan contoh menggunakan tabel customer pada halaman web w3school
  
 ###  code snipet 1
+```
 UPDATE Customers
 SET ContactName = 'Alfred Schmidt', City = 'Frankfurt'
 WHERE CustomerID = 1;
+```
 
 ###  code snipet 2
+```
 UPDATE Customers
 SET ContactName = 'Juan'
 WHERE Country = 'Mexico';
+```
 
 ###  code snipet 3
-UPDATE Customers
+```
+PDATE Customers
 SET ContactName = 'Juan';
+```
 
 ###  code snipet 4
+```
 UPDATE Customers
 SET City = 'Berlin'
 WHERE CustomerName = 'Alfreds Futterkiste';
+```
 
 ###  code snipet 5
+```
 UPDATE Customers
 SET City = 'Moskow'
 WHERE CustomerName = 'Berglunds snabbköp';
+```
 
 ## Security and Privacy
 
@@ -62,7 +72,13 @@ Standar Bahasa: ANSI SQL
 Kategori Perintah: DML
 
 ## Compability
-Pernyataan ini memiliki kompabilitas dengan MySQL, PostgreSQL, Microsoft  SQL Sever, dan SQLite.
+| Teknologi | Status Kompabilitas | Keterangan |
+| --- | --- | --- |
+| MySQL | didukung penuh| Mendukung UPDATE, termasuk UPDATE dengan JOIN dan LIMIT |
+| PostgreSQL | didukung penuh | Mendukung standar ANSI UPDATE serta klausa tambahan seperti RETURNING dan FROM |
+| Microsoft SQL Server | didukung penuh | Mendukung standar UPDATE, TOP, dan FROM dengan JOIN |
+| Oracle Database |didukung penuh| Mendukung standar ANSI UPDATE dan pembaruan melalui subquery |
+| SQLite |didukung penuh| Mendukung standar UPDATE untuk aplikasi ringan dan embedded |
 
 ## Reference
-https://www.w3schools.com/sql/sql_update.asp
+W3Schools. (t.t.). SQL UPDATE statement. Diakses pada 28 Desember 2026, dari https://www.w3schools.com/sql/sql_update.asp
