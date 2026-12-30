@@ -247,16 +247,22 @@ FROM Products;
 kode ini untuk memperoleh nilai rata-rata harga seluruh entri pada kolom Price dalam tabel Products. Nilai hasil perhitungan tersebut ditampilkan menggunakan nama AveragePrice.
 
 ##  Security and Privacy
+
 Fungsi String dan Numerik pada MS Access lebih berfokus pada pengolahan teks dan angka, bukan untuk melindungi data. Namun, jika data yang diolah berisi informasi pribadi, penggunaannya tetap harus diperhatikan. Data tersebut sebaiknya tidak ditampilkan atau diberikan kepada orang yang tidak memiliki izin.
 
 ## Spesifications
+
 tidak memilik spesifikasi khusus.
 
 ## Technical Summary
+
 Fungsi MS Access menyediakan berbagai fungsi untuk memproses teks maupun angka. Fungsi String dipakai untuk mengubah atau mengatur teks, sementara fungsi Numerik berperan dalam menghitung dan mengolah nilai angka.
 
 ## Compability
-ditunjukan untuk Microsoft Access.
+
+| Teknologi | Compatibility |
+|---|---|
+| Microsoft Access | Ditujukan untuk digunakan pada Microsoft Access. |
 
 ## Reference
 - W3Schools. (n.d.). *MS Access functions*. https://www.w3schools.com/sql/sql_ref_msaccess.asp
