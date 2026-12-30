@@ -1,11 +1,11 @@
 ---
-Date:  2026-12-24T20:00:00+07:00 
-Title: "SQL Select dan Select Distinct"
-Group: "SQL"  
-Sorts:  4
-Terms: "Query Language" 
-Owner: Aulia Hersyafira Harahap
-Description: "Penjelasan singkat mengenai SQL Select dan SQL Select Distinct."
+date:  2026-12-24T20:00:00+07:00 
+title: "SQL Select dan Select Distinct"
+group: "SQL"  
+sorts:  4
+terms: "Query Language" 
+owner: Aulia Hersyafira Harahap
+description: "Penjelasan singkat mengenai SQL Select dan SQL Select Distinct."
 ---
 
 ## General
@@ -20,7 +20,7 @@ FROM: sumber data yang akan diambil
 
 COUNT: hitung jumlah nilai unik dari database
 
-### **Example:** 
+## Example
 1. Contoh statement yang digunakan untuk mengambil data berupa kolom CustomerName dan kolom City dari database tabel Customers.
  ``` 
  SELECT CustomerName, City
@@ -56,6 +56,9 @@ Fungsi perintah SQL Select digunakan untuk mengambil data dari database, sehingg
 ## Technical Summary
 Pada penggunaan SQL Select Distinct terdapat sedikit masalah teknis dalam performanya apabila digunakan pada tabel dan jumlah data yang besar. Apabila SQL digunakan pada tabel dan jumlah data yang lebih besar maka SQL perlu memeriksa setiap baris yang terdapat nilai ganda, dan untuk memeriksa itu memerlukan waktu yang lebih lama, serta memakan sumber daya komputasi. Besar dampak performa SQL Select Distinct tergantung dengan seberapa besar datasetnya. 
 
+## Spesifications
+Perintah SQL SELECT digunakan untuk mengambil data dari tabel pada database, dengan bentuk penulisan `SELECT nama_kolom FROM nama_tabel;`. Kolom yang dipilih bisa satu atau lebih dan dipisahkan dengan tanda koma, sedangkan tanda `*` digunakan untuk memilih semua kolom. SELECT DISTINCT ditulis dengan bentuk `SELECT DISTINCT nama_kolom FROM nama_tabel;` untuk menampilkan data yang unik saja. Jika kolom yang dipilih lebih dari satu, keunikan data dinilai dari kombinasi seluruh kolom tersebut. Kedua perintah ini didukung oleh database umum seperti MySQL, PostgreSQL, SQL Server, dan MS Access.
+
 ## Compability
 |Perintah| database umum | Microsoft Acces | Keterangan |
 |---|---|---|---|
@@ -63,7 +66,7 @@ Pada penggunaan SQL Select Distinct terdapat sedikit masalah teknis dalam perfor
 | SELECT DISTINCT | didukung | didukung | mengambil data unik (tanpa duplikat)|
 | COUNT (DISTINCT Column) | didukung | tidak didukung | menghitung jumlah data unik |
 
-### **Reference**
+## Reference
 [RevoU. (n.d.). *Penggunaan SQL SELECT, fungsi, dan contohnya.*](https://www.revou.co/id/panduan-teknis/sql-select)
 
 [RevoU. (n.d.). *SQL select distinct: Sintaks, cara pakai, dan contoh*](https://www.revou.co/id/panduan-teknis/distinct-sql) 
