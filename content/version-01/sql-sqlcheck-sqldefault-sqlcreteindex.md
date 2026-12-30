@@ -203,6 +203,8 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 | UNIQUE INDEX | didukung | didukung |
 
 ## Reference
--W3Schools. (n.d). SQL Check constraint. https://www.w3schools.com/sql/sql_check.asp
--W3Schools. (n.d). SQL Default constraint. https://www.w3schools.com/sql/sql_default.asp
--W3Schools. (n.d). SQL Create index https://www.w3schools.com/sql/sql_create_index.asp
+-W3Schools. (n.d.). SQL Check constraint. https://www.w3schools.com/sql/sql_check.asp
+
+-W3Schools. (n.d.). SQL Default constraint. https://www.w3schools.com/sql/sql_default.asp
+
+-W3Schools. (n.d.). SQL Create index https://www.w3schools.com/sql/sql_create_index.asp
