@@ -1,5 +1,5 @@
 ---
-date: 2026-12-26 T 22:29:00 + 07:00
+date: 2026-12-28T22:24:35+07:00
 title: "sql-min"
 group: sql
 sorts: 17
@@ -109,7 +109,6 @@ GROUP BY CategoryID;
 
 ## Reference
 
-list of reference for documentation compilation, Use APA Style of citation
 - Microsoft. (n.d.). *MIN (Transact-SQL)*. Microsoft Learn. https://learn.microsoft.com/en-us/sql/t-sql/functions/min-transact-sql
 - Oracle. (n.d.). *Aggregate function descriptions*. MySQL. https://dev.mysql.com/doc/refman/8.4/en/aggregate-functions.html
 - PostgreSQL Global Development Group. (n.d.). *Aggregate functions*. https://www.postgresql.org/docs/current/functions-aggregate.html
