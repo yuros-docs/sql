@@ -1,19 +1,18 @@
 ---
-tanggal: 25 Desember 2026
-judul: SQL Not Null
-kelompok: ""
-jenis: 1
-ketentuan: pemograman
-pemilik: Raisha Robiatus Sholihah
-keterangan: Penjelasan SQL Not Null beserta contoh kode
+date: 2026-12-25T13:00:00+07:00
+title: "SQL Not Null"
+group: "SQL"
+sorts: 56
+terms: "Query Language"
+owner: Raisha Robiatus Sholihah
+description: "Penjelasan SQL Not Null beserta contoh kode"
 ---
 
-#### General ####
+## General ##
 SQL Not Null adalah aturan yang membuat sebuah kolom wajib diisi. Secara bawaan (default), kolom di SQL boleh bernilai NULL, alias tidak punya nilai. Begitu dipasangi NOT NULL, kita tidak bisa menambah atau mengubah data kalau hasilnya membuat kolom tersebut kosong. Secara sederhana, mirip tanda bintang merah (*) di Google Form yang artinya harus diisi.
 
-#### Attribute ####
-##### NOT NULL pada CREATE TABLE #####
-
+## Attribute ##
+### NOT NULL pada CREATE TABLE ###
 Kalau aturan ini mau dipasang sejak tabel dibuat, tuliskan NOT NULL di belakang tipe data kolom yang diinginkan. Kode berikut membuat tabel Persons dengan kolom ID, LastName, dan FirstName yang wajib diisi.
 ```
 CREATE TABLE Persons (
@@ -33,7 +32,7 @@ CREATE TABLE Persons (
 |Age int|Umur berisi bilangan bulat, boleh kosong|
 |);|Penutup daftar kolom sekaligus akhir perintah|
 
-##### NOT NULL pada ALTER TABLE #####
+### NOT NULL pada ALTER TABLE ###
 Kalau tabelnya sudah telanjur ada, aturan ini tetap bisa ditambahkan lewat ALTER TABLE. Perintah berikut membuat kolom Age pada tabel Persons menjadi wajib diisi.
 
 Syntax for SQL Server / MS Access:
@@ -52,7 +51,7 @@ ALTER TABLE Persons
 MODIFY Age int NOT NULL;
 ```
 
-##### Menghapus NOT NULL Constraint #####
+### Menghapus NOT NULL Constraint ###
 Kalau kolom tersebut mau dibolehkan kosong lagi, aturannya dicabut dengan mengganti NOT NULL menjadi NULL.
 
 Syntax for SQL Server / MS Access:
@@ -81,8 +80,8 @@ MODIFY Age int NULL;
 |Age int NULL|Kolom Age bertipe bilangan bulat dan sekarang boleh dikosongkan|
 |;|Tanda perintah selesai|
 
-#### Example ####
-###### code snipet 1 #####
+## Example ##
+### code snipet 1 ###
 Data Mahasiswa
 ```
 CREATE TABLE Mahasiswa (
@@ -93,7 +92,7 @@ CREATE TABLE Mahasiswa (
 ```
 NIM dan Nama wajib diisi karena merupakan data utama mahasiswa.
 
-##### code snipet 2 #####
+### code snipet 2 ###
 Data Buku
 ```
 CREATE TABLE Buku (
@@ -104,7 +103,7 @@ CREATE TABLE Buku (
 ```
 KodeBuku dan Judul tidak boleh kosong supaya setiap buku punya keterangan dasar.
 
-##### code snipet 3 #####
+### code snipet 3 ###
 Data Produk
 ```
 CREATE TABLE Produk (
@@ -115,7 +114,7 @@ CREATE TABLE Produk (
 ```
 NamaProduk dan Harga harus ada, sedangkan Deskripsi boleh kosong.
 
-##### code snipet 4 #####
+### code snipet 4 ###
 Data Akun Pengguna
 ```
 CREATE TABLE Akun (
@@ -126,7 +125,7 @@ CREATE TABLE Akun (
 ```
 Username dan Sandi wajib diisi, sedangkan NoHP boleh kosong.
 
-##### code snipet 5 #####
+### code snipet 5 ###
 Data Pesanan
 ```
 CREATE TABLE Pesanan (
@@ -137,20 +136,20 @@ CREATE TABLE Pesanan (
 ```
 IDPesanan dan TanggalPesan harus tercatat, sedangkan Catatan boleh dikosongkan.
 
-#### Security and Privacy ####
+## Security and Privacy ##
 * NOT NULL hanya memastikan kolom punya nilai, bukan memastikan nilainya benar. Teks kosong '' masih diterima di banyak database (Oracle menganggapnya NULL).
 * Jangan mewajibkan data pribadi yang tidak benar-benar dibutuhkan, misalnya nomor HP atau alamat.
 * Kata sandi tidak boleh disimpan sebagai teks asli. Simpan dalam bentuk hash.
 * NOT NULL tidak mengatur hak akses dan tidak mencegah SQL Injection.
 
-#### Technical Summary ####
+## Technical Summary ##
 * NOT NULL berlaku untuk satu kolom dan diperiksa saat data ditambah atau diubah.
 * Kolom yang tidak diberi NOT NULL pada umumnya boleh bernilai NULL.
 * Sebelum menambahkan NOT NULL ke tabel yang berisi data, pastikan tidak ada nilai NULL di kolom tersebut.
 * NULL berbeda dengan angka 0. Untuk mencari NULL gunakan IS NULL, bukan = NULL.
 * NOT NULL bisa digabung dengan DEFAULT supaya kolom terisi otomatis jika tidak disebutkan.
 
-#### Spesifications ####
+## Spesifications ##
 |Aspek|Keterangan|
 |-----|----------|
 |Bahasa|SQL (Structured Query Language)|
@@ -159,7 +158,7 @@ IDPesanan dan TanggalPesan harus tercatat, sedangkan Catatan boleh dikosongkan.
 |Jenis perintah|DDL (Data Definition Language)|
 |Perintah terkait|CREATE TABLE, ALTER TABLE|
 
-#### Compability ####
+## Compability ##
 |Database|CREATE TABLE|Cara mengubah pada tabel yang sudah ada|
 |--------|------------|---------------------------------------|
 |MySQL|Didukung|MODIFY COLUMN Age int NOT NULL|
@@ -171,6 +170,6 @@ IDPesanan dan TanggalPesan harus tercatat, sedangkan Catatan boleh dikosongkan.
 
 Setiap perintah pada kolom terakhir diawali dengan ALTER TABLE Persons.
 
-#### Reference ####
+## Reference ##
 W3Schools. (t.t.). SQL NOT NULL constraint. Diakses 25 Desember 2026, dari https://www.w3schools.com/sql/sql_notnull.asp
 
