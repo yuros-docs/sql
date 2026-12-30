@@ -1,9 +1,9 @@
 ---
-date: 2026-12-26
+date: 2026-12-24T09:00:00+07:00
 title: "SQL Create DB"
 group: "SQL"
 sorts: 1
-terms: "programing"
+terms: "database"
 owner: Salsabila Lutfiyah Azizah 
 description: "Transliterasi dan 5 contoh penggunaan pernyataan SQL CREATE DATABASE"
 ---
@@ -64,4 +64,4 @@ Hak akses CREATE DATABASE harus dibatasi hanya kepada administrator database (DB
 | `CHARACTER SET` / `COLLATE` | Sintaks `COLLATE` saja | Didukung penuh | `ENCODING` / `LC_COLLATE` |
 
 ## Reference
-SQL CREATE DATABASE Statement. W3Schools. Diambil 26 Desember 2026, dari https://www.w3schools.com/sql/sql_create_db.asp
+SQL CREATE DATABASE Statement. (t.t.). W3Schools. Diambil 26 Desember 2026, dari https://www.w3schools.com/sql/sql_create_db.asp
