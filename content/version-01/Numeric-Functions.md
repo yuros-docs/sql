@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "numeric functions"
 group: "sql"
 sorts: "37"
-terms: "programing"
+terms: "database"
 owner: Aston Kelana Untara
 description: "dokumentasi numeric functions sql"
 ---
@@ -129,16 +129,26 @@ Format: Nama Fungsi | Kategori | Tipe Return | Deterministik
 ```
 ## Example
 
+ABS
+```
 SELECT ABS(-243.5);
-
+```
+ACOS
+```
 SELECT ACOS(0.25);
-
+```
+ASIN
+```
 SELECT ASIN(0.25);
-
+```
+ATAN
+```
 SELECT ATAN(2.5);
-
+```
+ATN2
+```
 SELECT ATN2(0.50, 1); 
-
+```
 ## Security and Privacy
 
 Secara umum, fungsi numerik bawaan SQL Server bersifat deterministik (kecuali RAND) 
@@ -200,26 +210,19 @@ Stream   : Evaluasi berbasis set/rowset (bukan streaming I/O seperti Transform/W
 ```
 ## Compability
 
-- SQL Server (On-Premises):
-  Didukung penuh sejak SQL Server 2008, 2008 R2, 2012, 2014, 2016, 2017, 2019, 
-  2022, hingga versi terbaru.
-- Azure Cloud Services:
-  Didukung penuh pada Azure SQL Database, Azure SQL Managed Instance, Azure 
-  Synapse Analytics, dan Analytics Platform System (PDW).
-- Kompatibilitas Lintas RDBMS (MySQL, PostgreSQL, Oracle):
-  * Sebagian besar fungsi standar (ABS, ACOS, ASIN, ATAN, AVG, CEILING, COS, 
-    COUNT, DEGREES, EXP, FLOOR, LOG10, MAX, MIN, PI, POWER, RADIANS, ROUND, 
-    SIGN, SIN, SQRT, SUM, TAN) kompatibel secara luas dengan sedikit atau tanpa 
-    perubahan.
-  * Beberapa fungsi memiliki perbedaan nama/sintaks di database lain:
-    - ATN2: Disebut ATAN2 di MySQL, PostgreSQL, dan Oracle.
-    - SQUARE(x): Tidak tersedia di MySQL/PostgreSQL/Oracle (gunakan POWER(x, 2) 
-      atau x * x).
-    - LOG: Di SQL Server bersifat logaritma natural (basis e) dengan parameter 
-      opsional untuk basis lain. Di beberapa DBMS lain, LOG bisa berarti basis 10 
-      dan logaritma natural menggunakan LN().
-    - RAND(): Di PostgreSQL disebut RANDOM().
+| Aspek | Cakupan / Detail | Catatan Versi |
+| --- | --- | --- |
+| SQL Server (On-Premises & Cloud) | Sebagian besar fungsi didukung penuh sejak SQL Server 2008 hingga versi terbaru (SQL Server 2022/2025) serta Azure SQL Database | - |
+| Pengecualian versi | `DATEFROMPARTS` dan `IIF` | Baru diperkenalkan mulai SQL Server 2012 |
+
+| Kategori / Fungsi SQL Server | MySQL | PostgreSQL | Oracle | Catatan |
+| --- | --- | --- | --- | --- |
+| Standar ANSI SQL (`CAST`, `COALESCE`, `NULLIF`, `CURRENT_TIMESTAMP`, `CURRENT_USER`, `SESSION_USER`) | Portabel | Portabel | Portabel | Kompatibel lintas RDBMS |
+| `GETDATE()` | `NOW()` | `NOW()` | `SYSDATE` | Memerlukan penyesuaian |
+| `ISNULL(a, b)` | `IFNULL(a, b)` | `COALESCE(a, b)` | `NVL(a, b)` | Memerlukan penyesuaian |
+| `IIF(cond, a, b)` | `IF(cond, a, b)` | `CASE WHEN` | `CASE WHEN` | Memerlukan penyesuaian |
+| `DATEADD` / `DATEDIFF` | Berbeda | Berbeda | Perlu penyesuaian | Sintaks dan urutan parameter berbeda signifikan di MySQL & PostgreSQL |
 
 ## Reference
 
-w3school.com
+W3Schools. (n.d.). *SQL Server Functions*. https://www.w3schools.com/sql/sql_ref_sqlserver.asp
