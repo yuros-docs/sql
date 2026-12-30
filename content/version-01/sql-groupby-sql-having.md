@@ -98,7 +98,7 @@ Klausa SQL GROUP BY dan SQL HAVING digunakan dalam pengelompokan dan penyaringan
 
 
 ## Compability
-| Platform | Keterangan Singkat |
+| Platform | Keterangan |
 |---|---|
 | MySQL | Database open-source untuk aplikasi web. |
 | SQL Server | Database buatan Microsoft. |
