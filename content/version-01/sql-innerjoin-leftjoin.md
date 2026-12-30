@@ -52,14 +52,25 @@ SELECT Customers.CustomerID, Customers.CustomerName
 FROM Customers
 LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
 WHERE Orders.OrderID IS NULL;
+
 ## Security and Privacy
 tidak ada dampak keamanan dan privasi. Namun pada database sungguhan, penggabungan JOIN tanpa pembatasan kolom (seperti SELECT *) dapat mengekspos riwayat peminjaman atau identitas sensitif anggota ke peran yang tidak berwenang, sedangkan pemakaian LEFT JOIN dengan kondisi IS NULL perlu dijaga agar tidak memicu salah baca status akses atau inference data saat query terbuka ke user.
+
 ## Technical Summary
 eksekusi INNER JOIN dan LEFT JOIN bergantung pada kecocokan kunci di klausa ON serta urutan evaluasi filter (ON saat penggabungan vs WHERE setelah hasil gabungan )
+
 ## Spesifications
 mengacu pada kueri baca standar SQL (SELECT, FROM, INNER JOIN, LEFT JOIN, ON, WHERE, dan IS NULL) pada relasi nerkolom kunci penghubung tanpa ekstensi vendor khusus. 
+
 ## Compability
-sintaks INNER JOIN, JOIN, LEFT JOIN dan filter IS NULL ini kompatibel penuh di RDBMS relasional umum seperti MySQL. penyesuaian biasanya hanya diperlakukan paada aturan identifier ber-spasi (seperti judul buku vs JudulBuku) atau pengaturan collation saat membandingkan teks.
+
+| Lingkungan / Versi | Status Kompatibilitas | Catatan |
+| :--- | :--- | :--- |
+| MySQL / MariaDB | Didukung penuh | `INNER JOIN`, `JOIN`, `LEFT JOIN`, dan `IS NULL` berjalan standar |
+| PostgreSQL | Didukung penuh | Perhatikan aturan *quoting* *identifier* jika memakai spasi/huruf besar |
+| SQLite | Didukung penuh | Kompatibel untuk kueri relasional dasar |
+| SQL Server (T-SQL) | Didukung penuh | Sesuaikan *delimiter* atau *identifier* bila diperlukan |
+
 ## Reference
 list of reference for documentation compilation, Use APA Style of citation
 - W3Schools. (n.d.). SQL INNER JOIN. W3Schools.
