@@ -1,20 +1,20 @@
 ---
-tanggal: 25 Desember 2026
-judul: SQL Unique
-kelompok: ""
-jenis: 1
-ketentuan: pemograman
-pemilik: Raisha Robiatus Sholihah
-keterangan: Penjelasan SQL Unique beserta contoh kode
+date: 2026-12-25T13:00:00+07:00
+title: "SQL Unique"
+group: "SQL"
+sorts: 57
+terms: "Query Language"
+owner: Raisha Robiatus Sholihah
+description: "Penjelasan SQL Unique beserta contoh kode"
 ---
 
-#### General ####
+## General ##
 SQL UNIQUE Constraint adalah aturan yang melarang adanya data kembar di suatu kolom. Jadi, nilai di tiap baris harus berbeda.
 
 UNIQUE mirip dengan PRIMARY KEY karena sama-sama menjaga keunikan, baik pada satu kolom maupun gabungan beberapa kolom. Bedanya, satu tabel boleh punya banyak UNIQUE, tetapi hanya boleh punya satu PRIMARY KEY.
 
-#### Attribute ####
-##### UNIQUE pada CREATE TABLE #####
+## Attribute ##
+### UNIQUE pada CREATE TABLE ###
 
 Pada contoh ini, kolom ID di tabel Persons dibuat tidak boleh kembar.
 ```
@@ -38,7 +38,7 @@ CREATE TABLE Persons (
 );
 ```
 
-##### Memberi nama pada UNIQUE #####
+### Memberi nama pada UNIQUE ###
 Aturan bisa diberi nama supaya gampang dikelola, sekaligus diterapkan ke beberapa kolom. Yang tidak boleh kembar adalah kombinasi ID dan LastName. ID yang sama masih boleh muncul asalkan LastName-nya berbeda.
 ```
 CREATE TABLE Persons (
@@ -50,7 +50,7 @@ CREATE TABLE Persons (
 );
 ```
 
-##### UNIQUE pada ALTER TABLE #####
+### UNIQUE pada ALTER TABLE ###
 Kalau tabelnya sudah dibuat, pakai ALTER TABLE. Pastikan datanya belum ada yang kembar, karena perintahnya akan gagal.
 ```
 -- Satu kolom
@@ -62,7 +62,7 @@ ADD UNIQUE (ID);
 ALTER TABLE Persons
 ADD CONSTRAINT UC_Person UNIQUE (ID,LastName);
 ```
-##### Menghapus UNIQUE #####
+### Menghapus UNIQUE ###
 Setelah aturan dihapus, kolom boleh diisi data yang sama, selama tidak ada aturan lain yang melarangnya.
 ```
 -- MySQL (UNIQUE disimpan sebagai indeks)
@@ -75,8 +75,8 @@ ALTER TABLE Persons
 DROP CONSTRAINT UC_Person;
 ```
 
-#### Example ####
-##### code snipet 1 #####
+## Example ##
+### code snipet 1 ###
 Data Email Pengguna
 ```
 CREATE TABLE Pengguna (
@@ -86,7 +86,7 @@ CREATE TABLE Pengguna (
 ```
 Satu email hanya untuk satu pengguna.
 
-##### code snipet 2 #####
+### code snipet 2 ###
 Data NIM Mahasiswa
 ```
 CREATE TABLE Mahasiswa (
@@ -96,7 +96,7 @@ CREATE TABLE Mahasiswa (
 ```
 NIM wajib diisi dan setiap mahasiswa harus punya NIM yang berbeda.
 
-##### code snipet 3 #####
+### code snipet 3 ###
 Data Kode Produk
 ```
 CREATE TABLE Produk (
@@ -107,7 +107,7 @@ CREATE TABLE Produk (
 ```
 KodeProduk tidak boleh kembar. Aturannya ditulis terpisah di bawah daftar kolom.
 
-##### code snipet 4 #####
+### code snipet 4 ###
 Data Kursi Bioskop
 ```
 CREATE TABLE Kursi (
@@ -118,7 +118,7 @@ CREATE TABLE Kursi (
 ```
 Gabungan NoStudio dan NoKursi harus unik, sehingga satu kursi tidak tercatat dua kali di studio yang sama.
 
-##### code snipet 5 #####
+### code snipet 5 ###
 Data Nomor HP Pelanggan
 ```
 CREATE TABLE Pelanggan (
@@ -132,29 +132,29 @@ ADD CONSTRAINT UC_NoHP UNIQUE (NoHP);
 
 Aturan UNIQUE pada NoHP ditambahkan setelah tabel dibuat.
 
-#### Security and Privacy ####
+## Security and Privacy ##
 * Pesan "email sudah terdaftar" bisa dipakai orang lain untuk menebak siapa yang punya akun, jadi tampilkan pesan dengan hati-hati.
 * Email dan nomor HP adalah data pribadi, sehingga aksesnya perlu dibatasi.
 UNIQUE tidak mengatur hak akses dan tidak mencegah SQL Injection.
 
-#### Technical Summary ####
+## Technical Summary ##
 * UNIQUE diperiksa saat data ditambah atau diubah.
 * Database umumnya membuat indeks untuk menegakkan UNIQUE.
 * Perlakuan NULL berbeda: SQL Server hanya mengizinkan satu NULL pada satu kolom UNIQUE, sedangkan MySQL, PostgreSQL, dan SQLite mengizinkan lebih dari satu.
 * Tambahkan NOT NULL jika kolom wajib diisi.
   
-#### Spesifications ####
+## Spesifications ##
 * Bahasa: SQL (Structured Query Language)
 * Standar: ISO/IEC 9075
 * Jenis: Constraint pada satu atau beberapa kolom
 * Perintah terkait: CREATE TABLE, ALTER TABLE
 
-#### Compability ####
+## Compability ##
 |Database|Menambah pada tabel lama|Menghapus|
 |--------|------------------------|---------|
 |MySQL|ADD CONSTRAINT|DROP INDEX|
 |SQL Server, Oracle, MS Access, PostgreSQL|ADD CONSTRAINT|DROP CONSTRAINT|
 |SQLite|CREATE UNIQUE INDEX|DROP INDEX (untuk indeks yang dibuat terpisah)|
 
-#### Reference ####
+## Reference ##
 W3Schools. (t.t.). SQL UNIQUE constraint. Diakses 25 Desember 2026, dari https://www.w3schools.com/sql/sql_unique.asp
