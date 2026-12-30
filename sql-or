@@ -1,9 +1,9 @@
 
 ---
-date: 2026-12-29
+date: 2026-12-29T09.00+07.00
 title: SQL OR OPERATOR
 group: SQL
-sorts: 4
+sorts: 8
 terms: OR
 owner: Fiona Ardelia Syafa
 description: Dokumentasi mengenai operator OR dalam SQL, meliputi pengertian, fungsi, sintaks, cara kerja, serta contoh penggunaannya untuk menggabungkan beberapa kondisi pencarian.
