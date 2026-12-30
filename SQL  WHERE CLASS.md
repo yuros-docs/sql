@@ -1,22 +1,26 @@
 ---
 date: 2026-12-28
-title: SQL WHERE
+title: SQL WHERE AND ORDER BY
 group: SQL
 sorts: 6
-terms: WHERE
+terms: programming
 owner: SITI NUR HANIFAH
 description: Dokumentasi mengenai penggunaan operator WHERE dalam SQL
 ---
 
 ## General
-SQL WHERE adalah sebuah operator yang digunakan untuk memilih data yang didasarkan pada kondisi atau tipe tertentu, dengan cara mengambil baris data yang sudah ditentukan.
+SQL WHERE adalah sebuah operator yang digunakan untuk memilih data yang didasarkan pada kondisi atau tipe tertentu, dengan cara mengambil baris data yang sudah ditentukan. sedangkan SQL ORDER BY adalah sebuah operator yang  dipakai untuk mengurutkan hasil query berdasarkan satu kolom atau lebih, baik naik maupun turun.
 
-### 2. Sintaks SQL WHERE
-
+### 2. Sintaks SQL WHERE AND ORDER BY
+```
 SELECT column1 and column2 ...
 FROM table_name
 WHERE condition
 
+SELECT kolom1, kolom2, ...
+FROM nama_tabel
+ORDER BY kolom1, kolom2, ... ASC|DESC;
+```
 Keterangan:
 - SELECT : digunakan untuk menentukan kolom yang ingin ditampilkan
 - FROM : digunakan untuk menentukan tabel yang akan dicari
@@ -33,51 +37,60 @@ Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator WHERE:
 
 ###  Contoh 1
 ```
-SELECT
-    CustomerID,
-    CustomerName,
-    ContactName,
-    Address,
-    City,
-    Country
-FROM Customers
-WHERE CustomerName IN (
-    'Alfreds Futterkiste',
-    'Ana Trujillo Emparedados y helados',
-    'Antonio Moreno Taquería',
-    'Around the Horn',
-    'Berglunds snabbköp'
-)
-ORDER BY CustomerName ASC;
+Mengambil data mahasiswa yang berasal dari Bandung, lalu mengambil mahasiswa dengan nilai minimal 85.
+
+```sql
+-- Filter teks (pakai petik tunggal)
+SELECT nama, kota, nilai
+FROM mahasiswa
+WHERE kota = 'Bandung';
+
+-- Filter angka (tanpa petik)
+SELECT nama, kelas, nilai
+FROM mahasiswa
+WHERE nilai >= 85;
 ```
+
 ###  Contoh 2
-Menggunakan pelanggan dari beberapa negara
 ```
-SELECT
-    CustomerID,
-    CustomerName,
-    ContactName,
-    Address,
-    City,
-    Country
-FROM Customers
-WHERE CustomerName LIKE 'A%'
-ORDER BY CustomerName ASC;
+-- Nilai antara 75 sampai 90 (inklusif)
+SELECT nama, nilai
+FROM mahasiswa
+WHERE nilai BETWEEN 75 AND 90;
+
+-- Nama yang huruf awalnya 'A'
+SELECT nama, kota
+FROM mahasiswa
+WHERE nama LIKE 'A%';
+
+-- Mahasiswa dari Jakarta atau Surabaya
+SELECT nama, kota
+FROM mahasiswa
+WHERE kota IN ('Jakarta', 'Surabaya');
+
+-- Mahasiswa selain kelas 3C
+SELECT nama, kelas
+FROM mahasiswa
+WHERE kelas <> '3C';
 ```
 ###  Contoh 3
-Mencari data yg kosong
 ```
-SELECT *
-SELECT *
-FROM Customers
-WHERE PostalCode IS NULL;
+-- Nilai tertinggi ke terendah
+SELECT nama, kelas, nilai
+FROM mahasiswa
+ORDER BY nilai DESC;
+
+-- Nama dari A ke Z (ASC boleh tidak ditulis)
+SELECT nama, kota, nilai
+FROM mahasiswa
+ORDER BY nama ASC;
 ```
 ###  Contoh 4
-Mencari nama berdasarkan akhiran
 ```
-SELECT *
-FROM Customers
-WHERE CustomerName LIKE '%a';
+```sql
+SELECT nama, kota, nilai
+FROM mahasiswa
+ORDER BY kota ASC, nilai DESC;
 ```
 ###  Contoh 5
 Mengurutkan hasil yang sudah disaring
@@ -98,3 +111,5 @@ Operator WHERE adalah bagian dari SQL standar, jadi operator tersebut bisa dipak
 
 ## Reference
 1. [SQL WHERE Clause (W3Schools)](https://www.w3schools.com/sql/sql_where.asp)
+2. [SQL ORDER BY Keyword (W3Schools)(https://www.w3schools.com/sql/sql_orderby.asp)
+
