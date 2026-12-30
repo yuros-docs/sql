@@ -2,7 +2,7 @@
 date: 2026-12-27T09:00:00+07:00
 title: "SQL Group by dan SQL Having"
 group: "SQL"
-sorts: 36 & 37
+sorts: 36
 terms: "query language"
 owner: Refa Medina
 description: "Dokumentasi 5 Contoh SQL Group by dan SQL Having"
