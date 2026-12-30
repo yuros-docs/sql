@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29T9:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: SQL Subquery
 group: SQL
 sorts: 37
-terms: Programing
+terms: Database
 owner: Muhammad Taqy Asyam 
 description: Dokumentasi SQL bagian Subquery. Berisi fitur-fitur/properti yang dimiliki SQL bagian Subquery serta penjelasan dan juga contoh.
 ---
@@ -58,6 +58,10 @@ WHERE Price = (
   WHERE p2.CategoryID = p1.CategoryID
 );
 ```
+## Security and Privacy 
+- Gunakan Kueri Berparameter: Kueri Berparameter dapat mencegah injeksi SQL yang berbahaya.
+- Prinsip Least Privilege : Pengguna dan aplikasi hanya boleh memiliki izin minimum yang diperlukan. Hindari menggunakan akun root/admin untuk operasi sehari-hari.
+  
 ## Technical Summary
 -
 ## Spesifications
@@ -69,3 +73,4 @@ WHERE Price = (
 
 ## Reference
 - W3Schools. (2026). SQL Subqueries. https://www.w3schools.com/sql/sql_subqueries.asp
+- Medium. (2025). Praktik Terbaik Keamanan SQL: Melindungi Data Anda dengan Cara yang Tepat. https://share.google/vdYVR9tp1fs7uTUVb
