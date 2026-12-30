@@ -2,7 +2,7 @@
 date: 2026-12-24T09:00:00+07:00
 title: "SQL-Keyword-A-F"
 sorts: 1
-terms: "programing"
+terms: "query languange"
 owner: Selly Chandra Kirana
 description: "Dokumentasi dan transliterasi SQL Keywords dari ADD hingga FULL OUTER JOIN"
 ---
