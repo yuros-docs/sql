@@ -2,7 +2,7 @@
 date: 2026-12-25T10:00:00+07:00
 title: "SQL INNER JOIN dan LEFT JOIN"
 group: "SQL"
-sorts: 28, 29
+sorts: 28
 terms: "query language"
 owner: puja rahma andini
 description: "Pengertian, sintaks dan 5 contoh kueri SQL INNER JOIN dan SQL LEFT JOIN"
@@ -30,29 +30,33 @@ Topik: SQL INNER JOIN dan LEFT JOIN
 
 ## Example
 ### contoh 1 Inner Join dengan menuliskan nama tabel.
-SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate
+```SELECT Orders.OrderID, Customers.CustomerName, Orders.OrderDate
 FROM Orders
-INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID;  
+INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID; 
+```
 ###  contoh 2 Inner Join 3 tabel.
-SELECT Orders.OrderID, Customers.CustomerName, Products.ProductName
+```SELECT Orders.OrderID, Customers.CustomerName, Products.ProductName
 FROM Orders
 INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID
 INNER JOIN Products ON Orders.ProductID = Products.ProductID;
+```
 ###  Contoh 3: Inner Join pakai Join saja
-SELECT *
+```SELECT *
 FROM table1
 JOIN table2 ON table1.column_name = table2.column_name;
+```
 ###  Contoh 4: Left Join dasar
-SELECT Customers.CustomerName, Orders.OrderID
+```SELECT Customers.CustomerName, Orders.OrderID
 FROM Customers
 LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
 ORDER BY Customers.CustomerName;
+```
 ###  Contoh 5: Left Join + Where...is Null
-SELECT Customers.CustomerID, Customers.CustomerName
+```SELECT Customers.CustomerID, Customers.CustomerName
 FROM Customers
 LEFT JOIN Orders ON Customers.CustomerID = Orders.CustomerID
 WHERE Orders.OrderID IS NULL;
-
+```
 ## Security and Privacy
 tidak ada dampak keamanan dan privasi. Namun pada database sungguhan, penggabungan JOIN tanpa pembatasan kolom (seperti SELECT *) dapat mengekspos riwayat peminjaman atau identitas sensitif anggota ke peran yang tidak berwenang, sedangkan pemakaian LEFT JOIN dengan kondisi IS NULL perlu dijaga agar tidak memicu salah baca status akses atau inference data saat query terbuka ke user.
 
