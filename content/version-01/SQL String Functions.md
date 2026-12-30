@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: SQL Server Functions (String Functions)
 group: SQL
 sorts: 74
-terms: "programing"
+terms: "database"
 owner: Fakhrul Rozi Armadani
 description: "Rangkuman lengkap SQL String Functions dalam bahasa Indonesia berdasarkan referensi W3Schools, mencakup pengenalan String Functions, daftar fungsi dan Parameternya, serta 5 contoh kode dari bahasa pemograman SQL terutama pada String Functions"
 ---
