@@ -3,7 +3,7 @@ date: 2026-12-24T09:00:00+07:00
 title: "date functions"
 group: "sql"
 sorts: "37"
-terms: "programing"
+terms: "database"
 owner: Aston Kelana Untara
 description: "dokumentasi date functions"
 ---
@@ -80,21 +80,26 @@ Format: Nama Fungsi | Kategori | Tipe Return | Deterministik
 ```
 ## Example
 
-1. CURRENT_TIMESTAMP
+CURRENT_TIMESTAMP
+```
 SELECT CURRENT_TIMESTAMP;
-
-2. DATEADD
+```
+DATEADD
+```
 SELECT DATEADD(year, 1, '2026-12-28') AS DateAdd;
-
-3. DATEDIFF
+```
+DATEDIFF
+```
 SELECT DATEDIFF(day, '2026-01-01', '2026-12-28') AS DateDiff;
-
-4. DATEFROMPARTS
+```
+DATEFROMPARTS
+```
 SELECT DATEFROMPARTS(2026, 12, 28) AS DateFromParts;
-
-5. DATENAME
+```
+DATENAME
+```
 SELECT DATENAME(month, '2026-12-28') AS DateName;
-
+```
 ## Security and Privacy
 
 1. Information Disclosure via User/System Functions:
@@ -138,22 +143,19 @@ Stream   : Evaluasi berbasis set/rowset (bukan streaming I/O seperti Transform/W
 ```
 ## Compability
 
-- SQL Server (On-Premises & Cloud):
-  * Sebagian besar fungsi didukung penuh sejak SQL Server 2008 hingga versi 
-    terbaru (SQL Server 2022/2025) serta Azure SQL Database.
-  * Pengecualian versi: DATEFROMPARTS dan IIF baru diperkenalkan mulai 
-    SQL Server 2012.
+| Aspek | Cakupan / Detail | Catatan Versi |
+| --- | --- | --- |
+| SQL Server (On-Premises & Cloud) | Sebagian besar fungsi didukung penuh sejak SQL Server 2008 hingga versi terbaru (SQL Server 2022/2025) serta Azure SQL Database | - |
+| Pengecualian versi | `DATEFROMPARTS` dan `IIF` | Baru diperkenalkan mulai SQL Server 2012 |
 
-- Kompatibilitas Lintas RDBMS (MySQL, PostgreSQL, Oracle):
-  * Standar ANSI SQL (Portabel): CAST, COALESCE, NULLIF, CURRENT_TIMESTAMP, 
-    CURRENT_USER, SESSION_USER.
-  * Khusus SQL Server (Memerlukan penyesuaian di DBMS lain):
-    - GETDATE() -> MySQL: NOW(), PostgreSQL: NOW(), Oracle: SYSDATE.
-    - ISNULL(a, b) -> MySQL: IFNULL(a, b), PostgreSQL: COALESCE(a, b), Oracle: NVL(a, b).
-    - IIF(cond, a, b) -> MySQL: IF(cond, a, b), PostgreSQL/Oracle: CASE WHEN.
-    - DATEADD / DATEDIFF -> Sintaks dan urutan parameter berbeda signifikan 
-      di MySQL dan PostgreSQL.
+| Kategori / Fungsi SQL Server | MySQL | PostgreSQL | Oracle | Catatan |
+| --- | --- | --- | --- | --- |
+| Standar ANSI SQL (`CAST`, `COALESCE`, `NULLIF`, `CURRENT_TIMESTAMP`, `CURRENT_USER`, `SESSION_USER`) | Portabel | Portabel | Portabel | Kompatibel lintas RDBMS |
+| `GETDATE()` | `NOW()` | `NOW()` | `SYSDATE` | Memerlukan penyesuaian |
+| `ISNULL(a, b)` | `IFNULL(a, b)` | `COALESCE(a, b)` | `NVL(a, b)` | Memerlukan penyesuaian |
+| `IIF(cond, a, b)` | `IF(cond, a, b)` | `CASE WHEN` | `CASE WHEN` | Memerlukan penyesuaian |
+| `DATEADD` / `DATEDIFF` | Berbeda | Berbeda | Perlu penyesuaian | Sintaks dan urutan parameter berbeda signifikan di MySQL & PostgreSQL |
 
 ## Reference
 
-w3schools.com
+W3Schools. (n.d.). *SQL Server Functions*. https://www.w3schools.com/sql/sql_ref_sqlserver.asp
