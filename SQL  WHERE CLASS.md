@@ -2,7 +2,7 @@
 date: 2026-12-28
 title: SQL WHERE
 group: SQL
-sorts: 1
+sorts: 6
 terms: WHERE
 owner: SITI NUR HANIFAH
 description: Dokumentasi mengenai penggunaan operator WHERE dalam SQL
@@ -13,14 +13,14 @@ SQL WHERE adalah sebuah operator yang digunakan untuk memilih data yang didasark
 
 ### 2. Sintaks SQL WHERE
 
-SELECT column1, column2, ...
+SELECT column1 and column2 ...
 FROM table_name
 WHERE condition
 
 Keterangan:
-- 'SELECT' : digunakan untuk menentukan kolom yang ingin ditampilkan
-- 'FROM' : digunakan untuk menentukan tabel yang akan dicari
-- 'WHERE' : digunakan untuk memberikan kondisi pencarian
+- SELECT : digunakan untuk menentukan kolom yang ingin ditampilkan
+- FROM : digunakan untuk menentukan tabel yang akan dicari
+- WHERE : digunakan untuk memberikan kondisi pencarian
 
 ## Attribute
 Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator WHERE:
@@ -32,19 +32,30 @@ Ada beberapa hal yang bisa diperhatikan dalam penggunaan operator WHERE:
 ## Example
 
 ###  Contoh 1
-Mencari produk dengan rentang harga
 
-SELECT *
-FROM Products
-WHERE Price BETWEEN 10 AND 50; 
-
+SELECT
+    CustomerID,
+    CustomerName,
+    ContactName,
+    Address,
+    City,
+    Country
+FROM Customers
+WHERE CustomerName = Alfreds Futterkiste;
 
 ###  Contoh 2
 Menggunakan pelanggan dari beberapa negara
 
-SELECT *
+SELECT
+    CustomerID,
+    CustomerName,
+    ContactName,
+    Address,
+    City,
+    Country
 FROM Customers
-WHERE Country IN ('France', 'Italy', 'Spain');
+WHERE CustomerName LIKE 'A%'
+ORDER BY CustomerName ASC;
 
 ###  Contoh 3
 Mencari data yg kosong
