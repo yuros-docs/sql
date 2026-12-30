@@ -76,6 +76,5 @@ mengacu pada kueri baca standar SQL (SELECT, FROM, INNER JOIN, LEFT JOIN, ON, WH
 | SQL Server (T-SQL) | Didukung penuh | Sesuaikan *delimiter* atau *identifier* bila diperlukan |
 
 ## Reference
-list of reference for documentation compilation, Use APA Style of citation
 - W3Schools. (n.d.). SQL INNER JOIN. W3Schools.
 - W3Schools. (n.d.). SQL LEFT JOIN. W3Schools.
