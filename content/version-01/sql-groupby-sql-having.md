@@ -31,27 +31,34 @@ ORDER BY: Mengurutkan hasil query.
 
 
 ###   Contoh 1: Menghitung Jumlah Mahasiswa Berdasarkan Jurusan
+```
 SELECT jurusan, COUNT(*) AS jumlah_mahasiswa
 
 FROM mahasiswa
 
 GROUP BY jurusan;
+```
 
 ###  Contoh 2: Menghitung Total Nilai Berdasarkan Jurusan
+```
 SELECT jurusan, SUM(nilai) AS total_nilai
 
 FROM mahasiswa
 
 GROUP BY jurusan;
+```
 
 ###  Contoh 3: Menghitung Rata-Rata Nilai Berdasarkan Jurusan
+```
 SELECT jurusan, AVG(nilai) AS rata_rata
 
 FROM mahasiswa
 
 GROUP BY jurusan;
+```
 
 ###  Contoh 4: Menampilkan Nilai Tertinggi Berdasarkan Jurusan
+```
 SELECT jurusan, MAX(nilai) AS
 
 nilai_tertinggi
@@ -61,8 +68,10 @@ FROM mahasiswa
 GROUP BY jurusan
 
 HAVING MAX(nilai) >= 90;
+```
 
 ###  Contoh 5: Menampilkan Rata-Rata Nilai Mahasiswa Angkatan 2026
+```
 SELECT jurusan, AVG(nilai) AS rata_rata
 
 FROM mahasiswa
@@ -72,6 +81,7 @@ WHERE angkatan = 2026
 GROUP BY jurusan
 
 HAVING AVG(nilai) > 85;
+```
 
 ## Security and Privacy
 Akses terhadap tabel dan kolom tetap harus dibatasi sesuai kebutuhan pengguna. Dan pembatasan hak akses terhadap database tetap diperlukan.
