@@ -1,9 +1,9 @@
 ---
-date: 2026-12-29T9:00:00+07:00
+date: 2026-12-29T09:00:00+07:00
 title: SQL, Exists Operator
 group: SQL
 sorts: 38
-terms: Programing
+terms: Database
 owner: Muhammad Taqy Asyam 
 description: Dokumentasi SQL bagian Exists Operator . Berisi fitur-fitur/properti yang dimiliki   serta penjelasan dan juga contoh.
 ---
@@ -70,12 +70,15 @@ WHERE EXISTS (
   WHERE Products.SupplierID = Suppliers.supplierID AND Price < 17
 );
 ```
+## Security and Privacy 
+- Prinsip Least Privilege : Memastikan bahwa akun database yang digunakan pada aplikasi hanya memiliki izin SELECT pada tabel dan kolom yang benar-benar dibutuhkan.
+- Pasang  rate limiter : Memasang rate limiter pada endpoint API yang menjalankan kueri EXISTS untuk mencegah skrip otomatis melakukan serangan tebakan ataupun membanjiri beban CPU database.
+
 ## Technical Summary
 - Evaluasi Short-Circuit: Mesin database berhenti memindai tabel di dalam subquery EXISTS segera setelah menemukan satu baris pertama yang memenuhi kondisi korelasi, tanpa menghitung total baris yang cocok maupun mengambil nilai kolomnya.
 
 ## Spesifications
 -
-
 ## Compability
 | Versi | Dukungan | Keterangan|
 | ----------- | ----------- | ----------- |
@@ -83,3 +86,4 @@ WHERE EXISTS (
 
 ## Reference
 - W3Schools. (2026). SQL EXISTS. https://www.w3schools.com/sql/sql_exists.asp
+- RumahWeb. (2026). Belajar SQL Database Bagian 16, User dan Hak Akses. https://share.google/mwfRTSf3CMh1T3imy
