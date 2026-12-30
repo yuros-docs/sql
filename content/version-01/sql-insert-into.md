@@ -154,49 +154,51 @@ NULL: Menunjukkan bahwa suatu kolom tidak memiliki nilai yang diberikan.
 
 ## Example
 ### Code Snippet 1 — Menambahkan Data Mahasiswa
-sql
-
+```sql
 INSERT INTO Mahasiswa
 (NIM, NamaMahasiswa, Jurusan, Kota)
 VALUES
 ('23001', 'Aulia Putri', 'Informatika', 'Tangerang');
+```
 
 Pada contoh ini, saya menambahkan satu data mahasiswa baru ke dalam tabel Mahasiswa. Data yang dimasukkan terdiri dari NIM, nama mahasiswa, jurusan, dan kota asal.
-### Code Snippet 2 — Menambahkan Data Buku Tanpa Menuliskan Nama Kolom
-sql
 
+### Code Snippet 2 — Menambahkan Data Buku Tanpa Menuliskan Nama Kolom
+```sql
 INSERT INTO Buku
 VALUES
 ('BK001', 'Laskar Pelangi', 'Andrea Hirata', 2005);
+```
 
 Pada contoh ini, saya memasukkan data buku tanpa menuliskan nama kolom. Urutan nilai yang dimasukkan harus sesuai dengan urutan kolom yang terdapat pada tabel Buku.
-### Code Snippet 3 - Menambahkan Data Barang pada Kolom Tertentu
-sql
 
+### Code Snippet 3 - Menambahkan Data Barang pada Kolom Tertentu
+```sql
 INSERT INTO Barang
 (KodeBarang, NamaBarang, Harga)
 VALUES
 ('BR001', 'Mouse Wireless', 85000);
+```
 
 Pada contoh ini, saya hanya memasukkan data ke dalam tiga kolom, yaitu KodeBarang, NamaBarang, dan Harga. Kolom Stok tidak diisi sehingga akan bernilai NULL jika kolom tersebut memperbolehkannya dan tidak memiliki nilai default.
 ### Code Snippet 4 - Menambahkan Beberapa Data Pelanggan Sekaligus
-sql
-
+```sql
 INSERT INTO Pelanggan
 (IDPelanggan, NamaPelanggan, Kota)
 VALUES
 ('P001', 'Rani Amelia', 'Jakarta'),
 ('P002', 'Dimas Pratama', 'Bandung'),
 ('P003', 'Salsa Putri', 'Bogor');
+```
 
-digunakan untuk menambahkan tiga data pelanggan sekaligus ke dalam tabel Pelanggan. Setiap kelompok data dipisahkan menggunakan tanda koma agar SQL dapat membedakan setiap record.
+Perintah tersebut digunakan untuk menambahkan tiga data pelanggan sekaligus ke dalam tabel Pelanggan. Setiap kelompok data dipisahkan menggunakan tanda koma agar SQL dapat membedakan setiap record.
 ### Code Snippet 5 - Menambahkan Data Transaksi
-sql
-
+```sql
 INSERT INTO Transaksi
 (NoTransaksi, NamaPembeli, TotalBelanja)
 VALUES
 ('TR001', 'Andi Saputra', 150000);
+```
 
 Pada contoh ini, saya menambahkan data transaksi baru ke dalam tabel Transaksi. Data yang dimasukkan berupa nomor transaksi, nama pembeli, dan total belanja.
 
@@ -229,8 +231,15 @@ Selain itu, fitur seperti AUTO_INCREMENT dapat membantu database membuat nilai s
 - NULL: Digunakan untuk menunjukkan tidak adanya nilai pada suatu kolom, jika kolom tersebut mengizinkannya.
 - Keamanan: Penggunaan prepared statements atau parameterized queries disarankan untuk menghindari SQL Injection ketika data berasal dari input pengguna.
 
-## Compatibility
+## ## Compatibility
+
 Perintah INSERT INTO merupakan bagian dari SQL yang digunakan pada berbagai sistem database relasional. Namun, beberapa fitur dan detail sintaks dapat berbeda tergantung pada sistem database yang digunakan.
+|---|---|---|
+| 1. | MariaDB | Mendukung perintah INSERT INTO untuk menambahkan satu atau beberapa data ke dalam tabel. |
+| 2. | MySQL | Mendukung penggunaan INSERT INTO untuk memasukkan data baru ke dalam tabel dengan menentukan kolom dan nilainya. |
+| 3. | PostgreSQL | Mendukung INSERT INTO untuk menambahkan data baru, termasuk memasukkan beberapa baris sekaligus. |
+| 4. | SQLite | Mendukung INSERT INTO untuk menambahkan data ke dalam tabel database SQLite. |
+| 5. | Microsoft SQL Server | Mendukung INSERT INTO untuk memasukkan data baru ke dalam tabel dengan sintaks SQL yang sesuai. |
 
 ## Reference
 W3Schools. (n.d.). SQL INSERT INTO Statement. https://www.w3schools.com/sql/sql_insert.asp
