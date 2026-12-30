@@ -4,7 +4,7 @@ title: "SQL Create DB"
 group: "SQL"
 sorts: 1
 terms: "programing"
-owner: Salsabila Lutfiyah Azizah (1251170094-3C)
+owner: Salsabila Lutfiyah Azizah 
 description: "Transliterasi dan 5 contoh penggunaan pernyataan SQL CREATE DATABASE"
 ---
 
