@@ -1,0 +1,138 @@
+---
+date: 2026-12-28T20:38:00+07:00
+title: "SQL Joins"
+group: "SQL"
+sorts: 27
+terms: "query language"
+owner: Alisa Andini Berliana Fitri
+description: "Combining rows from two or more tables using SQL JOIN clauses"
+---
+
+## General
+
+Klausa `JOIN` digunakan untuk menggabungkan baris dari dua atau lebih tabel berdasarkan kolom yang saling terkait di antara tabel-tabel tersebut.
+
+Jenis-jenis `JOIN` dalam SQL:
+
+- `(INNER) JOIN`: mengembalikan hanya baris yang memiliki nilai cocok di kedua tabel
+- `LEFT (OUTER) JOIN`: mengembalikan semua baris dari tabel kiri, dan hanya baris yang cocok dari tabel kanan
+- `RIGHT (OUTER) JOIN`: mengembalikan semua baris dari tabel kanan, dan hanya baris yang cocok dari tabel kiri
+- `FULL (OUTER) JOIN`: mengembalikan semua baris jika terdapat kecocokan di tabel kiri maupun kanan
+
+### Hubungan antar tabel
+
+Sebuah pesanan di tabel `Pesanan`:
+
+| IDPesanan | IDPelanggan | TanggalPesanan |
+| --- | --- | --- |
+| 10308 | 2 | 1996-09-18 |
+
+Seorang pelanggan di tabel `Pelanggan`:
+
+| IDPelanggan | NamaPelanggan | NamaKontak | Negara |
+| --- | --- | --- | --- |
+| 2 | Ana Trujillo Emparedados y helados | Ana Trujillo | Meksiko |
+
+Kolom `IDPelanggan` di tabel `Pesanan` mangacu ke kolom `IDPelanggan` di tabel `Pelanggan`. Kolom inilah yang menghubungkan kedua tabel.
+
+### Contoh hasil INNER JOIN
+
+```sql
+SELECT Pesanan.IDPesanan, Pelanggan.NamaPelanggan, Pesanan.TanggalPesanan
+FROM Pesanan
+INNER JOIN Pelanggan ON Pesanan.IDPelanggan = Pelanggan.IDPelanggan;
+```
+
+| IDPesanan | NamaPelanggan | TanggalPesanan |
+| --- | --- | --- |
+| 10308 | Ana Trujillo Emparedados y helados | 1996-09-18 |
+| 10365 | Antonio Moreno Taquería | 1996-11-27 |
+| 10383 | Around the Horn | 1996-11-15 |
+| 10355 | Around the Horn | 1996-12-16 |
+| 10278 | Berglunds snabbköp | 1996-12-16 |
+
+## Attribute
+---
+
+## Example
+
+### code snipet 1
+
+**INNER JOIN.** Data yang cocok di kedua tabel.
+
+```sql
+SELECT Pesanan.IDPesanan, Pelanggan.NamaPelanggan
+FROM Pesanan
+INNER JOIN Pelanggan ON Pesanan.IDPelanggan = Pelanggan.IDPelanggan;
+```
+
+### code snipet 2
+
+**LEFT JOIN.** Semua pesanan (tabel kiri).
+
+```sql
+SELECT Pesanan.IDPesanan, Pelanggan.NamaPelanggan
+FROM Pesanan
+LEFT JOIN Pelanggan ON Pesanan.IDPelanggan = Pelanggan.IDPelanggan;
+```
+
+### code snipet 3
+
+**RIGHT JOIN.** Semua pelanggan (tabel kanan).
+
+```sql
+SELECT Pesanan.IDPesanan, Pelanggan.NamaPelanggan
+FROM Pesanan
+RIGHT JOIN Pelanggan ON Pesanan.IDPelanggan = Pelanggan.IDPelanggan;
+```
+
+### code snipet 4
+
+**FULL JOIN.** Semua data dari kedua tabel.
+
+```sql
+SELECT Pesanan.IDPesanan, Pelanggan.NamaPelanggan
+FROM Pesanan
+FULL OUTER JOIN Pelanggan ON Pesanan.IDPelanggan = Pelanggan.IDPelanggan;
+```
+
+### code snipet 5
+
+**JOIN dengan alias.** Sama seperti contoh 1, tetapi nama tabel disingkat..
+
+```sql
+SELECT o.IDPesanan, c.NamaPelanggan
+FROM Pesanan AS o
+INNER JOIN Pelanggan AS c ON o.IDPelanggan = c.IDPelanggan;
+```
+
+## Security and Privacy
+
+---
+
+## Technical Summary
+
+---
+
+## Spesifications
+
+---
+
+## Compability
+
+| Sistem Database (RDBMS) | Kompatibilitas SQL JOIN |
+| --- | --- |
+| MySQL | Tersedia |
+| PostgreSQL | Tersedia |
+| Oracle Database | Tersedia |
+| SQL Server | Tersedia |
+| SQLite | Tersedia |
+| IBM Db2 | Tersedia |
+| MariaDB | Tersedia |
+
+SQL `JOIN` adalah fitur fundamental dalam SQL yang tersedia di hampir semua sistem manajemen basis data relasional (RDBMS), tidak terbatas pada daftar di atas. Sintaks dan perilakunya dapat sedikit berbeda di tiap sistem, tetapi konsep penggabungan tabel bersifat universal dalam SQL.
+
+## Reference
+
+- W3Schools. (2025). *SQL joins*. W3Schools.com. https://www.w3schools.com/sql/sql_join.asp
+- Hightouch. (2023, 29 Desember). *SQL join - sintaks, kasus penggunaan, dan contoh*. Hightouch.com. https://hightouch.com/sql-dictionary/sql-join
