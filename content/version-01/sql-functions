@@ -113,6 +113,31 @@ SELECT
 -- Output: 'belajar database', 'BELAJAR DATABASE', '00042'
 ```
 
+## Security and Privacy
+
+Penggunaan fungsi string di sisi server basis data memerlukan perhatian terhadap aspek keamanan dan privasi berikut:
+
+* **Pencegahan SQL Injection**: Fungsi string (seperti `CONCAT` atau `REPLACE`) sering disalahgunakan dalam serangan *SQL Injection* jika digabungkan dengan input pengguna yang tidak disanitasi. Selalu gunakan *prepared statements* atau *parameterized queries* pada lapisan aplikasi.
+* **Perlindungan Data Sensitif (Data Masking)**: Fungsi seperti `LEFT()`, `RIGHT()`, `SUBSTRING()`, `INSERT()`, dan `REPEAT()` sangat berguna untuk menerapkan *data masking* langsung dari query (misalnya menyamarkan sebagian digit nomor telepon, email, atau nomor identitas) guna menjaga privasi pengguna saat data ditampilkan.
+* **Risiko Denial of Service (DoS)**: Hindari memberikan parameter ukuran yang terlalu besar dari input pengguna secara langsung ke fungsi yang mengalokasikan memori tinggi seperti `REPEAT(str, count)`, `SPACE(count)`, atau `LPAD(str, len, padstr)` karena dapat membebani memori server.
+
+## Technical Summary
+
+* **Penanganan Nilai `NULL`**: Sebagian besar fungsi string MySQL akan mengembalikan `NULL` apabila salah satu argumennya bernilai `NULL`. Pengecualian utama adalah `CONCAT_WS()`, yang secara otomatis melewati nilai `NULL` (kecuali jika *separator*-nya sendiri yang bernilai `NULL`).
+* **Perbedaan Karakter vs Byte**: `CHAR_LENGTH()` menghitung jumlah karakter logis, sedangkan `LENGTH()` menghitung ukuran fisik dalam *byte*. Pada *character set* multi-byte seperti `utf8mb4` (misalnya emoji atau karakter aksen), hasil `LENGTH()` bisa lebih besar dibandingkan `CHAR_LENGTH()`.
+* **Indeks Berbasis 1 (1-Based Indexing)**: Tidak seperti kebanyakan bahasa pemrograman yang memulai indeks string dari `0`, fungsi posisi dan ekstraksi string di MySQL (`INSTR`, `LOCATE`, `POSITION`, `SUBSTRING`, `INSERT`, `FIELD`) selalu memulai indeks karakter pertama dari angka `1`.
+* **Pengaruh Collation**: Perilaku pencarian dan perbandingan teks (seperti pada `STRCMP()`, `INSTR()`, dan `LOCATE()`) bergantung pada *collation* kolom atau koneksi. Secara default pada MySQL, *collation* bersifat *case-insensitive* (tidak membedakan huruf besar dan kecil).
+
+## Spesifications
+
+Berikut adalah spesifikasi teknis terkait lingkungan eksekusi *MySQL String Functions*:
+
+* **Kategori Fungsi**: *Built-in Scalar String Functions*
+* **Tipe Data Input yang Didukung**: `CHAR`, `VARCHAR`, `TINYTEXT`, `TEXT`, `MEDIUMTEXT`, `LONGTEXT`, serta konversi implisit dari tipe numerik dan tanggal/waktu.
+* **Tipe Data Output**: String (`VARCHAR`/`TEXT`) atau Numerik (`INT`/`BIGINT` untuk fungsi panjang, kode ASCII, dan posisi/perbandingan).
+* **Character Set Default**: `utf8mb4` (direkomendasikan pada MySQL 8.0+) dengan dukungan penuh terhadap karakter Unicode.
+* **Batas Ukuran String**: Dibatasi oleh nilai konfigurasi sistem `max_allowed_packet` (default umumnya `64MB` pada MySQL 8.0+).
+
 ## Compability
 
 Tabel berikut menunjukkan tingkat kompatibilitas *MySQL String Functions* terhadap beberapa versi MySQL serta sistem manajemen basis data relasional (RDBMS) lainnya.
@@ -135,4 +160,5 @@ Tabel berikut menunjukkan tingkat kompatibilitas *MySQL String Functions* terhad
 
 ## Reference
 
-* W3Schools. (n.d.). *MySQL Functions: String Functions*. W3Schools Online Web Tutorials. Diakses pada 28 Desember 2026, dari https://www.w3schools.com/mysql/mysql_ref_functions.asp
+- Oracle Corporation. (n.d.). *MySQL 8.0 Reference Manual: 14.8 String Functions and Operators*. MySQL Documentation. dari https://dev.mysql.com/doc/refman/8.0/en/string-functions.html
+- W3Schools. (n.d.). *MySQL Functions: String Functions*. dari https://www.w3schools.com/mysql/mysql_ref_functions.asp
