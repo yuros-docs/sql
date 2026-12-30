@@ -1,14 +1,14 @@
 ---
-tanggal: 25 Desember 2026
-judul: SQL Constraints
-kelompok: ""
-jenis: 1
-ketentuan: pemograman
-pemilik: Raisha Robiatus Sholihah
-keterangan: Penjelasan SQL Constraints beserta contoh kode
+date: 2026-12-25T13:00:00+07:00
+title: "SQL Constraints"
+group: "SQL"
+sorts: 55
+terms: "Query Language"
+owner: Raisha Robiatus Sholihah
+description: "Penjelasan SQL Constraints beserta contoh kode"
 ---
 
-#### General ####
+## General ##
 
 SQL Constraints bisa dibilang sebagai "tata tertib" untuk data di dalam tabel. Fungsinya menyaring data yang ingin masuk, supaya isi tabel tetap akurat dan bisa dipercaya. Kalau ada perintah yang melanggar aturan tersebut, database akan menolaknya sehingga perintah itu gagal dijalankan.
 
@@ -17,7 +17,7 @@ Constraints bisa dibuat pada dua kesempatan:
 * Sejak awal, bersamaan dengan pembuatan tabel lewat CREATE TABLE.
 * Belakangan, saat tabelnya sudah ada, dengan menggunakan ALTER TABLE.
 
-#### Attribute ####
+## Attribute ##
 |Atribut|Fungsi|
 |-------|------|
 |NOT NULL|Kolom wajib diisi, tidak boleh bernilai NULL|
@@ -30,13 +30,12 @@ Constraints bisa dibuat pada dua kesempatan:
 
 Catatan: CREATE INDEX sering dibahas bersama constraints, tetapi secara teknis bukan constraint. Pengecualiannya, CREATE UNIQUE INDEX juga mencegah data kembar.
 
-#### Example ####
+## Example ##
 
 Berikut lima contoh penggunaan SQL Constraints.
 
-#### code snipet 1 ####
-
-##### PRIMARY KEY (Data Mahasiswa) #####
+### code snipet 1 ###
+PRIMARY KEY (Data Mahasiswa) 
 ```
 CREATE TABLE Mahasiswa (
     NIM int PRIMARY KEY,
@@ -45,9 +44,9 @@ CREATE TABLE Mahasiswa (
 ```
 NIM menjadi identitas tiap mahasiswa, jadi tidak boleh kembar atau kosong.
 
-#### code snipet 2 ####
+### code snipet 2 ###
 
-##### FOREIGN KEY (Data Kelas dan Murid) #####
+FOREIGN KEY (Data Kelas dan Murid) 
 ```
 CREATE TABLE Kelas (
     IDKelas int PRIMARY KEY,
@@ -63,9 +62,8 @@ CREATE TABLE Murid (
 ```
 IDKelas menghubungkan murid dengan kelasnya, sehingga murid tidak bisa dimasukkan ke kelas yang tidak terdaftar.
 
-#### code snipet 3 ####
-
-##### CHECK (Data Produk) #####
+### code snipet 3 ###
+CHECK (Data Produk) 
 ```
 CREATE TABLE Barang (
     NamaBarang varchar(100),
@@ -74,9 +72,8 @@ CREATE TABLE Barang (
 ```
 Harga yang diisi harus lebih dari 0.
 
-#### code snipet 4 ####
-
-##### DEFAULT (Data Pembayaran) #####
+### code snipet 4 ###
+ DEFAULT (Data Pembayaran)
 ```
 CREATE TABLE Pembayaran (
     IDBayar int,
@@ -85,9 +82,8 @@ CREATE TABLE Pembayaran (
 ```
 Status otomatis berisi 'Belum Lunas' jika tidak disebutkan.
 
-#### code snipet 5 ####
-
-##### CREATE INDEX (Pencarian Nama Siswa) #####
+### code snipet 5 ###
+CREATE INDEX (Pencarian Nama Siswa) 
 ```
 CREATE TABLE Siswa (
     NIS int PRIMARY KEY,
@@ -98,14 +94,14 @@ ON Siswa (Nama);
 ```
 Indeks pada kolom Nama membantu mempercepat pencarian siswa.
 
-#### Security and Privacy ####
+## Security and Privacy ##
 * Constraints menjaga kebenaran data, tetapi tidak mengatur siapa yang boleh membacanya. Hak akses pengguna tetap perlu diatur.
 * Constraints tidak mencegah SQL Injection. Gunakan parameterized query di aplikasi.
 * Pesan error database sebaiknya tidak ditampilkan mentah kepada pengguna, karena bisa membocorkan nama tabel, kolom, atau data yang sudah terdaftar.
 * Data pribadi seperti NIM, nama, dan nomor HP perlu dibatasi aksesnya dan dikelola sesuai aturan perlindungan data pribadi.
 * Cadangkan data sebelum mengubah struktur tabel dengan ALTER TABLE.
   
-#### Technical Summary ####
+## Technical Summary ##
 * Constraint pada satu kolom bisa ditulis di samping kolomnya. Constraint yang melibatkan beberapa kolom ditulis terpisah di tingkat tabel.
 * Constraint bisa diberi nama dengan kata CONSTRAINT supaya mudah dihapus.
 * Satu tabel hanya boleh punya satu PRIMARY KEY, tetapi boleh punya banyak UNIQUE.
@@ -113,7 +109,7 @@ Indeks pada kolom Nama membantu mempercepat pencarian siswa.
 * Menambahkan constraint ke tabel yang sudah berisi data bisa gagal jika data lama melanggarnya.
 * Indeks mempercepat pencarian, tetapi memakai ruang penyimpanan dan menambah beban saat data ditulis.
   
-#### Spesifications ####
+## Spesifications ##
 |Aspek|Keterangan|
 |-----|----------|
 |Bahasa|SQL (Structured Query Language)|
@@ -122,7 +118,7 @@ Indeks pada kolom Nama membantu mempercepat pencarian siswa.
 |Perintah utama|CREATE TABLE, ALTER TABLE, CREATE INDEX|
 |Penerapan|Dijalankan oleh sistem database saat data diubah|
 
-#### Compability ####
+## Compability ##
 |Database|Dukungan|Catatan|
 |--------|--------|-------|
 |MySQL|Didukung|CHECK baru diberlakukan mulai versi 8.0.16|
@@ -132,7 +128,7 @@ Indeks pada kolom Nama membantu mempercepat pencarian siswa.
 |SQLite|Didukung dengan batasan|FOREIGN KEY perlu diaktifkan dengan PRAGMA foreign_keys = ON, dan ALTER TABLE terbatas|
 |MS Access|Didukung sebagian|DEFAULT lewat DDL hanya bisa dijalankan melalui OLE DB/ADO, bukan tampilan SQL biasa|
 
-#### Reference ####
+## Reference ##
 W3Schools. (t.t.). SQL constraints. Diakses 25 Desember 2026, dari https://www.w3schools.com/sql/sql_constraints.asp
 
 
