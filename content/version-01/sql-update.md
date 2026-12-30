@@ -81,4 +81,4 @@ Kategori Perintah: DML
 | SQLite |didukung penuh| Mendukung standar UPDATE untuk aplikasi ringan dan embedded |
 
 ## Reference
-W3Schools. (t.t.). SQL UPDATE statement. Diakses pada 28 Desember 2026, dari https://www.w3schools.com/sql/sql_update.asp
+W3Schools. (t.t.). SQL UPDATE statement. Diakses pada 27 Desember 2026, dari https://www.w3schools.com/sql/sql_update.asp
