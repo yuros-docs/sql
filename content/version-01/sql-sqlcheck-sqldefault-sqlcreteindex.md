@@ -208,5 +208,3 @@ contoh berikut menggunakan ALTER TABLE untuk menambahkan constraint pada tabel y
 -W3Schools. (n.d). SQL DEFAULT Constraint. https://www.w3schools.com/sql/sql_default.asp
 
 -W3Schools. (n.d). SQL CREATE INDEX https://www.w3schools.com/sql/sql_create_index.asp
-
-
