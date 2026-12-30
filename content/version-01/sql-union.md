@@ -234,6 +234,19 @@ Hal yang perlu diperhatikan adalah:
 - `WHERE` dapat digunakan untuk menyaring data sebelum digabungkan.
 - `ORDER BY` dapat digunakan untuk mengurutkan hasil gabungan.
 
+## Spesifications
+
+| Spesifikasi | Keterangan |
+| --- | --- |
+| Standar | ISO/IEC 9075-2:2023 (SQL/Foundation) |
+| Jenis operator | Operator himpunan |
+| Sintaks | `SELECT ... UNION SELECT ...` |
+| Jumlah kolom | Sama pada setiap `SELECT` |
+| Tipe data | Kompatibel pada posisi kolom yang sama |
+| Nama kolom hasil | Umumnya mengikuti `SELECT` pertama |
+| Baris duplikat | Dihilangkan |
+| Pengurutan | Satu `ORDER BY` di akhir query |
+
 ## Compability
 
 `UNION` dapat digunakan untuk menggabungkan hasil beberapa perintah `SELECT` selama setiap hasil query memiliki jumlah kolom yang sama dan tipe data kolom yang kompatibel. Operator ini juga dapat digunakan bersama beberapa bagian query berikut.
