@@ -1,5 +1,5 @@
 ---
-date: 2026-12-27
+date: 2026-12-27T14:00:00+07:00
 title: "SQL WILDCARDS"
 group: "SQL"
 sorts: 23
@@ -92,8 +92,14 @@ Dokumentasi sumber tidak menjelaskan dampak khusus terhadap keamanan maupun priv
 Tidak ada spesifikasi khusus yang diberikan oleh sumber.
 
 ## Compatibility
-- `[]`, `^`, dan `-` tidak didukung di PostgreSQL dan MySQL. Contoh 3 sampai 5 dapat dijalankan di SQL Server.
-- `{}` menurut sumber hanya didukung di Oracle.
+
+| Database | `%` dan `_` | `[]`, `^`, `-` | Keterangan |
+|----|----|----|----|
+| SQL Server | Didukung | Didukung | Contoh 1 sampai 5 dapat dijalankan. |
+| MySQL | Didukung | Tidak didukung pada `LIKE` | Pola kurung dapat diganti dengan regular expression. |
+| PostgreSQL | Didukung | Tidak didukung pada `LIKE` | Tersedia `SIMILAR TO` dan regular expression. |
+| Oracle | Didukung | Tidak didukung pada `LIKE` | Tersedia `REGEXP_LIKE`. |
+| SQLite | Didukung | Tidak didukung pada `LIKE` | Operator `GLOB` mendukung pola kurung. |
 
 ## Reference
 - W3Schools. (n.d.). *SQL wildcards*. https://www.w3schools.com/sql/sql_wildcards.asp
