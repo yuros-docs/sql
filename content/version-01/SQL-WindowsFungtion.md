@@ -1,9 +1,9 @@
 ---
-date: 25-12-2026
-title: "SQL Window Functions"
+date: 2026-12-25T09:00:00+07:00
+title: "SQL Window Function"
 group: "SQL"
 sorts: 1
-terms: "programing"
+terms: "database"
 owner: Nabila Zahra
 description: "Penjelasan dan contoh window function pada SQL"
 ---
