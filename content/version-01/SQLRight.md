@@ -1,95 +1,120 @@
 ---
-date: 2026-12-24T09:00:00+07:00
-title: "SQL RIGHT JOIN"
+date: 2026-12-31
+title: "SQL FULL JOIN"
 group: "SQL Joins"
-sorts: 1
+sorts: 2
 terms: "database"
-owner: Alif Aswangga Sasikirana Firas
-description: "Dokumentasi dan 5 contoh penggunaan SQL RIGHT JOIN berdasarkan materi W3Schools."
+owner: Alif Aswangga
+description: "Dokumentasi dan 5 contoh penggunaan SQL FULL JOIN berdasarkan materi W3Schools."
 ---
 
 ## General
-**Artinya:** `RIGHT JOIN` (atau `RIGHT OUTER JOIN`) adalah jenis penggabungan tabel di SQL yang memprioritaskan tabel di sisi kanan (`table2`) sebagai acuan utama.
 
-**Untuk apa:** Digunakan saat kamu ingin memastikan seluruh data master atau entitas utama di tabel kanan tetap muncul di laporan, meskipun belum memiliki data turunan atau transaksi di tabel kiri.
+**Artinya:** `FULL JOIN` (atau `FULL OUTER JOIN`) adalah gabungan simetris dari `LEFT JOIN` dan `RIGHT JOIN` yang memperlakukan kedua tabel secara setara.
 
-**Fungsinya:** Mengembalikan seluruh baris dari tabel kanan beserta baris yang cocok (berdasarkan kondisi `ON`) dari tabel kiri; jika tidak ada pasangan yang cocok, kolom dari tabel kiri akan diisi `NULL`.
+**Untuk apa:** Digunakan untuk proses rekonsiliasi data, audit selisih, atau perbandingan dua daftar agar tidak ada catatan yang terlewat dari sisi mana pun.
+
+**Fungsinya:** Mengembalikan seluruh baris dari tabel kiri maupun tabel kanan; baris yang cocok digabungkan dalam satu record, sedangkan yang tidak punya pasangan di sisi lain akan bernilai `NULL`.
 
 ## Attribute
-- **Kata kunci**: `RIGHT JOIN` / `RIGHT OUTER JOIN`
+
+- **Kata kunci**: `FULL JOIN` / `FULL OUTER JOIN`
 - **Kondisi join**: `ON` atau `USING`
-- **Nilai tak cocok**: `NULL` pada sisi tabel kiri
-- **Standar acuan**: ANSI SQL-92
+- **Nilai tak cocok**: `NULL` pada sisi kiri maupun kanan yang tidak memiliki pasangan
+- **Kegunaan utama**: Rekonsiliasi data dan audit selisih dua sumber tabel
 
 ## Example
 
 ### code snipet 1
+Menampilkan seluruh pelanggan dan pesanan, termasuk yang tidak memiliki pasangan di salah satu tabel.
+
 ```sql
-SELECT Orders.OrderID, Employees.LastName, Employees.FirstName
-FROM Orders
-RIGHT JOIN Employees ON Orders.EmployeeID = Employees.EmployeeID
-ORDER BY Employees.LastName;
+SELECT Customers.CustomerName, Orders.OrderID
+FROM Customers
+FULL OUTER JOIN Orders ON Customers.CustomerID = Orders.CustomerID
+ORDER BY Customers.CustomerName;
 ```
 
 ### code snipet 2
+Membandingkan stok gudang dan stok kasir (POS) menggunakan `COALESCE` agar kode SKU tetap terisi.
+
 ```sql
-SELECT c.CustomerName, s.ShipmentID, s.Status
-FROM Shipments AS s
-RIGHT JOIN Customers AS c ON s.CustomerID = c.CustomerID;
+SELECT
+    COALESCE(w.SkuCode, p.SkuCode) AS SkuCode,
+    w.Qty AS WarehouseQty,
+    p.Qty AS PosQty
+FROM WarehouseStock AS w
+FULL OUTER JOIN PosStock AS p ON w.SkuCode = p.SkuCode;
 ```
 
 ### code snipet 3
+Mencari email yang hanya ada di salah satu tabel (*unmatched records*).
+
 ```sql
-SELECT p.ProductID, p.ProductName, od.OrderID, o.OrderDate
-FROM OrderDetails AS od
-LEFT JOIN Orders AS o ON od.OrderID = o.OrderID
-RIGHT JOIN Products AS p ON od.ProductID = p.ProductID;
+SELECT a.Email AS SystemEmail, b.Email AS NewsletterEmail
+FROM Users AS a
+FULL OUTER JOIN NewsletterSubscribers AS b ON a.Email = b.Email
+WHERE a.Email IS NULL OR b.Email IS NULL;
 ```
 
 ### code snipet 4
+Alternatif emulasi `FULL OUTER JOIN` untuk DBMS seperti MySQL versi lama menggunakan `UNION`.
+
 ```sql
-SELECT d.DepartmentID, d.DepartmentName, e.EmployeeID
-FROM Employees AS e
-RIGHT JOIN Departments AS d ON e.DepartmentID = d.DepartmentID
-WHERE e.EmployeeID IS NULL;
+SELECT c.CustomerID, c.CustomerName, o.OrderID
+FROM Customers AS c
+LEFT JOIN Orders AS o ON c.CustomerID = o.CustomerID
+UNION
+SELECT c.CustomerID, c.CustomerName, o.OrderID
+FROM Customers AS c
+RIGHT JOIN Orders AS o ON c.CustomerID = o.CustomerID;
 ```
 
 ### code snipet 5
+Audit jadwal shift dan log kehadiran karyawan beserta status kecocokannya.
+
 ```sql
-SELECT b.BranchName, COUNT(t.TransactionID) AS TotalTransactions
-FROM Transactions AS t
-RIGHT JOIN Branches AS b ON t.BranchID = b.BranchID
-GROUP BY b.BranchID, b.BranchName
-ORDER BY TotalTransactions DESC;
+SELECT
+    COALESCE(s.ShiftDate, a.WorkDate) AS Tanggal,
+    s.EmployeeID AS ScheduledEmployee,
+    a.EmployeeID AS AttendedEmployee,
+    CASE
+        WHEN s.EmployeeID IS NULL THEN 'Unscheduled Attendance'
+        WHEN a.EmployeeID IS NULL THEN 'Absent / Missing Log'
+        ELSE 'Matched'
+    END AS StatusAudit
+FROM Shifts AS s
+FULL OUTER JOIN Attendance AS a
+    ON s.EmployeeID = a.EmployeeID AND s.ShiftDate = a.WorkDate;
 ```
 
-Security and Privacy
+## Security and Privacy
 
-- **Kebocoran metadata / NULL:** Baris tidak berpasangan di sisi kanan dapat mengungkap keberadaan akun atau entitas baru yang belum semestinya tampil.
+- **Eksposur lintas dataset**: Pastikan kedua tabel berada dalam batas otorisasi yang sama agar tidak mengekspos data terlarang.
+- **Ambiguitas `NULL`**: Berhati-hati memakai `COALESCE` pada kunci gabungan agar nilai `NULL` berbeda tidak disatukan.
+- **Perlindungan PII**: Gunakan proyeksi kolom eksplisit saat menggabungkan data identitas.
 
-- **SQL Injection:** Gunakan parameterized query atau prepared statement untuk filter dinamis.
+## Technical Summary
 
-- **Prinsip least privilege:** Batasi kolom SELECT (hindari SELECT *)
+`FULL OUTER JOIN` umumnya memakai *hash full outer join* atau *sort-merge join*. Karena mempertahankan seluruh baris kedua sisi, ukuran hasil bisa jauh lebih besar dibanding `INNER JOIN`.
 
-Spesifications
+## Spesifications
 
-- **Bahasa:** SQL (Structured Query Language)
-
-- **Tipe Operasi:** Right-preserving Outer Join
-
-- **Kompleksitas Waktu Tipikal:** O(n + m) dengan hash join / merge join berindeks; O(n * m) pada nested loop tanpa indeks
+- **Bahasa**: SQL (Structured Query Language)
+- **Tipe Operasi**: Symmetric Outer Join
+- **Alternatif Portabel**: `LEFT JOIN UNION RIGHT JOIN`
 
 ## Compability
 
-| Teknologi / DBMS | Dukungan `RIGHT JOIN` | Catatan |
+| Teknologi / DBMS | Dukungan `FULL JOIN` | Catatan |
 | :--- | :--- | :--- |
-| PostgreSQL | Didukung penuh | Mendukung `RIGHT JOIN` dan `RIGHT OUTER JOIN` |
-| MySQL | Didukung penuh | Mendukung sejak versi lama |
-| Microsoft SQL Server | Didukung penuh | Sintaks standar ANSI |
-| Oracle Database | Didukung penuh | Sintaks standar ANSI |
+| PostgreSQL | Didukung penuh | `FULL JOIN` / `FULL OUTER JOIN` |
+| Microsoft SQL Server | Didukung penuh | `FULL JOIN` / `FULL OUTER JOIN` |
+| Oracle Database | Didukung penuh | `FULL JOIN` |
+| MySQL | Tidak langsung | Gunakan emulasi `LEFT JOIN` + `UNION` + `RIGHT JOIN` |
 | SQLite | Didukung penuh | Tersedia sejak SQLite 3.39.0 |
 
 ## Reference
 
-- W3Schools. (n.d.). *SQL RIGHT JOIN keyword*. W3Schools. https://www.w3schools.com/sql/sql_join_right.asp
-- Elmasri, R., & Navathe, S. B. (2016). *Fundamentals of database systems* (7th ed.). Pearson.
+- W3Schools. (n.d.). *SQL FULL OUTER JOIN keyword*. W3Schools. https://www.w3schools.com/sql/sql_join_full.asp
+- Silberschatz, A., Korth, H. F., & Sudarshan, S. (2020). *Database system concepts* (7th ed.). McGraw-Hill.
