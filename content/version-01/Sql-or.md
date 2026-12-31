@@ -111,10 +111,14 @@ tidak ditemukan
 
 ## Compatibility
 
-Operator OR dapat digunakan pada berbagai sistem manajemen database yang mendukung SQL, seperti MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, dan SQLite.
-
-Penulisan dasar operator OR memiliki fungsi yang sama pada sistem database tersebut, meskipun beberapa sintaks tambahan dapat berbeda.
-
+| No. | Operator OR dapat digunakan pada berbagai sistem manajemen database yang mendukung SQL |
+|---|---|
+| 1. | MySQL |
+| 2. | MariaDB |
+| 3. | PostgreSQL |
+| 4. | Microsoft SQL Server |
+| 5. | SQLite |
+| 6. | Penulisan dasar operator OR memiliki fungsi yang sama pada sistem database tersebut, meskipun beberapa sintaks tambahan dapat berbeda. |
 ## Reference
 
 W3Schools. (n.d.). SQL OR operator. https://www.w3schools.com/sql/sql_or.asp
