@@ -3,8 +3,8 @@ date: 2026-12-24T09:00:00+07:00
 title: "SQL RIGHT JOIN"
 group: "SQL Joins"
 sorts: 1
-terms: "programing"
-owner: your name
+terms: "database"
+owner: Alif Aswangga Sasikirana Firas
 description: "Dokumentasi dan 5 contoh penggunaan SQL RIGHT JOIN berdasarkan materi W3Schools."
 ---
 
