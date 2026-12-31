@@ -97,9 +97,13 @@ tidak ditemukan
 
 ## Compatibility
 
-Operator NOT dapat digunakan pada berbagai sistem database yang mendukung SQL, seperti MySQL, MariaDB, PostgreSQL, Microsoft SQL Server, dan SQLite.
-
-Bentuk penggunaan dasar operator NOT memiliki fungsi yang sama pada sistem database tersebut. Namun, dukungan terhadap beberapa fungsi atau sintaks tambahan dapat berbeda sesuai dengan sistem database yang digunakan.
+| No. | Operator NOT dapat digunakan pada berbagai sistem manajemen database yang mendukung SQL |
+|---|---|
+| 1. | MySQL |
+| 2. | MariaDB |
+| 3. | PostgreSQL |
+| 4. | Microsoft SQL Server |
+| 5. | SQLite |
 
 ## Reference
 
