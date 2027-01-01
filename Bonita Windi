@@ -1,0 +1,172 @@
+properti
+Nilai 
+date
+026-12-31T09:00:00+07:00
+title
+SQL Quick Ref
+group
+3C
+sorts
+77
+Terms
+query language
+Owner 
+Bonita Windni Kazulfi
+Description
+Ringkasan perintah dasar SQL, Example, dan syllabus 
+
+
+
+
+
+GENERAL :
+SQL Adalah Bahasa standar untuk menyipam,mengolah dan mengambil data di database.Quick Reference Adalah contekan sintaks perintah yang sering di pakai.
+
+ATTRIBUTE
+AND / OR
+Menggabungkan beberapa kondisi dalam query.
+ALTER TABLE
+Mengubah struktur tabel.
+AS (Alias)
+Memberikan nama sementara pada kolom atau tabel.
+BETWEEN
+Memilih data dalam rentang tertentu.
+CREATE TABLE
+Membuat tabel baru.
+
+
+
+
+
+
+
+
+
+
+
+
+
+EXAMPLE 
+ELECT * FROM Customers
+WHERE Country = 'Germany'
+AND City = 'Berlin';
+
+ALTER TABLE Customers
+ADD Email VARCHAR(100);
+
+SELECT CustomerName AS Nama
+FROM Customers;
+SELECT * FROM Products
+
+WHERE Price BETWEEN 10 AND 50;
+
+SELECT * FROM Customers
+ORDER BY CustomerName ASC;
+
+SECURITY DAN PRIVACY 
+Cegah SQL injection dengan prepared statement,jangan menggabungkan input penggunan ke string query 
+UPDATE atau DELETE tanpa WHERE berdampak ke semua baris 
+Beri hak akses minimal mungkin dan di lindungi data pribadi
+Technical Summary 
+SQL bersifat deklaratif:kita menyatakan data yang diinginkan,lalu database menentukan cara mengambilnya
+Spesifications 
+Tidak ada specification khusus,sintaks mengikuti standar SQL dengan variasi DBMS 
+ Compbility
+DBMS
+Dukungan
+Catatan
+MySQL / MariaDB
+Ya
+Pembatas hasil: LIMIT
+PostgreSQL
+Ya
+Pembatas hasil: LIMIT
+SQL Server
+Ya
+Pembatas hasil: TOP
+Oracle
+Ya
+FETCH FIRST n ROWS ONLY
+
+properti
+Nilai 
+date
+026-12-31T09:00:00+07:00
+title
+SQL Example 
+group
+3C
+sorts
+78
+Terms
+query language
+Owner 
+Bonita Windni Kazulfi
+Description
+Ringkasan perintah dasar SQL, Example, dan syllabus 
+
+
+
+
+General 
+SQL Examples merupakan halaman yang berisi Kumpulan contoh penggunaan perintah SQL.materi ini membantu pengguna memahami cara kerja SQL melalui contoh kode dan hasil yang di tentukan.
+Attribute 
+Kategori database/practical queries:focus pada relasi table dan laporan ringkas 
+Example
+ INSERT INTO kategori (nama) VALUES ('Buku'), ('ATK');
+SELECT t.id, p.nama, t.total FROM transaksi t INNER JOIN pelanggan p ON t.pelanggan_id = p.id;
+ELECT p.nama FROM pelanggan p LEFT JOIN transaksi t ON p.id = t.pelanggan_id WHERE t.id IS NULL;
+ELECT kategori_id, COUNT() AS jumlah FROM produk GROUP BY kategori_id HAVING COUNT() >= 3;
+SELECT nama, harga FROM produk WHERE harga > (SELECT AVG(harga) FROM produk);
+
+Security dan Privacy 
+Selalu pakai WHERE yang spesifik saat UPDATGE/DELETE agar tidak merusak seluruh tabel,dan jaga otoritas dta saat JOIN 
+Technical Summary 
+Indeks pada foregein key dan kolom filer membantu menghindari full tablae scan 
+ Specifictions
+Membutuhan minimal dua tabel berelasi untuk contoh JOIN dan subquery 
+properti
+Nilai 
+date
+026-12-31T09:00:00+07:00
+title
+SQL Syllabus
+group
+3C
+sorts
+85
+Terms
+query language
+Owner 
+Bonita Windni Kazulfi
+Description
+Ringkasan perintah dasar SQL, Example, dan syllabus 
+
+
+
+
+  General: Peta belajar SQL dari dasar sampai lanjutan: model relasional, kueri dasar, JOIN & agregasi, normalisasi, indeks, transaksi, dan hak akses.
+  Attribute: Kategori curriculum overview; tingkat pemula hingga menengah.
+  Example:
+CREATE TABLE log_aktivitas (id INT PRIMARY KEY, aksi VARCHAR(50));
+SELECT u.nama, COUNT(l.id) AS total FROM users u LEFT JOIN log_aktivitas l ON u.id = l.user_id GROUP BY u.id, u.nama;
+CREATE INDEX idx_log_aksi ON log_aktivitas (aksi);
+BEGIN; UPDATE saldo SET jumlah = jumlah - 50000 WHERE id = 1; COMMIT;
+GRANT SELECT, INSERT ON laporan TO role_analis;
+  Security and Privacy: Terapkan RBAC (hak akses per peran), catat log perubahan data sensitif, dan enkripsi backup.
+  Technical Summary: Urutan belajar yang disarankan: skema -> SELECT/WHERE -> JOIN/GROUP BY -> normalisasi -> indeks/EXPLAIN -> transaksi & hak akses.
+  Spesifications: Cocok untuk checklist review atau materi penutup.
+
+W3Schools. (n.d.). SQL examples. Retrieved December 31, 2026, from https://www.w3schools.com/sql/sql_examples.asp
+W3Schools. (n.d.). SQL quick reference. Retrieved December 31, 2026, from https://www.w3schools.com/sql/sql_quickref.asp
+W3Schools. (n.d.). SQL syllabus. Retrieved December 31, 2026, from https://www.w3schools.com/sql/sql_syllabus.asp
+
+
+
+
+
+
+
+
+
+
