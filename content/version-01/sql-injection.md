@@ -4,7 +4,7 @@ title: "SQL Injection"
 group: "SQL"
 sorts: 1
 terms: "databases"
-owner: hasan sabiq
+owner: Dimas Adikara Syamsuddin
 description: "Penjelasan dan contoh dari SQL Injection"
 ---
 
