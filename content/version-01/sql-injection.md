@@ -3,127 +3,105 @@ date: 2026-12-29T09:00:00+07:00
 title: "SQL Injection"
 group: "SQL"
 sorts: 1
-terms: "programming"
-owner: Dimas Adikara Syamsuddin 
+terms: "databases"
+owner: hasan sabiq
 description: "Penjelasan dan contoh dari SQL Injection"
 ---
 
-# SQL INJECTION 
+## General
 
-SQL injection adalah teknik injeksi kode yang dapat menghancurkan basis data Anda. SQL injection merupakan teknik peretasan web yang umum.
+**SQL Injection** adalah sebuah teknik penyisipan kode berbahaya (*code injection*) yang berpotensi merusak atau mengambil alih basis data (*database*). Teknik ini merupakan salah satu celah keamanan web yang paling umum dimanfaatkan oleh peretas.
 
-Injeksi SQL terjadi ketika penyerang memasukkan kode SQL berbahaya ke dalam kolom input pengguna, dan dengan cara ini dapat membaca, memodifikasi, atau menghapus data sensitif dalam basis data.
+Serangan ini terjadi ketika penyerang memasukkan perintah SQL berbahaya ke dalam kolom input pengguna (seperti kolom pencarian, ID, atau formulir login). Alih-alih memberikan data yang wajar, input tersebut justru dieksekusi oleh server sebagai bagian dari perintah basis data. Akibatnya, penyerang dapat membaca, memodifikasi, hingga menghapus data sensitif tanpa izin.
 
-Serangan SQL injection biasanya terjadi ketika Anda meminta input dari pengguna, seperti nama pengguna/ID pengguna, dan alih-alih memberikan nama/ID, penyerang memasukkan perintah SQL yang mengeksekusi sesuatu di basis data Anda.
+## Attribute
 
-Perhatikan contoh berikut yang membuat SELECTpernyataan dengan menambahkan variabel (txtUserId) ke string pilihan. Variabel tersebut diambil dari input pengguna (getRequestString):
+Berikut adalah beberapa elemen dan karakteristik utama yang berkaitan dengan SQL Injection:
 
-## Contoh
-```
-txtName = getRequestString("StudentName");
-txtSQL = "SELECT * FROM Students WHERE Name = '" + txtName + "'";
-```
+- **User Input (Input Pengguna):** Data yang dikirimkan oleh pengguna melalui formulir web, parameter URL, atau kolom pencarian.
+- **Dynamic Query (Kueri Dinamis):** Perintah SQL yang dibangun secara langsung dengan menggabungkan teks perintah dan input pengguna tanpa validasi.
+- **Boolean-Based Injection:** Manipulasi logika kueri agar kondisi `WHERE` selalu bernilai benar (*TRUE*), misalnya dengan `OR 1=1` atau `OR ""=""`.
+- **Batched SQL Statements:** Penggabungan dua atau lebih perintah SQL dalam satu eksekusi yang dipisahkan oleh tanda titik koma (`;`).
+- **Parameterized Query / Prepared Statement:** Mekanisme pencegahan utama yang memisahkan struktur perintah SQL dari data input pengguna.
 
-Bagian selanjutnya dari bab ini menjelaskan potensi bahaya penggunaan input pengguna dalam pernyataan SQL.
+## Example
 
-Bab-bab selanjutnya menunjukkan metode paling efektif untuk **mencegah injeksi SQL**, menggunakan [Parameter SQL](https://www.w3schools.com/sql/sql_parameterized_queries.asp) dan [Pernyataan SQL yang Disiapkan](https://www.w3schools.com/sql/sql_prepared_statements.asp) .
+Berikut adalah lima contoh sederhana yang menggambarkan bagaimana SQL Injection bekerja menggunakan skenario tabel yang berbeda (`Produk`, `Karyawan`, dan `Pesanan`), serta cara pencegahannya.
 
-## SQL Injection Berdasarkan 1=1 Selalu Benar
+### code snipet 1
 
-Perhatikan kembali contoh di atas. Tujuan asli dari kode SQL tersebut adalah untuk memilih pengguna dengan ID pengguna tertentu.
+Contoh dasar pembuatan kueri dinamis yang rentan karena langsung menggabungkan input pengguna (`idProduk`) ke dalam perintah SQL:
 
-Jika tidak ada yang mencegah pengguna memasukkan input yang "salah", pengguna dapat memasukkan input yang "cerdas" seperti ini:
-
-UserId:
-```
-105 OR 1=1
+```python
+idProduk = input("Masukkan ID Produk: ")
+query = "SELECT * FROM Produk WHERE id_produk = " + idProduk
 ```
 
-Kemudian, pernyataan SQL akan terlihat seperti ini:
-```
-SELECT * FROM Products WHERE ProductId = 10 OR 1=1;
-```
+### code snipet 2
 
-SQL di atas valid dan akan mengembalikan SEMUA baris dari tabel "Users", karena **OR 1=1** selalu BENAR.
+Contoh serangan berbasis kondisi yang selalu bernilai benar (`1=1`). Jika pengguna memasukkan `50 OR 1=1` pada kolom ID Produk, maka perintah SQL yang terbentuk akan menampilkan seluruh isi tabel `Produk`:
 
-Apakah contoh di atas terlihat berbahaya? Bagaimana jika tabel "Pengguna" berisi nama dan kata sandi?
-
-Seorang peretas dapat mengakses semua nama pengguna dan kata sandi dalam sebuah basis data hanya dengan memasukkan 105 ATAU 1=1 ke dalam kolom input.
-
-## Injeksi SQL Berdasarkan OR ""="" Selalu Benar
-Berikut adalah contoh proses login pengguna di sebuah situs web:
-
-Nama pengguna:
-```
-John Doe
+```sql
+SELECT * FROM Produk WHERE id_produk = 50 OR 1=1;
 ```
 
-Kata sandi:
-```
-myPass
-```
+### code snipet 3
 
-## Contoh
-```
-uName = getRequestString("username");
-uPass = getRequestString("userpassword");
+Contoh serangan pada sistem login menggunakan kondisi `OR ""=""`. Jika penyerang memasukkan `" OR ""="` pada kolom email dan kata sandi, kueri berikut akan menjadi selalu benar dan membocorkan seluruh data tabel `Karyawan`:
 
-sql = 'SELECT * FROM Users WHERE Name ="' + uName + '" AND Pass ="' + uPass + '"'
+```sql
+SELECT * FROM Karyawan WHERE email = "" OR ""="" AND sandi = "" OR ""="";
 ```
 
-## Hasil 
-```
-SELECT * FROM Users WHERE Name ="John Doe" AND Pass ="myPass"
-Seorang peretas dapat mengakses nama pengguna dan kata sandi dalam basis data hanya dengan memasukkan " ATAU ""=" ke dalam kotak teks nama pengguna atau kata sandi:
-```
+### code snipet 4
 
-Nama Pengguna:
-```
-" or ""="
+Contoh serangan *Batched SQL Statements* (perintah bertumpuk). Penyerang memasukkan `50; DROP TABLE Pesanan;` sehingga basis data akan mengambil data produk terlebih dahulu, lalu langsung menghapus tabel `Pesanan`:
+
+```sql
+SELECT * FROM Produk WHERE id_produk = 50; DROP TABLE Pesanan;
 ```
 
-Kata sandi:
-```
-" or ""="
-```
+### code snipet 5
 
-Pernyataan SQL sekarang akan terlihat seperti ini:
+Contoh pencegahan sederhana menggunakan *Parameterized Query* (di Python). Input pengguna diperlakukan murni sebagai data, bukan sebagai perintah SQL yang dapat dieksekusi:
 
-## Hasil 
-```
-SELECT * FROM Users WHERE Name ="" or ""="" AND Pass ="" or ""=""
+```python
+idProduk = input("Masukkan ID Produk: ")
+query = "SELECT * FROM Produk WHERE id_produk = ?"
+cursor.execute(query, (idProduk,))
 ```
 
-SQL di atas valid dan akan mengembalikan SEMUA baris dari tabel "Users", karena OR ""="" selalu TRUE.
+## Security and Privacy
 
-## Injeksi SQL dari Pernyataan SQL yang Diproses Secara Berkelompok
+SQL Injection memiliki dampak yang sangat fatal terhadap keamanan dan privasi sistem:
 
-Pernyataan SQL yang dikelompokkan adalah kumpulan dua atau lebih pernyataan SQL, yang dipisahkan oleh titik koma.
+- **Kebocoran Data Sensitif:** Penyerang dapat mencuri informasi pribadi pengguna seperti nama, alamat email, kata sandi, hingga data transaksi.
+- **Manipulasi dan Penghapusan Data:** Penyerang dapat mengubah isi tabel atau menghapus seluruh tabel penting menggunakan perintah seperti `UPDATE`, `DELETE`, atau `DROP TABLE`.
+- **Langkah Mitigasi:** Cara paling efektif untuk mencegah SQL Injection adalah dengan menggunakan **SQL Parameters** dan **Prepared Statements**, serta melakukan validasi ketat pada setiap input yang diterima dari pengguna.
 
-Pernyataan SQL di bawah ini akan mengembalikan semua baris dari tabel "Users", kemudian menghapus tabel "Suppliers".
+## Technical Summary
 
-## Contoh
-```
-SELECT * FROM Users; DROP TABLE Suppliers;
-```
+Secara teknis, SQL Injection terjadi karena tidak adanya pemisahan yang jelas antara *control plane* (perintah SQL) dan *data plane* (input pengguna). Ketika aplikasi menggabungkan string mentah dari pengguna ke dalam kueri, *SQL parser* pada mesin basis data tidak dapat membedakan mana bagian yang merupakan instruksi asli dari pengembang dan mana bagian yang disisipkan oleh pengguna. Dengan menerapkan *Prepared Statements*, kueri dikompilasi terlebih dahulu oleh mesin basis data sebelum nilai parameter dimasukkan, sehingga karakter khusus seperti tanda kutip (`'`, `"`) atau titik koma (`;`) tidak akan mengubah struktur logika kueri.
 
-Perhatikan contoh berikut:
+## Spesifications
 
-## Contoh
-```
-txtUserId = getRequestString("UserId");
-txtSQL = "SELECT * FROM Users WHERE UserId = " + txtUserId;
-```
+- **Kategori Kerentanan:** Injection (OWASP Top 10)
+- **Standar Bahasa:** ANSI SQL / ISO SQL
+- **Vektor Serangan:** Formulir HTTP (`GET`/`POST`), Cookie, HTTP Headers, dan kolom input aplikasi.
+- **Mekanisme Perlindungan Standar:** Parameterized Queries, Prepared Statements, Stored Procedures (dengan parameter), dan ORM (*Object-Relational Mapping*).
 
-Dan masukan berikut ini:
+## Compability
 
-ID pengguna:
-105; DROP TABLE Suppliers
+Tabel berikut menunjukkan tingkat risiko SQL Injection jika menggunakan kueri dinamis serta dukungan fitur pencegahan (*Prepared Statements*) pada berbagai sistem manajemen basis data (DBMS):
 
-Pernyataan SQL yang valid akan terlihat seperti ini:
+| Sistem Basis Data (DBMS) | Rentan Jika Kueri Dinamis | Mendukung Batched Statements | Dukungan Prepared Statements |
+| :--- | :--- | :--- | :--- |
+| **MySQL** | Ya | Tergantung konfigurasi driver | Ya (Penuh) |
+| **PostgreSQL** | Ya | Ya (secara default pada beberapa API) | Ya (Penuh) |
+| **Microsoft SQL Server** | Ya | Ya | Ya (Penuh) |
+| **SQLite** | Ya | Ya (melalui `executescript`) | Ya (Penuh) |
+| **Oracle Database** | Ya | Tidak (kecuali blok PL/SQL) | Ya (Penuh) |
 
-## Hasil
-```
-SELECT * FROM Users WHERE UserId = 105; DROP TABLE Suppliers;
-```
-https://www.w3schools.com/sql/sql_injection.asp
+## Reference
+
+- W3Schools. (n.d.). *SQL Injection*. W3Schools Online Web Tutorials. https://www.w3schools.com/sql/sql_injection.asp
